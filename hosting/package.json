@@ -22,6 +22,11 @@
     "@types/react-dom": "19.2.3"
   },
   "engines": {
-    "node": ">=22.12.0"
+    "node": "^22.24.0 || ^24.24.0 || ^26.15.0"
+  },
+  "overrides": {
+    "miniflare": {
+      "undici": "7.30.4"
+    }
   }
 }
