@@ -4,8 +4,15 @@ import type { Finding, Measurements, PatchOperation } from './types.ts';
 type Json = Record<string, unknown>;
 export interface Candidate { patch: PatchOperation[]; explains: string }
 
-/** Applies a JSON Patch to a copy. Supports the operations the gate itself writes. */
+/** Applies a patch to a copy. Supports the operations the gate itself writes. */
 export function applyPatch<T>(source: T, patch: PatchOperation[]): T {
+  if (typeof source === 'string') {
+    // one after another, so every offset is counted in the text the edits before it left behind
+    return patch.reduce<string>((text, operation) => {
+      if (operation.op !== 'insert' || operation.offset < 0 || operation.offset > text.length) throw new Error('This patch does not fit this text.');
+      return text.slice(0, operation.offset) + operation.value + text.slice(operation.offset);
+    }, source) as T;
+  }
   const root = JSON.parse(JSON.stringify(source)) as T;
   const walk = (path: string): [Record<string, unknown> | unknown[], string] => {
     const keys = path.split('/').slice(1).map((key) => key.replace(/~1/g, '/').replace(/~0/g, '~'));
@@ -28,6 +35,7 @@ export function applyPatch<T>(source: T, patch: PatchOperation[]): T {
     if (Array.isArray(node)) node.splice(key === '-' ? node.length : Number(key), 0, value); else node[key] = value;
   };
   for (const operation of patch) {
+    if (operation.op === 'insert') throw new Error('Text can only be inserted into SVG and CSS.');
     if (operation.op === 'move') put(operation.path, take(operation.from));
     else if (operation.op === 'replace') {
       const [node, key] = walk(operation.path);

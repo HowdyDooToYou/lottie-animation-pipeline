@@ -1,23 +1,24 @@
 #!/usr/bin/env tsx
 /**
  * How often is the gate wrong? With no arguments, runs its own exam (corpus/cases.ts).
- * With a folder, runs every .json in it and counts what was blocked, for trying it on real files.
+ * With a folder, runs every .json, .svg and .html in it and counts what was blocked, for trying it on real files.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 
 import { CASES } from '../corpus/cases.ts';
 import { checkMotion } from '../src/gate/check.ts';
+import { readAnimation } from '../src/gate/commands.ts';
 
 const folder = process.argv[2];
 if (folder) {
-  const files = fs.readdirSync(folder, { recursive: true, encoding: 'utf8' }).filter((file) => file.endsWith('.json')).sort();
+  const files = fs.readdirSync(folder, { recursive: true, encoding: 'utf8' }).filter((file) => /\.(?:json|svg|html?)$/i.test(file)).sort();
   const reasons = new Map<string, number>();
   let passed = 0;
   let unchecked = 0;
   for (const file of files) {
     try {
-      const report = await checkMotion(JSON.parse(fs.readFileSync(path.join(folder, file), 'utf8')), { suggest: false });
+      const report = await checkMotion(await readAnimation(path.join(folder, file)), { suggest: false });
       const rules = [...new Set(report.findings.filter((item) => item.severity === 'error').map((item) => item.rule))];
       if (report.ok) passed += 1;
       for (const rule of rules) reasons.set(rule, (reasons.get(rule) ?? 0) + 1);
@@ -30,9 +31,10 @@ if (folder) {
   console.log(`\n${files.length} files: ${passed} passed, ${files.length - passed - unchecked} blocked, ${unchecked} not checked`);
   for (const [rule, count] of [...reasons].sort((a, b) => b[1] - a[1])) console.log(`  ${String(count).padStart(4)}  ${rule}`);
 } else {
+  const only = process.env.ONLY && new RegExp(process.env.ONLY, 'i');
   const wrong: string[] = [];
   const tally = { bad: 0, caught: 0, good: 0, blocked: 0, fixable: 0, fixed: 0 };
-  for (const item of CASES) {
+  for (const item of CASES.filter((one) => !only || only.test(one.name))) {
     const report = await checkMotion(item.animation, item.options);
     const errors = report.findings.filter((finding) => finding.severity === 'error').map((finding) => finding.rule);
     if (item.expect === 'pass') {

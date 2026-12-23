@@ -5,7 +5,7 @@
 <h1 align="center">Agents can't see the animations they make. This can.</h1>
 
 <p align="center">
-  Plays every frame of a Lottie file in a real browser, says what a viewer would see go wrong,<br />
+  Plays Lottie, SVG and CSS animations in a real browser, says what a viewer would see go wrong,<br />
   and hands back a fix it has already tested. For Claude Code, Codex, CI and people.
 </p>
 
@@ -29,6 +29,8 @@
 
 ```bash
 npm run motionproof -- check ./animation.json --strict --evidence ./evidence
+npm run motionproof -- check ./spinner.svg --strict
+npm run motionproof -- check ./loader.css --html '<div class="loader"></div>' --strict
 ```
 
 ```text
@@ -45,8 +47,23 @@ BLOCKED  hero-orbit-card.json
 
 That is a real result, for a file this repository shipped as production-ready.
 
+And one agents write all the time, a spinner without a `transform-origin`:
+
+```text
+BLOCKED  spinner.svg
+  ✗ wrong-pivot  “spin” turns the artwork round the top left corner of the picture instead of its own middle.
+  ✗ blank  The canvas is empty for 55% of the animation.
+
+  A fix that was tested:
+      Turn .s round its own middle.
+      Clears wrong-pivot, blank. The result passes.
+```
+
 It stops animations that are blank, frozen, flashing, covered, cut off, too faint,
-or different every time they play. Fixed rules decide. No model does, and whatever
+or different every time they play. In SVG and CSS it also stops entrances that
+vanish when they finish, misspelled keyframes, and motion that shows nothing to
+people who turn motion off. It runs no scripts, so it does not check GSAP, Framer
+Motion or canvas. Fixed rules decide. No model does, and whatever
 made the animation never approves it.
 
 **For agents**, `check_motion` over MCP returns the same report with pictures of
@@ -70,15 +87,23 @@ well-made files that used gradients or stars. Those fakes are now
 | | Version 2 | Now |
 | --- | --- | --- |
 | Its own fakes stopped | 0 of 5 | 5 of 5 |
-| All bad files in the exam stopped | | 26 of 26 |
-| Good files in the exam blocked | | 0 of 19 |
+| All bad files in the exam stopped | | 54 of 54 |
+| Good files in the exam blocked | | 0 of 38 |
 | Finished animations accepted from [Airbnb's Lottie samples](https://github.com/airbnb/lottie-ios/tree/master/Tests/Samples) | 22 of 68 | 62 of 68 |
+| Open-source SVG and CSS loaders accepted | Not supported | 230 of 230 |
+| The same loaders, broken on purpose, stopped | Not supported | 108 of 108 |
 
 Of the six it still blocks, five run code expressions and one keeps 14 of its 18
 layers where a web player never shows them. The limits were adjusted while looking
 at these files, so treat the numbers as a regression test, not as proof for files
 it has never seen. The sample folders for bug reports and still pictures are left out,
 and so are files over 400 kB. The version 2 figure counts only its file checks.
+
+The loaders come from svg-spinners, SVG-Loaders, SpinKit, loaders.css, Load Awesome,
+three-dots and SpinThatShit. The first runs wrongly blocked some of them. That was
+fixed in how files are framed and photographed, not by moving a limit. The broken
+copies were blunt: a misspelled name, a missing centre or duration, paused, invisible,
+or covered.
 
 > `check` is new and not in the 2.0.0 release yet. Run it from this repository.
 > `certify` still uses the narrower 2.0 file format rules on top of the gate, so it

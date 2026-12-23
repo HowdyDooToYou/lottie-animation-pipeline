@@ -11,9 +11,9 @@ const names = (layers: LayerMeasurements[]) => {
 };
 
 /** Layer names come from the file and end up in front of an agent, so they are kept short and on one line. */
-export function plainName(name: unknown, index: number): string {
+export function plainName(name: unknown, index: number, noun = 'Layer'): string {
   const text = typeof name === 'string' ? name.replace(/[\p{C}\s]+/gu, ' ').trim() : '';
-  return !text ? `Layer ${index + 1}` : text.length > 40 ? `${text.slice(0, 39)}…` : text;
+  return !text ? `${noun} ${index + 1}` : text.length > 40 ? `${text.slice(0, 39)}…` : text;
 }
 
 export interface Judgement { findings: Finding[]; checked: RuleId[]; backgrounds: MotionReport['backgrounds']; still?: MotionReport['still'] }
@@ -28,6 +28,7 @@ export function judge(m: Measurements, options: Pick<CheckOptions, 'loop' | 'bac
     frames: [m.firstFrame + from, m.firstFrame + to],
     seconds: [round(from / m.fps), round(to / m.fps)],
   });
+  const noun = m.noun ?? 'layer';
   const declared = Boolean(options.backgrounds?.length);
   const drawn = m.layers.filter((layer) => !layer.skip);
   const content = drawn.filter((layer) => !layer.backdrop);
@@ -92,10 +93,10 @@ export function judge(m: Measurements, options: Pick<CheckOptions, 'loop' | 'bac
   const parked = drawn.filter((layer) => layer.outsideMin >= LIMITS.parkedOutsideWarn && layer.outsideMin < 0.995 && fits(layer, m));
   if (hidden.length) {
     // a full-size backdrop hidden behind the artwork costs the viewer nothing
-    const lost = hidden.filter((layer) => !(layer.index > 0 && covers(layer, m) && layer.index === Math.max(...drawn.map((other) => other.index))));
+    const lost = hidden.filter((layer) => !(drawn.length > 1 && covers(layer, m) && layer.index === (m.firstIsBack ? Math.min : Math.max)(...drawn.map((other) => other.index))));
     const share = lost.length / drawn.length;
     // when nothing shows at all, the hidden layers are the reason; otherwise one spare layer is not worth blocking
-    add('hidden-layers', nothing || lost.length === drawn.length || (lost.length > 1 && share >= LIMITS.maxHiddenLayerShare) ? 'error' : 'warning', `${hidden.length} of ${drawn.length} layers ${m.layers.length < m.layerCount ? `looked at (the file has ${m.layerCount}) ` : ''}can never be seen: ${names(hidden)}.`, { measured: { hiddenLayers: hidden.length, layers: drawn.length }, limit: { hiddenShare: LIMITS.maxHiddenLayerShare }, where: { layers: hidden.map(ref) } });
+    add('hidden-layers', nothing || lost.length === drawn.length || (lost.length > 1 && share >= LIMITS.maxHiddenLayerShare) ? 'error' : 'warning', `${hidden.length} of ${drawn.length} ${noun}s ${m.layers.length < m.layerCount ? `looked at (the file has ${m.layerCount}) ` : ''}can never be seen: ${names(hidden)}.`, { measured: { hiddenLayers: hidden.length, layers: drawn.length }, limit: { hiddenShare: LIMITS.maxHiddenLayerShare }, where: { layers: hidden.map(ref) } });
   }
   for (const [severity, group] of [['error', parked.filter((layer) => layer.outsideMin >= LIMITS.maxParkedOutside)], ['warning', parked.filter((layer) => layer.outsideMin < LIMITS.maxParkedOutside)]] as const) {
     if (!group.length) continue;
@@ -109,12 +110,12 @@ export function judge(m: Measurements, options: Pick<CheckOptions, 'loop' | 'bac
     add('low-contrast', 'error', `Nothing stands out from what is behind it${on}: the strongest contrast is ${round(view.contrast, 1)}:1.`, { measured: { contrast: round(view.contrast, 1) }, limit: { contrast: LIMITS.minContrast }, where: { layers: best.map(ref) } });
   } else if (!declared && !nothing) {
     const lost = views.filter((other) => other !== view && other.contrast < LIMITS.minContrast);
-    for (const other of lost) add('background-dependent', 'warning', `It is hard to see on ${other.background.color}: the strongest contrast there is ${round(other.contrast, 1)}:1.`, { measured: { contrast: round(other.contrast, 1), background: other.background.color }, limit: { contrast: LIMITS.minContrast } });
+    for (const other of lost) add('background-dependent', 'warning', `It is hard to see on ${other.background.color}: the strongest contrast there is ${round(other.contrast, 1)}:1.`, { depends: true, measured: { contrast: round(other.contrast, 1), background: other.background.color }, limit: { contrast: LIMITS.minContrast } });
   }
 
   // ---- does it loop cleanly?
   if (options.loop !== false && !nothing && background.seam > m.pixels * LIMITS.loopJumpShare && background.seam > background.step * LIMITS.loopJumpRatio) {
-    add('loop-jump', options.loop ? 'error' : 'warning', `${pct(background.seam / m.pixels)} of the canvas jumps when the last frame returns to the first${options.loop ? '' : '. This only matters if it loops'}.`, { measured: { seamShare: round(background.seam / m.pixels) }, limit: { seamShare: LIMITS.loopJumpShare }, where: at(m.frames - 1, m.frames - 1) });
+    add('loop-jump', options.loop ? 'error' : 'warning', `${pct(background.seam / m.pixels)} of the canvas jumps when the last frame returns to the first${options.loop ? '' : '. This only matters if it loops'}.`, { ...(options.loop ? {} : { depends: true as const }), measured: { seamShare: round(background.seam / m.pixels) }, limit: { seamShare: LIMITS.loopJumpShare }, where: at(m.frames - 1, m.frames - 1) });
   }
 
   findings.sort((a, b) => Number(b.severity === 'error') - Number(a.severity === 'error'));
