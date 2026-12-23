@@ -34,6 +34,21 @@ export {
 } from './motion-knowledge/index.ts';
 export { createMotion } from './create-motion.ts';
 export {
+  applyPatch,
+  CannotCheckError,
+  checkMotion,
+  formatReport,
+  LIMITS,
+  REPORT_SCHEMA,
+  RULES,
+  type CheckOptions,
+  type Finding,
+  type MotionReport,
+  type PatchOperation,
+  type RuleId,
+  type Suggestion,
+} from '../gate/index.ts';
+export {
   createCandidateProvider,
   defineMotionProvider,
   normalizeMotionCandidate,

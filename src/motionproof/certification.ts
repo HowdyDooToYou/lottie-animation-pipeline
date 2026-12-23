@@ -1,4 +1,5 @@
 import { qualityGate, type QualityReport } from '../generator/quality-gate.ts';
+import { portabilityProblems } from '../gate/portable.ts';
 import { validateLottie } from '../generator/schema.ts';
 import type { RenderProbeResult } from '../generator/render-validation.ts';
 
@@ -28,42 +29,7 @@ export function inspectCandidate(animation: Record<string, unknown>): CandidateI
 }
 
 function assertPortableCandidate(animation: Record<string, unknown>): void {
-  const violations: string[] = [];
-  visit(animation, [], (value, path) => {
-    if (typeof value.x === 'string' && value.x.trim()) {
-      violations.push(`${formatPath(path)}.x (executable expression)`);
-    }
-    if (value.xt === true || value.xt === 1) {
-      violations.push(`${formatPath(path)}.xt (expression composition)`);
-    }
-    if (typeof value.fPath === 'string' && value.fPath.trim()) {
-      violations.push(`${formatPath(path)}.fPath (external font path)`);
-    }
-    if (
-      typeof value.ty === 'number'
-      && isRecord(value.ks)
-      && typeof value.ip === 'number'
-      && typeof value.op === 'number'
-      && (value.ty === 2 || value.ty === 6)
-    ) {
-      violations.push(
-        `${formatPath(path)} (unsupported ${value.ty === 2 ? 'image' : 'audio'} layer)`,
-      );
-    }
-  });
-
-  if (Array.isArray(animation.assets)) {
-    animation.assets.forEach((asset, index) => {
-      if (!isRecord(asset)) return;
-      if (
-        (typeof asset.p === 'string' && asset.p.trim())
-        || (typeof asset.u === 'string' && asset.u.trim())
-      ) {
-        violations.push(`assets[${index}] (external or embedded media asset)`);
-      }
-    });
-  }
-
+  const violations = portabilityProblems(animation);
   if (violations.length > 0) {
     throw new Error(
       'MotionProof accepts portable, expression-free vector Lottie only. '
@@ -194,33 +160,4 @@ function renderScore(probe: RenderProbeResult): number {
 function formatBytes(bytes: number): string {
   if (bytes < 1_000) return `${bytes} B`;
   return `${(bytes / 1_000).toFixed(bytes < 10_000 ? 1 : 0)} kB`;
-}
-
-function visit(
-  value: unknown,
-  path: Array<string | number>,
-  visitor: (value: Record<string, unknown>, path: Array<string | number>) => void,
-): void {
-  if (Array.isArray(value)) {
-    value.forEach((child, index) => visit(child, [...path, index], visitor));
-    return;
-  }
-  if (!isRecord(value)) return;
-  visitor(value, path);
-  for (const [key, child] of Object.entries(value)) {
-    visit(child, [...path, key], visitor);
-  }
-}
-
-function formatPath(path: Array<string | number>): string {
-  if (path.length === 0) return 'animation';
-  return path.reduce<string>((result, part) => (
-    typeof part === 'number'
-      ? `${result}[${part}]`
-      : result ? `${result}.${part}` : part
-  ), '');
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
 }

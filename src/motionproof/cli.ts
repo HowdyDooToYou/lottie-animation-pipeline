@@ -1,8 +1,7 @@
-#!/usr/bin/env node
-
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
+import { runCheck, runRules } from '../gate/commands.ts';
 import { createMotion } from './create-motion.ts';
 import type { MotionProofRequestInput, MotionProofResult, MotionProofTheme } from './contracts.ts';
 import { startMcpServer } from './mcp.ts';
@@ -14,13 +13,17 @@ interface CliIo {
   stderr: Pick<NodeJS.WriteStream, 'write'>;
 }
 
-const HELP = `MotionProof — motion that ships
+const HELP = `MotionProof: checks an animation the way a viewer would, before it ships
 
 Usage:
+  motionproof check <file...> [--strict] [--loop] [--evidence <folder>] [--json]
+  motionproof rules [rule] [--json]
   motionproof create "A calm checkout success state" [options]
   motionproof certify ./candidate.json --prompt "Describe the intended motion" [options]
   motionproof recipes [--json]
   motionproof mcp
+
+"motionproof check --help" lists every check option. The options below are for create and certify.
 
 Options:
   --id <slug>                 Bundle id (lowercase kebab-case)
@@ -48,6 +51,8 @@ export async function runCli(
     io.stdout.write(HELP);
     return 0;
   }
+  if (command === 'check') return await runCheck(rest, io);
+  if (command === 'rules') return runRules(rest, io);
   if (command === 'mcp') {
     await startMcpServer();
     return 0;

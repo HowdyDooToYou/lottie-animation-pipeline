@@ -25,6 +25,8 @@ export function findChromium(): string {
     if (fs.existsSync(candidate)) return candidate;
   }
 
+  for (const candidate of downloadedBrowsers()) return candidate;
+
   for (const binary of ['chromium', 'chromium-browser', 'google-chrome', 'chrome', 'msedge']) {
     try {
       const resolver = process.platform === 'win32' ? 'where.exe' : 'which';
@@ -39,6 +41,24 @@ export function findChromium(): string {
   }
 
   throw new Error(`No Chrome or Chromium found. Tried: ${candidates.join(', ')} — set CHROMIUM_BIN`);
+}
+
+/** Browsers downloaded by Playwright or Puppeteer, newest first. Most agent sandboxes have one. */
+function downloadedBrowsers(): string[] {
+  const home = os.homedir();
+  const cache = process.platform === 'darwin' ? path.join(home, 'Library/Caches') : process.platform === 'win32' ? process.env.LOCALAPPDATA ?? home : path.join(home, '.cache');
+  const inside = [
+    'chrome-linux64/chrome', 'chrome-linux/chrome', 'chrome-win/chrome.exe', 'chrome-win64/chrome.exe',
+    'chrome-mac/Chromium.app/Contents/MacOS/Chromium',
+    'chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing',
+    'chrome-mac-x64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing',
+  ];
+  const roots = [process.env.PLAYWRIGHT_BROWSERS_PATH, path.join(cache, 'ms-playwright'), path.join(home, '.cache/puppeteer/chrome')];
+  return roots.filter((root): root is string => Boolean(root) && fs.existsSync(root!)).flatMap((root) => fs.readdirSync(root)
+    .filter((name) => /^chromium-\d+$|^(?:linux|mac|win)/.test(name))
+    .sort((a, b) => b.localeCompare(a, undefined, { numeric: true }))
+    .flatMap((name) => inside.map((file) => path.join(root, name, file)))
+    .filter((file) => fs.existsSync(file)));
 }
 
 function chromiumCandidates(): string[] {

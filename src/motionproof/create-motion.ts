@@ -4,6 +4,8 @@ import path from 'node:path';
 
 import { z } from 'zod';
 
+import { checkMotion } from '../gate/check.ts';
+import type { MotionReport } from '../gate/types.ts';
 import {
   inspectCandidate,
   certifyCandidate,
@@ -148,6 +150,20 @@ export async function createMotion(
     }
 
     const certified = certifyCandidate(inspection, render.probe, render.poster.byteLength);
+    if (certified.certification) {
+      // The same gate as `motionproof check`: nothing is certified that a viewer would call broken.
+      let report;
+      try {
+        report = await checkMotion(animation, { chromiumPath: options.chromiumPath, suggest: false });
+      } catch (error) {
+        report = undefined;
+        certified.issues = [issueFromError('gate.not-checked', error, 'render', true)];
+      }
+      if (!report?.ok) {
+        certified.certification = undefined;
+        if (report) certified.issues = gateIssues(report);
+      }
+    }
     if (!certified.certification) {
       previousIssues = certified.issues;
       attempts.push({
@@ -226,6 +242,18 @@ export async function createMotion(
       }],
     attempts,
   } satisfies MotionProofFailure;
+}
+
+function gateIssues(report: MotionReport): MotionProofIssue[] {
+  return report.findings
+    .filter((finding) => finding.severity === 'error')
+    .map((finding) => ({
+      code: `gate.${finding.rule}`,
+      message: `${finding.problem} ${finding.fix}`,
+      stage: finding.rule.startsWith('file-') || finding.rule === 'broken-keyframes' ? 'schema' as const : 'render' as const,
+      retryable: true,
+      path: finding.where.layers?.[0]?.path ?? finding.where.paths?.[0],
+    }));
 }
 
 interface BundleInput {

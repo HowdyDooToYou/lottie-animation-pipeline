@@ -2,11 +2,11 @@
   <strong>MOTIONPROOF</strong>
 </p>
 
-<h1 align="center">Motion that ships.</h1>
+<h1 align="center">Agents can't see the animations they make. This can.</h1>
 
 <p align="center">
-  Prompt or recipe in. Certified Lottie, poster, preview, and proof out.<br />
-  Built for humans, Claude Code, Codex, and any agent that can call a CLI or MCP tool.
+  Plays every frame of a Lottie file in a real browser, says what a viewer would see go wrong,<br />
+  and hands back a fix it has already tested. For Claude Code, Codex, CI and people.
 </p>
 
 <p align="center">
@@ -24,6 +24,70 @@
 <p align="center">
   <img src="docs/assets/production-motion-showcase.gif" width="960" alt="A responsive Lottie evidence flow rendered in desktop and mobile compositions." />
 </p>
+
+## Check an animation
+
+```bash
+npm run motionproof -- check ./animation.json --strict --evidence ./evidence
+```
+
+```text
+BLOCKED  hero-orbit-card.json
+  Blocked: 2 problems to fix. First: All a viewer ever sees is an empty backdrop.
+
+  ✗ hidden-layers  6 of 7 layers can never be seen: “Ring 1 (Inner)”, “Ring 2 (Outer)”, “Orbit 1 (Mint)” and 3 more.
+      Fix    For each layer listed: move it above whatever covers it…
+
+  A fix that was tested:
+      Move “Background Solid” to the end of the layer list, so it sits behind the others instead of covering them.
+      Clears blank, hidden-layers. The result passes.
+```
+
+That is a real result, for a file this repository shipped as production-ready.
+
+It stops animations that are blank, frozen, flashing, covered, cut off, too faint,
+or different every time they play. Fixed rules decide. No model does, and whatever
+made the animation never approves it.
+
+**For agents**, `check_motion` over MCP returns the same report with pictures of
+each problem, so the agent can look, fix and check again until it passes. The
+[`check-motion` skill](plugins/motionproof/skills/check-motion/SKILL.md) teaches the loop.
+
+**For CI**, only exit code `0` is a pass. A file that could not be checked exits
+`3`, never `0`.
+
+Rules, limits, the report format, and what the gate cannot tell you:
+[`docs/gate.md`](docs/gate.md).
+
+### Why version 3
+
+MotionProof 2 certified a blank card with a drifting speck, a full-screen strobe,
+and three other fakes at 99 or 100 out of 100. It also refused
+well-made files that used gradients or stars. Those fakes are now
+[part of its exam](corpus/cases.ts), along with good animations it must not block.
+`npm run corpus` runs it:
+
+| | Version 2 | Now |
+| --- | --- | --- |
+| Its own fakes stopped | 0 of 5 | 5 of 5 |
+| All bad files in the exam stopped | | 26 of 26 |
+| Good files in the exam blocked | | 0 of 19 |
+| Finished animations accepted from [Airbnb's Lottie samples](https://github.com/airbnb/lottie-ios/tree/master/Tests/Samples) | 22 of 68 | 62 of 68 |
+
+Of the six it still blocks, five run code expressions and one keeps 14 of its 18
+layers where a web player never shows them. The limits were adjusted while looking
+at these files, so treat the numbers as a regression test, not as proof for files
+it has never seen. The sample folders for bug reports and still pictures are left out,
+and so are files over 400 kB. The version 2 figure counts only its file checks.
+
+> `check` is new and not in the 2.0.0 release yet. Run it from this repository.
+> `certify` still uses the narrower 2.0 file format rules on top of the gate, so it
+> refuses some files that `check` passes.
+
+## Create and certify
+
+The rest of this page covers the original compiler. `create` and `certify` now go
+through the same gate.
 
 MotionProof is a provider-neutral motion compiler. A model, coding agent, human, or
 deterministic recipe may propose an animation. MotionProof decides whether it is
