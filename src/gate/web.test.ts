@@ -7,7 +7,9 @@ import test from 'node:test';
 import { handleMcpRequest } from '../motionproof/mcp.ts';
 import { CannotCheckError, checkMotion } from './check.ts';
 import { runCheck } from './commands.ts';
+import { LOOK_QUESTIONS } from './look.ts';
 import { addStyles, kindOf } from './source.ts';
+import { runCli } from '../motionproof/cli.ts';
 import { applyPatch } from './suggest.ts';
 import { planTimeline, type Clip } from './timeline.ts';
 import type { MotionReport } from './types.ts';
@@ -101,4 +103,42 @@ test('the command line checks a stylesheet with its markup, and saves the fix as
   assert.equal(await runCheck([file, '--html', '<div class="ring"></div>', '--write-fix', fixed], io), 1);
   assert.match(await fs.readFile(fixed, 'utf8'), /animation-name: turn/);
   assert.equal(await runCheck([fixed, '--html', '<div class="ring"></div>', '--no-suggest'], io), 0);
+});
+
+test('look saves a film, repeats the request, and asks the questions, whether or not the rules pass', async (t) => {
+  const folder = await fs.mkdtemp(path.join(os.tmpdir(), 'motionproof-look-'));
+  t.after(async () => fs.rm(folder, { recursive: true, force: true }));
+  const out = { text: '' };
+  const io = { stdout: { write: (text: string) => { out.text += text; return true; } }, stderr: { write: () => true } };
+  const film = path.join(folder, 'films', 'lock.png');
+  // the reviewers rejected this one because the shackle floats away; every rule passes it
+  const lock = 'bench/2026-12-agents/files/with/t27.json';
+  assert.equal(await runCli(['look', lock, '--ask', 'A padlock that unlocks', '--background', '#ffffff', '--film', film], io), 0);
+  const png = await fs.readFile(film);
+  assert.equal(png.subarray(1, 4).toString(), 'PNG');
+  assert.ok(png.readUInt32BE(16) >= 1_500, 'twenty pictures big enough to see');
+  assert.match(out.text, /Asked for {2}A padlock that unlocks/);
+  for (const question of LOOK_QUESTIONS) assert.ok(out.text.includes(question));
+  assert.deepEqual(await fs.readdir(folder), ['films'], 'nothing else is written');
+  out.text = '';
+  assert.equal(await runCli(['check', lock, '--no-suggest'], io), 0);
+  assert.match(out.text, /motionproof look/, 'a pass points at the film');
+});
+
+test('over MCP the film comes first, with the request and the questions', async () => {
+  const response = await handleMcpRequest({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'check_motion', arguments: { source: page(`${RING} ${TURN}`), ask: 'A ring that turns' } } });
+  const result = response?.result as { structuredContent: MotionReport; content: { type: string; text?: string }[] };
+  assert.equal(result.structuredContent.look?.ask, 'A ring that turns');
+  assert.deepEqual(result.structuredContent.look?.questions, LOOK_QUESTIONS);
+  assert.deepEqual(result.content.slice(0, 3).map((part) => part.type), ['text', 'text', 'image']);
+  assert.match(result.content[1].text!, /film/i);
+});
+
+test('a slow loop is reported but never blocks, and faint work is told apart from empty work', async () => {
+  const slow = await checkMotion(page(`${RING.replace('1s', '60s')} ${TURN} @media (prefers-reduced-motion: reduce) { * { animation: none !important } }`), { strict: true, suggest: false });
+  assert.deepEqual([slow.ok, slow.findings.map((item) => item.rule)], [true, ['duration']]);
+  const pale = page(`${RING.replace('#767676', '#f1f5f9').replace('#1d4ed8', '#e2e8f0')} ${TURN}`);
+  const faint = await checkMotion(pale, { backgrounds: ['#ffffff'], suggest: false });
+  assert.deepEqual(faint.findings.filter((item) => item.severity === 'error').map((item) => item.rule), ['low-contrast']);
+  assert.equal((await checkMotion(pale, { backgrounds: ['#ffffff'], decorative: true, suggest: false })).ok, true);
 });

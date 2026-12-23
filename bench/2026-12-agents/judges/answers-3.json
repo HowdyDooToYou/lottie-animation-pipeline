@@ -1,0 +1,13 @@
+[
+  {
+    "code": "b99024",
+    "ship": true,
+    "defects": [
+      {
+        "what": "The heart's outline has a small kink on both the left and right sides where the upper lobes meet the lower body, so the silhouette looks slightly pinched instead of one smooth curve, in every frame.",
+        "level": "minor"
+      }
+    ],
+    "match": 4
+  }
+]

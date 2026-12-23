@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wrong password</title>
+<style>
+  html, body {
+    margin: 0;
+    min-height: 100%;
+    background: #ffffff;
+  }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #111827;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 24px;
+    box-sizing: border-box;
+  }
+  form {
+    width: 100%;
+    max-width: 320px;
+  }
+  .field {
+    animation: shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) 1 both;
+  }
+  label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  input[type="password"] {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: 44px;
+    padding: 0 12px;
+    font: inherit;
+    font-size: 16px;
+    color: #111827;
+    background: #ffffff;
+    border: 2px solid #dc2626;
+    border-radius: 8px;
+    outline: none;
+  }
+  .error {
+    margin: 8px 0 0;
+    font-size: 14px;
+    color: #b91c1c;
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70% { transform: translateX(-8px); }
+    20%, 40%, 60% { transform: translateX(8px); }
+    80% { transform: translateX(4px); }
+    90% { transform: translateX(-4px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .field { animation: none; }
+  }
+</style>
+</head>
+<body>
+  <form action="#" method="post">
+    <div class="field">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" value="wrongpass" autocomplete="current-password" aria-invalid="true" aria-describedby="password-error">
+      <p id="password-error" class="error">Wrong password</p>
+    </div>
+  </form>
+</body>
+</html>

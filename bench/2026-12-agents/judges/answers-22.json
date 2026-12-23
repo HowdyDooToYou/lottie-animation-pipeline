@@ -1,0 +1,134 @@
+[
+ {
+  "code": "86b87b",
+  "ship": true,
+  "defects": [],
+  "match": 5
+ },
+ {
+  "code": "f848e9",
+  "ship": true,
+  "defects": [],
+  "match": 5
+ },
+ {
+  "code": "5afc80",
+  "ship": false,
+  "defects": [
+   {
+    "what": "The shackle lifts completely clear of the body and ends tilted in mid-air with both legs detached, so from about 0.65 s and in the held final frame it looks like a broken padlock instead of one hinged open on one leg.",
+    "level": "blocker"
+   }
+  ],
+  "match": 3
+ },
+ {
+  "code": "e2c316",
+  "ship": true,
+  "defects": [],
+  "match": 5
+ },
+ {
+  "code": "ffe3f7",
+  "ship": true,
+  "defects": [
+   {
+    "what": "The placeholder shapes are a fairly dark slate, heavier than a skeleton state usually looks, so they read almost as solid content between sweeps.",
+    "level": "minor"
+   }
+  ],
+  "match": 5
+ },
+ {
+  "code": "b7424a",
+  "ship": true,
+  "defects": [],
+  "match": 5
+ },
+ {
+  "code": "c105bb",
+  "ship": true,
+  "defects": [],
+  "match": 5
+ },
+ {
+  "code": "a96c2f",
+  "ship": true,
+  "defects": [
+   {
+    "what": "The bell outline has a slight kink at each shoulder where the dome meets the flared sides.",
+    "level": "minor"
+   }
+  ],
+  "match": 5
+ },
+ {
+  "code": "67053d",
+  "ship": true,
+  "defects": [
+   {
+    "what": "The underside of the cloud is uneven, with circle bottoms bulging just below the flat base.",
+    "level": "minor"
+   },
+   {
+    "what": "The arrow starts fading while its tail still sticks out below the cloud, so it dissolves there instead of fully entering.",
+    "level": "minor"
+   },
+   {
+    "what": "The cloud sits empty and still for roughly 0.8 s between the arrow going in and the tick being drawn.",
+    "level": "minor"
+   }
+  ],
+  "match": 4
+ },
+ {
+  "code": "cffede",
+  "ship": true,
+  "defects": [],
+  "match": 5
+ },
+ {
+  "code": "7ea8e4",
+  "ship": true,
+  "defects": [
+   {
+    "what": "The word 'Done' only fades in from about 0.5 s, after the burst has spread out, so the confetti does not burst from behind it.",
+    "level": "minor"
+   },
+   {
+    "what": "The falling pieces fade to almost nothing around mid-frame by about 1.2 s, so the fall is short and faint.",
+    "level": "minor"
+   }
+  ],
+  "match": 4
+ },
+ {
+  "code": "068914",
+  "ship": true,
+  "defects": [],
+  "match": 5
+ },
+ {
+  "code": "661111",
+  "ship": true,
+  "defects": [],
+  "match": 5
+ },
+ {
+  "code": "0b628e",
+  "ship": true,
+  "defects": [],
+  "match": 5
+ },
+ {
+  "code": "7d7e66",
+  "ship": true,
+  "defects": [
+   {
+    "what": "The shake is only a few pixels wide and over in under half a second, so it is easy to miss.",
+    "level": "minor"
+   }
+  ],
+  "match": 5
+ }
+]

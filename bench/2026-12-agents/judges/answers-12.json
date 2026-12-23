@@ -1,0 +1,148 @@
+[
+ {
+  "code": "5c1cc5",
+  "ship": true,
+  "defects": [],
+  "match": 5
+ },
+ {
+  "code": "3a4402",
+  "ship": true,
+  "defects": [
+   {
+    "what": "The bolt turns semi-transparent as it pulses, so the edges of the green segments show through it.",
+    "level": "minor"
+   }
+  ],
+  "match": 5
+ },
+ {
+  "code": "76bad8",
+  "ship": true,
+  "defects": [
+   {
+    "what": "Both chat bubbles rest flush against the left and right edges of the screen with no margin.",
+    "level": "minor"
+   },
+   {
+    "what": "As they pop, the bubbles overshoot past the screen area onto the phone's white bezel.",
+    "level": "minor"
+   },
+   {
+    "what": "The first bubble is pale grey on a pale grey screen and is hard to see.",
+    "level": "minor"
+   }
+  ],
+  "match": 4
+ },
+ {
+  "code": "42fb2d",
+  "ship": true,
+  "defects": [
+   {
+    "what": "The pieces hang almost still at the top of the burst, then drop abruptly and leave within about half a second, so the fall feels rushed.",
+    "level": "minor"
+   }
+  ],
+  "match": 4
+ },
+ {
+  "code": "0a73ce",
+  "ship": false,
+  "defects": [
+   {
+    "what": "The phone's speaker bar is already floating alone in empty space at its final position while the outline slides up from below to meet it, so the phone looks broken in two for about 0.7 seconds.",
+    "level": "blocker"
+   }
+  ],
+  "match": 3
+ },
+ {
+  "code": "04f12c",
+  "ship": true,
+  "defects": [],
+  "match": 5
+ },
+ {
+  "code": "4575bd",
+  "ship": true,
+  "defects": [],
+  "match": 5
+ },
+ {
+  "code": "23017e",
+  "ship": true,
+  "defects": [],
+  "match": 5
+ },
+ {
+  "code": "37e24d",
+  "ship": true,
+  "defects": [],
+  "match": 5
+ },
+ {
+  "code": "860207",
+  "ship": true,
+  "defects": [
+   {
+    "what": "The front half of the orbit line is hidden behind the sun although the planet passes in front of it there.",
+    "level": "minor"
+   }
+  ],
+  "match": 5
+ },
+ {
+  "code": "1e10e8",
+  "ship": true,
+  "defects": [],
+  "match": 5
+ },
+ {
+  "code": "0e5158",
+  "ship": true,
+  "defects": [
+   {
+    "what": "The hills end in hard vertical and horizontal edges, so the ground reads as a cut-out slab against the matching background.",
+    "level": "minor"
+   }
+  ],
+  "match": 5
+ },
+ {
+  "code": "67053d",
+  "ship": true,
+  "defects": [
+   {
+    "what": "The arrow's tail fades out while still poking out below the cloud instead of going fully inside.",
+    "level": "minor"
+   },
+   {
+    "what": "The cloud's underside and sides have small uneven bumps where its shapes do not line up.",
+    "level": "minor"
+   },
+   {
+    "what": "Nothing happens for roughly 0.7 seconds between the arrow vanishing and the tick appearing.",
+    "level": "minor"
+   }
+  ],
+  "match": 4
+ },
+ {
+  "code": "661111",
+  "ship": true,
+  "defects": [],
+  "match": 5
+ },
+ {
+  "code": "b99024",
+  "ship": true,
+  "defects": [
+   {
+    "what": "The heart's outline has a visible kink on each side where the lobes meet the lower half, making it look slightly lumpy.",
+    "level": "minor"
+   }
+  ],
+  "match": 5
+ }
+]

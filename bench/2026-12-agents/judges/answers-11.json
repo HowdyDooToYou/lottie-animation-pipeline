@@ -1,0 +1,134 @@
+[
+  {
+    "code": "379afe",
+    "ship": true,
+    "defects": [],
+    "match": 5
+  },
+  {
+    "code": "b59af4",
+    "ship": true,
+    "defects": [
+      {
+        "what": "While the toast is rising (0.20 s) its soft shadow is cut off in a hard horizontal line at the bottom of its area.",
+        "level": "minor"
+      }
+    ],
+    "match": 5
+  },
+  {
+    "code": "b7424a",
+    "ship": true,
+    "defects": [
+      {
+        "what": "The teeth are petal-shaped, pinched at the root with small notches, so they look more like leaves than gear teeth.",
+        "level": "minor"
+      }
+    ],
+    "match": 5
+  },
+  {
+    "code": "6eddaf",
+    "ship": true,
+    "defects": [],
+    "match": 5
+  },
+  {
+    "code": "2dbb7e",
+    "ship": true,
+    "defects": [],
+    "match": 5
+  },
+  {
+    "code": "bb127a",
+    "ship": true,
+    "defects": [],
+    "match": 5
+  },
+  {
+    "code": "7b30b7",
+    "ship": true,
+    "defects": [],
+    "match": 5
+  },
+  {
+    "code": "6de630",
+    "ship": true,
+    "defects": [
+      {
+        "what": "At the far left of the orbit (3.00 s) the end of the front orbit line is drawn on top of the planet, leaving a small dark nick in it as it changes from front to back.",
+        "level": "minor"
+      }
+    ],
+    "match": 5
+  },
+  {
+    "code": "86b87b",
+    "ship": true,
+    "defects": [
+      {
+        "what": "A thin light seam shows along the hinge between the open flap and the envelope body.",
+        "level": "minor"
+      }
+    ],
+    "match": 5
+  },
+  {
+    "code": "cffede",
+    "ship": true,
+    "defects": [],
+    "match": 5
+  },
+  {
+    "code": "6e0032",
+    "ship": true,
+    "defects": [
+      {
+        "what": "The bolt's white outline is invisible on the empty part and cuts into the green, so at 0.65 s it leaves a stray white nick in the top edge of the fill, detached from the bolt.",
+        "level": "minor"
+      },
+      {
+        "what": "The green fill has square corners and sits flush with the bottom of the case but has a gap at the sides and top, so it does not fit the rounded case evenly.",
+        "level": "minor"
+      },
+      {
+        "what": "The full state is brief: it is already fading out at 2.60 s, while the empty state holds for about half a second.",
+        "level": "minor"
+      }
+    ],
+    "match": 4
+  },
+  {
+    "code": "6f2020",
+    "ship": true,
+    "defects": [],
+    "match": 5
+  },
+  {
+    "code": "a96c2f",
+    "ship": true,
+    "defects": [],
+    "match": 5
+  },
+  {
+    "code": "c105bb",
+    "ship": true,
+    "defects": [],
+    "match": 5
+  },
+  {
+    "code": "802221",
+    "ship": false,
+    "defects": [
+      {
+        "what": "The eight lighter hour marks are in the wrong places: they sit at about 35 and 55 degrees instead of 30 and 60, so they bunch in pairs at the diagonals and the hours are visibly uneven.",
+        "level": "blocker"
+      },
+      {
+        "what": "Those same marks are all drawn at 45 degrees, so they do not point at the centre of the clock.",
+        "level": "minor"
+      }
+    ],
+    "match": 4
+  }
+]

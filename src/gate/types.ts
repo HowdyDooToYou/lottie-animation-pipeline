@@ -1,3 +1,5 @@
+import type { Look } from './look.ts';
+
 /** The report is the product: agents read it, people read it, CI acts on it. */
 export const REPORT_SCHEMA = 'motionproof/report@3';
 
@@ -6,7 +8,7 @@ export type RuleId =
   | 'file-invalid' | 'file-unsafe' | 'broken-keyframes' | 'file-too-big' | 'duration'
   | 'blank' | 'too-small' | 'frozen' | 'flashing' | 'hidden-layers'
   | 'cut-off' | 'low-contrast' | 'background-dependent' | 'loop-jump'
-  | 'snap' | 'wrong-pivot' | 'reduced-motion';
+  | 'snap' | 'wrong-pivot' | 'reduced-motion' | 'sliced';
 
 export type Format = 'lottie' | 'svg' | 'css';
 
@@ -57,6 +59,12 @@ export interface CheckOptions {
   html?: string;
   /** CSS and HTML only: the size of the area it plays in, in CSS pixels. */
   size?: { width: number; height: number };
+  /** A loading placeholder or pure decoration: nobody has to make it out, so it may be faint. */
+  decorative?: boolean;
+  /** What was asked for, repeated in the report next to the film. */
+  ask?: string;
+  /** Where to save the film: twenty moments on one sheet, to look at. */
+  film?: string;
   /** Treat warnings as errors. Recommended for files an agent has just made. */
   strict?: boolean;
   /** Folder for evidence images. Nothing is written without it. */
@@ -83,7 +91,9 @@ export interface MotionReport {
   /** A change the gate worked out and then re-checked. Never applied for you. */
   suggestion?: Suggestion;
   progress?: { fixed: RuleId[]; remaining: RuleId[]; introduced: RuleId[] };
-  evidence?: { overview?: string; images?: { rule: RuleId | 'overview'; png: string }[] };
+  evidence?: { film?: string; images?: { rule: RuleId | 'film'; png: string }[] };
+  /** What to do with the film. Present whenever one was made. */
+  look?: Look;
 }
 
 /** What the browser measured. Kept free of judgement so the rules can be tested without a browser. */
@@ -104,6 +114,8 @@ export interface BackgroundMeasurements {
   color: string;
   /** Per frame: pixels that stand out from the frame's dominant colour. */
   visible: number[];
+  /** Most pixels that stand out at all, however faintly. */
+  faintPeak: number;
   /** Per frame: box round those pixels as [x, y, w, h] in canvas units, or null. */
   box: ([number, number, number, number] | null)[];
   /** Per frame: most pixels visibly different from the frame before, a quarter second before, a second before, or the first frame. A shift too small to notice does not count, and counting stops at a hundredth of the canvas. */
@@ -128,9 +140,13 @@ export interface LayerMeasurements {
   contrast: number[];
   /** Most pixels it ever visibly contributes, per background. */
   shown: number[];
+  /** Most pixels it ever changes at all, however faintly. */
+  faint: number;
   /** Covers nearly the whole canvas, so it is a backdrop rather than content. */
   backdrop: boolean;
   /** Smallest share of the layer that sat outside the canvas at any sampled moment it was present. */
+  /** The worst straight cut the edge of the picture makes through it: share of that side, and how many of the looked-at moments showed one. */
+  sliced?: { share: number; moments: number; of: number; frame: number; side: 'top' | 'right' | 'bottom' | 'left' };
   outsideMin: number;
   outsideMax: number;
   box: [number, number, number, number] | null;

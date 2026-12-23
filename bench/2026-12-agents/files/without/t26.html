@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loading</title>
+<style>
+  html, body {
+    margin: 0;
+    height: 100%;
+    background: #ffffff;
+  }
+
+  body {
+    display: grid;
+    place-items: center;
+  }
+
+  .loader {
+    display: grid;
+    grid-template-columns: repeat(3, 12px);
+    grid-template-rows: repeat(3, 12px);
+    gap: 6px;
+  }
+
+  .cell {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    background: #4f46e5;
+    transform-origin: 50% 50%;
+    animation: wave 1.2s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  /* Diagonal wave: each cell lags its top-left neighbour by 0.12s. */
+  .d0 { animation-delay: 0s; }
+  .d1 { animation-delay: 0.12s; }
+  .d2 { animation-delay: 0.24s; }
+  .d3 { animation-delay: 0.36s; }
+  .d4 { animation-delay: 0.48s; }
+
+  @keyframes wave {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(0.3); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cell {
+      animation-duration: 2.4s;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="loader" role="status" aria-label="Loading">
+    <span class="cell d0"></span>
+    <span class="cell d1"></span>
+    <span class="cell d2"></span>
+    <span class="cell d1"></span>
+    <span class="cell d2"></span>
+    <span class="cell d3"></span>
+    <span class="cell d2"></span>
+    <span class="cell d3"></span>
+    <span class="cell d4"></span>
+  </div>
+</body>
+</html>

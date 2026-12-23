@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live badge</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { display: grid; place-items: center; background: #0f172a; }
+  .live {
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 10px 20px 10px 18px;
+    border: 1px solid rgba(248, 113, 113, .35); border-radius: 999px;
+    background: rgba(239, 68, 68, .12);
+    box-shadow: 0 0 24px rgba(239, 68, 68, .25);
+    color: #f8fafc;
+    font: 600 18px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    letter-spacing: .02em;
+  }
+  .dot { position: relative; width: 12px; height: 12px; border-radius: 50%; background: #ef4444; }
+  .dot { box-shadow: 0 0 8px 2px rgba(239, 68, 68, .7); animation: glow 1.8s ease-in-out infinite; }
+  .dot::before, .dot::after {
+    content: ""; position: absolute; inset: 0; border-radius: 50%;
+    border: 2px solid #f87171; box-sizing: border-box; opacity: 0;
+    animation: ring 1.8s cubic-bezier(.2, .6, .35, 1) infinite;
+  }
+  .dot::after { animation-delay: .9s; }
+  @keyframes ring {
+    0%   { transform: scale(1);   opacity: .9; }
+    100% { transform: scale(2.6); opacity: 0; }
+  }
+  @keyframes glow {
+    50% { box-shadow: 0 0 14px 4px rgba(239, 68, 68, .9); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dot, .dot::before, .dot::after { animation: none; }
+    .dot::before { opacity: .5; transform: scale(1.8); }
+  }
+</style>
+</head>
+<body>
+  <div class="live"><span class="dot" aria-hidden="true"></span>Live</div>
+</body>
+</html>

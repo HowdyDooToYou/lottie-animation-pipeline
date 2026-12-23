@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" role="img" aria-labelledby="t">
+  <title id="t">Line chart</title>
+  <style>
+    .line { stroke-dasharray: 100 200; animation: draw 2.6s infinite; }
+    .dot { transform-box: fill-box; transform-origin: center; animation: dot 2.6s infinite; }
+    .series { animation: series 2.6s linear infinite; }
+    @keyframes draw {
+      0%, 6%    { stroke-dashoffset: 101; animation-timing-function: cubic-bezier(.45, 0, .35, 1); }
+      56%, 100% { stroke-dashoffset: 0; }
+    }
+    @keyframes dot {
+      0%, 55%   { opacity: 0; transform: scale(0); animation-timing-function: ease-out; }
+      63%       { opacity: 1; transform: scale(1.3); animation-timing-function: ease-in-out; }
+      69%, 100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes series {
+      0%, 88%   { opacity: 1; }
+      96%, 100% { opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { .line, .dot, .series { animation: none; } }
+  </style>
+  <path d="M6 7V41H43" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g class="series">
+    <path class="line" d="M11 33L19 23L26 28L33 17L40 12" pathLength="100" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle class="dot" cx="40" cy="12" r="3.5" fill="#f8fafc"/>
+  </g>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="160" viewBox="0 0 240 160" role="img" aria-labelledby="title">
+  <title id="title">Night sky with a crescent moon, twinkling stars and a drifting cloud</title>
+  <style>
+    .star { fill: #f8fafc; transform-box: fill-box; transform-origin: center; animation: twinkle 3s ease-in-out infinite; }
+    .s1 { animation-duration: 2.6s; animation-delay: -0.2s; }
+    .s2 { animation-duration: 3.4s; animation-delay: -1.9s; }
+    .s3 { animation-duration: 2.9s; animation-delay: -1.1s; }
+    .s4 { animation-duration: 4.1s; animation-delay: -3.0s; }
+    .s5 { animation-duration: 3.1s; animation-delay: -2.4s; }
+    .s6 { animation-duration: 3.7s; animation-delay: -0.8s; }
+    .s7 { animation-duration: 2.4s; animation-delay: -1.5s; }
+    .s8 { animation-duration: 4.4s; animation-delay: -2.1s; }
+    /* The resting transform is where the cloud sits when motion is off. */
+    .cloud { transform: translate(68px, 0); animation: drift 18s linear -9s infinite; }
+    @keyframes twinkle {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: .25; transform: scale(.6); }
+    }
+    @keyframes drift {
+      from { transform: translate(-90px, 0); }
+      to { transform: translate(246px, 0); }
+    }
+    @media (prefers-reduced-motion: reduce) { .star, .cloud { animation: none; } }
+  </style>
+
+  <!-- Four-point sparkles and small round stars -->
+  <g transform="translate(34 30)"><path class="star s1" d="M0-7Q1-1 7 0Q1 1 0 7Q-1 1-7 0Q-1-1 0-7Z"/></g>
+  <g transform="translate(92 20)"><circle class="star s2" r="1.8"/></g>
+  <g transform="translate(120 56)"><path class="star s3" d="M0-5Q.7-.7 5 0Q.7.7 0 5Q-.7.7-5 0Q-.7-.7 0-5Z"/></g>
+  <g transform="translate(58 76)"><circle class="star s4" r="1.5"/></g>
+  <g transform="translate(214 92)"><path class="star s5" d="M0-6Q.8-.8 6 0Q.8.8 0 6Q-.8.8-6 0Q-.8-.8 0-6Z"/></g>
+  <g transform="translate(24 118)"><circle class="star s6" r="2"/></g>
+  <g transform="translate(142 18)"><circle class="star s7" r="1.4"/></g>
+  <g transform="translate(108 128)"><circle class="star s8" r="1.7"/></g>
+
+  <!-- Crescent moon: outer arc, then a shallower inner arc back -->
+  <path fill="#fde68a" d="M172 24A28 28 0 1 0 208 62A30 30 0 0 1 172 24Z"/>
+
+  <g class="cloud">
+    <path fill="#64748b" d="M16 92C7 92 0 86 0 78.500C0 71.500 6 66 13.500 65.500C15 55 24 48 35 48C44 48 51.500 53 54.500 60.500C56.500 59.500 59 59 61.500 59C70 59 76.500 65 77 72.500C82 73.500 86 77.500 86 82.500C86 88 81 92 75 92Z"/>
+  </g>
+</svg>

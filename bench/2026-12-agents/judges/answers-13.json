@@ -1,0 +1,149 @@
+[
+ {
+  "code": "6acc29",
+  "ship": true,
+  "defects": [
+   {
+    "what": "The wisps drift unevenly, so two of them often bunch up almost touching while a wide gap opens beside the third.",
+    "level": "minor"
+   },
+   {
+    "what": "The steam rises only a very short distance and starts well clear of the coffee, so the rise reads weakly.",
+    "level": "minor"
+   }
+  ],
+  "match": 4
+ },
+ {
+  "code": "ed5c86",
+  "ship": true,
+  "defects": [
+   {
+    "what": "While the dot fades in, the end of the blue line shows through it for a moment.",
+    "level": "minor"
+   }
+  ],
+  "match": 5
+ },
+ {
+  "code": "584c97",
+  "ship": true,
+  "defects": [
+   {
+    "what": "While the dot fades in and out, the end of the blue line shows through it for a moment.",
+    "level": "minor"
+   }
+  ],
+  "match": 5
+ },
+ {
+  "code": "8e4d1a",
+  "ship": true,
+  "defects": [],
+  "match": 5
+ },
+ {
+  "code": "a137c1",
+  "ship": false,
+  "defects": [
+   {
+    "what": "From about 4.3 s the cloud is sliced off by a straight vertical edge in the middle of open sky as it leaves on the right, and it stays visibly cut for well over a second.",
+    "level": "blocker"
+   }
+  ],
+  "match": 4
+ },
+ {
+  "code": "7ed742",
+  "ship": true,
+  "defects": [
+   {
+    "what": "The plane tips slightly nose-down at the very start and at the end of the flight, so it finishes pointing down instead of climbing away to the top right.",
+    "level": "minor"
+   }
+  ],
+  "match": 5
+ },
+ {
+  "code": "7d7e66",
+  "ship": true,
+  "defects": [],
+  "match": 5
+ },
+ {
+  "code": "e2c68d",
+  "ship": true,
+  "defects": [
+   {
+    "what": "The badge is slightly wider than it is tall, so it looks like a squashed circle.",
+    "level": "minor"
+   },
+   {
+    "what": "The badge sits just off the bell's shoulder without overlapping it, so it looks a little detached.",
+    "level": "minor"
+   }
+  ],
+  "match": 5
+ },
+ {
+  "code": "ddeb67",
+  "ship": true,
+  "defects": [],
+  "match": 5
+ },
+ {
+  "code": "b5ea72",
+  "ship": true,
+  "defects": [
+   {
+    "what": "The badge sits just off the bell's shoulder without overlapping it, so it looks a little detached.",
+    "level": "minor"
+   }
+  ],
+  "match": 5
+ },
+ {
+  "code": "5afc80",
+  "ship": false,
+  "defects": [
+   {
+    "what": "The shackle lifts completely out of the body and ends floating in the air with both legs detached, so the lock looks broken apart instead of unlocked.",
+    "level": "blocker"
+   }
+  ],
+  "match": 3
+ },
+ {
+  "code": "068914",
+  "ship": true,
+  "defects": [],
+  "match": 5
+ },
+ {
+  "code": "60e403",
+  "ship": false,
+  "defects": [
+   {
+    "what": "The shackle comes completely off the body and ends as a tilted arc floating above it with neither leg attached, so the lock looks broken apart instead of unlocked.",
+    "level": "blocker"
+   },
+   {
+    "what": "The shackle has almost no straight legs, so once it is lifted it reads as a loose hook more than a padlock shackle.",
+    "level": "minor"
+   }
+  ],
+  "match": 3
+ },
+ {
+  "code": "0686e2",
+  "ship": true,
+  "defects": [],
+  "match": 5
+ },
+ {
+  "code": "f848e9",
+  "ship": true,
+  "defects": [],
+  "match": 5
+ }
+]

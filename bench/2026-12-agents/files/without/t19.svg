@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Coffee cup with three rising steam wisps">
+  <style>
+    .bg { fill: #ffffff; }
+    .wisp {
+      fill: none;
+      stroke: #9ca3af;
+      stroke-width: 3;
+      stroke-linecap: round;
+      opacity: 0;
+      animation: rise 2.8s ease-in-out infinite;
+    }
+    .wisp-1 { animation-delay: 0s; }
+    .wisp-2 { animation-delay: 0.9s; }
+    .wisp-3 { animation-delay: 1.8s; }
+    @keyframes rise {
+      0%   { opacity: 0;   transform: translate(0px, 6px); }
+      15%  { opacity: 0.9; }
+      50%  { opacity: 0.6; transform: translate(4px, -8px); }
+      75%  { opacity: 0.3; transform: translate(-3px, -13px); }
+      100% { opacity: 0;   transform: translate(2px, -18px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .wisp { animation: none; opacity: 0.6; }
+    }
+  </style>
+  <rect class="bg" x="0" y="0" width="120" height="120"/>
+
+  <!-- steam -->
+  <path class="wisp wisp-1" d="M44 46 C40 38 48 32 44 24 C41 18 46 12 44 6"/>
+  <path class="wisp wisp-2" d="M57 44 C53 36 61 30 57 22 C54 16 59 10 57 4"/>
+  <path class="wisp wisp-3" d="M70 46 C66 38 74 32 70 24 C67 18 72 12 70 6"/>
+
+  <!-- saucer -->
+  <ellipse cx="56" cy="96" rx="38" ry="5" fill="#d6d3d1"/>
+
+  <!-- handle -->
+  <path d="M80 62 C93 60 94 78 79 78" fill="none" stroke="#78350f" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- cup body -->
+  <path d="M32 54 H80 V72 C80 84 70 92 56 92 C42 92 32 84 32 72 Z" fill="#b45309"/>
+
+  <!-- coffee surface -->
+  <ellipse cx="56" cy="54" rx="24" ry="4" fill="#78350f"/>
+</svg>

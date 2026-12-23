@@ -24,17 +24,32 @@ export const CHECK_HELP = `motionproof check <file...> [options]
   --size <width>x<height>  CSS and HTML: the exact box it plays in. Without it, what is drawn is framed.
   --strict                 Treat warnings as failures. Use this for files you just made.
   --evidence <folder>      Save pictures of every problem.
+  --film <file.png>        Save twenty moments on one sheet, to look at.
+  --ask <text>             What was asked for. Printed next to the film.
+  --decorative             A loading placeholder or pure decoration, which may be faint.
   --since <report.json>    Say what changed since an earlier --json result.
   --write-fix <file>       Save a copy with the tested fix applied. The original is not touched.
   --no-suggest             Skip looking for a fix (faster).
   --chromium <path>        Browser to use.
   --json                   Print JSON only.
 
+  motionproof look <file> --ask "what was asked for" [options]
+  Checks with --strict, makes the film, and lists what to look for in it. Use this before
+  saying an animation is ready. Saves <name>.film.png here unless --film says otherwise.
+
   Exit codes: 0 passed, 1 blocked, 2 wrong usage, 3 could not be checked.
   motionproof rules [rule] [--json] explains every rule and its limit.
 `;
 
 class UsageError extends Error {}
+
+export async function runLook(args: string[], io: Io): Promise<number> {
+  const file = args.find((arg, i) => !arg.startsWith('--') && !(args[i - 1]?.startsWith('--') && !FLAGS.has(args[i - 1].slice(2))));
+  const film = args.includes('--film') || !file ? [] : ['--film', `${path.basename(file, path.extname(file))}.film.png`];
+  return await runCheck([...args, ...film, ...(args.includes('--strict') ? [] : ['--strict'])], io);
+}
+
+const FLAGS = new Set(['loop', 'strict', 'json', 'no-suggest', 'help', 'decorative']);
 
 export async function runCheck(args: string[], io: Io): Promise<number> {
   const files: string[] = [];
@@ -46,15 +61,15 @@ export async function runCheck(args: string[], io: Io): Promise<number> {
       const arg = args[i];
       if (!arg.startsWith('--')) { files.push(arg); continue; }
       const name = arg.slice(2);
-      if (['loop', 'strict', 'json', 'no-suggest', 'help'].includes(name)) { flags.add(name); continue; }
-      if (!['background', 'evidence', 'since', 'write-fix', 'chromium', 'html', 'size'].includes(name)) throw new UsageError(`Unknown option ${arg}`);
+      if (FLAGS.has(name)) { flags.add(name); continue; }
+      if (!['background', 'evidence', 'since', 'write-fix', 'chromium', 'html', 'size', 'film', 'ask'].includes(name)) throw new UsageError(`Unknown option ${arg}`);
       const value = args[i += 1];
       if (!value || value.startsWith('--')) throw new UsageError(`${arg} needs a value`);
       if (name === 'background') backgrounds.push(value); else values[name] = value;
     }
     if (flags.has('help')) { io.stdout.write(CHECK_HELP); return EXIT.passed; }
     if (!files.length) throw new UsageError('Name at least one file to check.');
-    if (files.length > 1 && (values.since || values['write-fix'])) throw new UsageError('--since and --write-fix work on one file at a time.');
+    if (files.length > 1 && (values.since || values['write-fix'] || values.film)) throw new UsageError('--since, --write-fix and --film work on one file at a time.');
     for (const color of backgrounds) if (!/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(color)) throw new UsageError(`--background needs a colour like #ffffff, not "${color}"`);
     if (values.size && !/^\d{2,4}x\d{2,4}$/i.test(values.size)) throw new UsageError(`--size needs width and height in pixels, like 400x300, not "${values.size}"`);
     if (values['write-fix'] && path.resolve(values['write-fix']) === path.resolve(files[0])) throw new UsageError('--write-fix must name a new file, so the original is kept.');
@@ -72,7 +87,7 @@ export async function runCheck(args: string[], io: Io): Promise<number> {
     try {
       const animation = await readAnimation(file);
       const options: CheckOptions = {
-        backgrounds, loop: flags.has('loop'), strict: flags.has('strict'), suggest: !flags.has('no-suggest'), html: await readMarkup(values.html), size: values.size ? { width, height } : undefined, chromiumPath: values.chromium,
+        backgrounds, loop: flags.has('loop'), strict: flags.has('strict'), suggest: !flags.has('no-suggest'), decorative: flags.has('decorative'), film: values.film, ask: values.ask, html: await readMarkup(values.html), size: values.size ? { width, height } : undefined, chromiumPath: values.chromium,
         evidenceDirectory: values.evidence && (files.length > 1 ? path.join(values.evidence, path.basename(file, path.extname(file))) : values.evidence),
         since: values.since ? await readSince(values.since, file) : undefined,
       };

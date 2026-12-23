@@ -6,6 +6,7 @@ import puppeteer, { type Browser, type Page } from 'puppeteer-core';
 import { findChromium } from '../generator/render-validation.ts';
 import { chromiumLaunchArguments } from '../motionproof/render.ts';
 import type { Judgement } from './judge.ts';
+import { lookAt } from './look.ts';
 import { drawStrip } from './probe.ts';
 import { RULES } from './rules.ts';
 import type { CheckOptions, Finding, Measurements, MotionReport, RuleId } from './types.ts';
@@ -44,14 +45,18 @@ export async function attachEvidence(page: Page, report: MotionReport, m: Measur
   const spread = (from: number, to: number, count: number) => [...new Set(Array.from({ length: count }, (_, i) => Math.round(from + ((to - from) * i) / Math.max(1, count - 1))))];
   const images: NonNullable<NonNullable<MotionReport['evidence']>['images']> = [];
   report.evidence = {};
-  const save = async (name: string, rule: RuleId | 'overview', png: string): Promise<string | undefined> => {
+  const save = async (name: string, rule: RuleId | 'film', png: string): Promise<string | undefined> => {
     if (options.inlineEvidence) images.push({ rule, png });
     if (!directory) return undefined;
     const file = path.join(directory, name);
     await fs.writeFile(file, Buffer.from(png, 'base64'));
     return file;
   };
-  report.evidence.overview = await save('overview.png', 'overview', await drawStrip(page, { frames: spread(0, m.frames - 1, 8), background: best }));
+  const film = await drawStrip(page, { frames: spread(0, m.frames - 1, 20), background: options.backgrounds?.length ? judgement.backgrounds[0].color : best, cell: 300, columns: 5 });
+  report.evidence.film = await save('film.png', 'film', film);
+  if (options.film) { report.evidence.film = path.resolve(options.film); await fs.mkdir(path.dirname(report.evidence.film), { recursive: true }); await fs.writeFile(report.evidence.film, Buffer.from(film, 'base64')); }
+  report.look = lookAt(options.ask, report.evidence.film);
+  if (!directory && !options.inlineEvidence) return;
   for (const [i, item] of report.findings.entries()) {
     const [from, to] = item.where.frames ?? [m.firstFrame, m.firstFrame + m.frames - 1];
     if (item.rule === 'hidden-layers' || item.rule === 'reduced-motion') continue; // nothing to photograph: that is the point

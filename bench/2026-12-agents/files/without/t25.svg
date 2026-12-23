@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Clock: the minute hand turns twelve times for each turn of the hour hand">
+  <!-- Face -->
+  <circle cx="100" cy="100" r="92" fill="#f8fafc" stroke="#334155" stroke-width="4"/>
+
+  <!-- Hour marks -->
+  <g stroke="#334155" stroke-width="4" stroke-linecap="round">
+    <line x1="100" y1="22" x2="100" y2="34"/>
+    <line x1="178" y1="100" x2="166" y2="100"/>
+    <line x1="100" y1="178" x2="100" y2="166"/>
+    <line x1="22" y1="100" x2="34" y2="100"/>
+  </g>
+  <g stroke="#94a3b8" stroke-width="2" stroke-linecap="round">
+    <line x1="146.5" y1="34.5" x2="139.5" y2="41.5"/>
+    <line x1="165.5" y1="53.5" x2="158.5" y2="60.5"/>
+    <line x1="165.5" y1="146.5" x2="158.5" y2="139.5"/>
+    <line x1="146.5" y1="165.5" x2="139.5" y2="158.5"/>
+    <line x1="53.5" y1="165.5" x2="60.5" y2="158.5"/>
+    <line x1="34.5" y1="146.5" x2="41.5" y2="139.5"/>
+    <line x1="34.5" y1="53.5" x2="41.5" y2="60.5"/>
+    <line x1="53.5" y1="34.5" x2="60.5" y2="41.5"/>
+  </g>
+
+  <!-- Hour hand: one full turn every 48 s -->
+  <line x1="100" y1="100" x2="100" y2="58" stroke="#1e293b" stroke-width="8" stroke-linecap="round">
+    <animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100"
+                      dur="48s" repeatCount="indefinite"/>
+  </line>
+
+  <!-- Minute hand: one full turn every 4 s, twelve times faster than the hour hand -->
+  <line x1="100" y1="100" x2="100" y2="30" stroke="#0f172a" stroke-width="5" stroke-linecap="round">
+    <animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100"
+                      dur="4s" repeatCount="indefinite"/>
+  </line>
+
+  <!-- Centre cap -->
+  <circle cx="100" cy="100" r="6" fill="#334155"/>
+</svg>

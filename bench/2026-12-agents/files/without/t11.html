@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feature cards</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #ffffff;
+    color: #0f172a;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    padding: 48px 24px;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 1040px;
+    margin: 0 auto;
+    list-style: none;
+  }
+  .card {
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, .06), 0 8px 24px rgba(15, 23, 42, .06);
+    /* "backwards" hides each card only during its delay; the resting style stays visible. */
+    animation: rise .6s cubic-bezier(.22, 1, .36, 1) backwards;
+  }
+  .card:nth-child(2) { animation-delay: .12s; }
+  .card:nth-child(3) { animation-delay: .24s; }
+  .card:nth-child(4) { animation-delay: .36s; }
+  .icon {
+    display: block;
+    width: 40px;
+    height: 40px;
+    padding: 8px;
+    margin-bottom: 16px;
+    border-radius: 10px;
+    background: #eef2ff;
+    fill: none;
+    stroke: #4f46e5;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  h2 { font-size: 1rem; line-height: 1.4; margin-bottom: 6px; }
+  p { font-size: .875rem; line-height: 1.55; color: #475569; }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @media (max-width: 840px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 480px) { .cards { grid-template-columns: minmax(0, 1fr); } }
+  @media (prefers-reduced-motion: reduce) { .card { animation: none; } }
+</style>
+</head>
+<body>
+  <ul class="cards">
+    <li class="card">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
+      <h2>Fast setup</h2>
+      <p>Connect your tools and get your team working in minutes.</p>
+    </li>
+    <li class="card">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/><path d="m9 12 2 2 4-4"/></svg>
+      <h2>Secure by default</h2>
+      <p>Role-based access keeps the right data with the right people.</p>
+    </li>
+    <li class="card">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+      <h2>Clear insights</h2>
+      <p>See progress at a glance with reports that are easy to share.</p>
+    </li>
+    <li class="card">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5a3 3 0 0 1 0 6M18 14.5c1.8.9 3 2.9 3 5.5"/></svg>
+      <h2>Built for teams</h2>
+      <p>Comment, assign and hand off work without leaving the page.</p>
+    </li>
+  </ul>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="30 90 340 300" width="340" height="300" role="img" aria-label="An envelope opens and a letter rises out of it">
+<style>
+.front-flap{transform:scaleY(0);visibility:hidden;animation:fold .35s cubic-bezier(.5,0,1,1) .4s both}
+.back-flap{transform:scaleY(1);animation:unfold .35s cubic-bezier(0,0,.4,1) .75s both}
+.letter{transform:translateY(-95px);animation:rise 1s cubic-bezier(.3,.9,.3,1) 1.15s both}
+@keyframes fold{from{transform:scaleY(1);visibility:visible}99%{visibility:visible}to{transform:scaleY(0);visibility:hidden}}
+@keyframes unfold{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes rise{from{transform:translateY(0)}to{transform:translateY(-95px)}}
+@media (prefers-reduced-motion:reduce){.front-flap,.back-flap,.letter{animation:none}}
+</style>
+<rect x="60" y="200" width="280" height="170" rx="6" fill="#1e3a8a"/>
+<g transform="translate(200 200)"><path class="back-flap" d="M-140 0L-10 -76Q0 -82 10 -76L140 0Z" fill="#1d4ed8"/></g>
+<g class="letter">
+<rect x="82" y="206" width="236" height="160" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="106" y="230" width="92" height="12" rx="6" fill="#2563eb"/>
+<g fill="#cbd5e1"><rect x="106" y="256" width="188" height="8" rx="4"/><rect x="106" y="276" width="188" height="8" rx="4"/><rect x="106" y="296" width="132" height="8" rx="4"/></g>
+</g>
+<path d="M60 200L200 268L340 200V364Q340 370 334 370H66Q60 370 60 364Z" fill="#3b82f6"/>
+<path d="M63 368L183 275Q200 262 217 275L337 368" fill="none" stroke="#60a5fa" stroke-width="3" stroke-linecap="round"/>
+<g transform="translate(200 200)"><path class="front-flap" d="M-140 0H140L10 76Q0 83 -10 76Z" fill="#2563eb"/></g>
+</svg>

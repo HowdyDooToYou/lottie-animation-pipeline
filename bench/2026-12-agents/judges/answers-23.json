@@ -1,0 +1,144 @@
+[
+  {
+    "code": "0686e2",
+    "ship": true,
+    "defects": [],
+    "match": 5
+  },
+  {
+    "code": "3a4402",
+    "ship": true,
+    "defects": [
+      {
+        "what": "When the bolt dims at the top of its pulse, the edges of the green bars show through its white fill, so it looks muddy over the second and third bars.",
+        "level": "minor"
+      }
+    ],
+    "match": 5
+  },
+  {
+    "code": "ddeb67",
+    "ship": true,
+    "defects": [],
+    "match": 5
+  },
+  {
+    "code": "a137c1",
+    "ship": false,
+    "defects": [
+      {
+        "what": "As the cloud drifts right it is sliced off by a hard vertical edge in open sky (from about 4.3 s, about half of it gone by 6.0 s), because the artwork's boundary cuts it instead of it fading or leaving cleanly.",
+        "level": "blocker"
+      },
+      {
+        "what": "The lower right star sits half under the cloud's flat base, so only its bottom point pokes out for several seconds.",
+        "level": "minor"
+      }
+    ],
+    "match": 3
+  },
+  {
+    "code": "04f12c",
+    "ship": true,
+    "defects": [],
+    "match": 5
+  },
+  {
+    "code": "5c1cc5",
+    "ship": true,
+    "defects": [
+      {
+        "what": "The beam's fading trail is built from visible wedge steps rather than a smooth gradient.",
+        "level": "minor"
+      }
+    ],
+    "match": 5
+  },
+  {
+    "code": "6eddaf",
+    "ship": true,
+    "defects": [],
+    "match": 5
+  },
+  {
+    "code": "b47580",
+    "ship": true,
+    "defects": [],
+    "match": 5
+  },
+  {
+    "code": "b99024",
+    "ship": false,
+    "defects": [
+      {
+        "what": "The heart is misdrawn: both sides have a visible notch where the upper lobes meet the lower body, so the outline looks lumpy and dented instead of a smooth heart, in every frame.",
+        "level": "blocker"
+      }
+    ],
+    "match": 3
+  },
+  {
+    "code": "4575bd",
+    "ship": true,
+    "defects": [],
+    "match": 5
+  },
+  {
+    "code": "584c97",
+    "ship": true,
+    "defects": [
+      {
+        "what": "While the chart fades out and while the dot fades in, the end of the blue line shows through the half-transparent dot.",
+        "level": "minor"
+      }
+    ],
+    "match": 5
+  },
+  {
+    "code": "242f15",
+    "ship": false,
+    "defects": [
+      {
+        "what": "The arrow passes behind the cloud and comes out of the top, then vanishes, so it reads as flying past the cloud rather than uploading into it.",
+        "level": "blocker"
+      },
+      {
+        "what": "At the start of each loop the arrowhead is already hidden behind the cloud, so only a plain blue stick shows below it and the arrow cannot be recognised.",
+        "level": "blocker"
+      }
+    ],
+    "match": 2
+  },
+  {
+    "code": "ed5c86",
+    "ship": true,
+    "defects": [],
+    "match": 5
+  },
+  {
+    "code": "b5ea72",
+    "ship": true,
+    "defects": [
+      {
+        "what": "The badge floats off the bell's top right with a clear gap instead of overlapping it, so it looks slightly detached.",
+        "level": "minor"
+      }
+    ],
+    "match": 4
+  },
+  {
+    "code": "6acc29",
+    "ship": true,
+    "defects": [
+      {
+        "what": "The wisps drift sideways out of step, so two of them often bunch together and leave an uneven gap over the cup.",
+        "level": "minor"
+      },
+      {
+        "what": "The cup's outline stops at the rim and its base curve is lopsided, so the drawing looks slightly unfinished.",
+        "level": "minor"
+      }
+    ],
+    "match": 4
+  }
+]

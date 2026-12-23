@@ -5,8 +5,8 @@
 <h1 align="center">Agents can't see the animations they make. This can.</h1>
 
 <p align="center">
-  Plays Lottie, SVG and CSS animations in a real browser, says what a viewer would see go wrong,<br />
-  and hands back a fix it has already tested. For Claude Code, Codex, CI and people.
+  Films Lottie, SVG and CSS animations in a real browser so an agent can look at what it made,<br />
+  catches what is measurably broken, and tests the fix. For Claude Code, Codex, CI and people.
 </p>
 
 <p align="center">
@@ -25,12 +25,26 @@
   <img src="docs/assets/production-motion-showcase.gif" width="960" alt="A responsive Lottie evidence flow rendered in desktop and mobile compositions." />
 </p>
 
-## Check an animation
+## Look at an animation
 
 ```bash
-npm run motionproof -- check ./animation.json --strict --evidence ./evidence
-npm run motionproof -- check ./spinner.svg --strict
-npm run motionproof -- check ./loader.css --html '<div class="loader"></div>' --strict
+npm run motionproof -- look ./unlock.json --ask "A padlock that unlocks"
+npm run motionproof -- look ./spinner.svg --ask "A ring that turns"
+npm run motionproof -- look ./loader.css --html '<div class="loader"></div>' --ask "Three dots that take turns"
+```
+
+<img src="docs/assets/look-padlock.png" width="720" alt="Twenty pictures of a padlock animation. The shackle lifts right out of the body and ends up floating in the air." />
+
+An agent made this padlock. Every rule passed it, and nothing in its code looks wrong. In the film,
+the shackle is floating in mid-air. `look` saves the film, repeats the request, and asks six
+questions that can only be answered by looking.
+
+## Check an animation
+
+`look` runs these rules too. Use `check` in CI:
+
+```bash
+npm run motionproof -- check ./animation.json ./spinner.svg --strict --evidence ./evidence
 ```
 
 ```text
@@ -59,15 +73,15 @@ BLOCKED  spinner.svg
       Clears wrong-pivot, blank. The result passes.
 ```
 
-It stops animations that are blank, frozen, flashing, covered, cut off, too faint,
+It stops animations that are blank, frozen, flashing, covered, cut off, sliced by the edge, too faint,
 or different every time they play. In SVG and CSS it also stops entrances that
 vanish when they finish, misspelled keyframes, and motion that shows nothing to
 people who turn motion off. It runs no scripts, so it does not check GSAP, Framer
 Motion or canvas. Fixed rules decide. No model does, and whatever
 made the animation never approves it.
 
-**For agents**, `check_motion` over MCP returns the same report with pictures of
-each problem, so the agent can look, fix and check again until it passes. The
+**For agents**, `check_motion` over MCP returns the film, the same report, and pictures of
+each problem, so the agent can look, fix and look again. The
 [`check-motion` skill](plugins/motionproof/skills/check-motion/SKILL.md) teaches the loop.
 
 **For CI**, only exit code `0` is a pass. A file that could not be checked exits
@@ -75,6 +89,13 @@ each problem, so the agent can look, fix and check again until it passes. The
 
 Rules, limits, the report format, and what the gate cannot tell you:
 [`docs/gate.md`](docs/gate.md).
+
+### Does it help?
+
+We tested it. Agents made 30 animations with the rules alone and 30 without, and blind
+reviewers rejected 3 and 5. That gap could easily be chance. The rules had caught none of the
+faults the reviewers saw, which is why `look` exists. Whether `look` helps has not been tested
+yet. The whole test, every file and every answer: [`bench/2026-12-agents`](bench/2026-12-agents/README.md).
 
 ### Why version 3
 
@@ -87,8 +108,8 @@ well-made files that used gradients or stars. Those fakes are now
 | | Version 2 | Now |
 | --- | --- | --- |
 | Its own fakes stopped | 0 of 5 | 5 of 5 |
-| All bad files in the exam stopped | | 54 of 54 |
-| Good files in the exam blocked | | 0 of 38 |
+| All bad files in the exam stopped | | 57 of 57 |
+| Good files in the exam blocked | | 0 of 44 |
 | Finished animations accepted from [Airbnb's Lottie samples](https://github.com/airbnb/lottie-ios/tree/master/Tests/Samples) | 22 of 68 | 62 of 68 |
 | Open-source SVG and CSS loaders accepted | Not supported | 230 of 230 |
 | The same loaders, broken on purpose, stopped | Not supported | 108 of 108 |
@@ -105,7 +126,7 @@ fixed in how files are framed and photographed, not by moving a limit. The broke
 copies were blunt: a misspelled name, a missing centre or duration, paused, invisible,
 or covered.
 
-> `check` is new and not in the 2.0.0 release yet. Run it from this repository.
+> `look` and `check` are new and not in the 2.0.0 release yet. Run it from this repository.
 > `certify` still uses the narrower 2.0 file format rules on top of the gate, so it
 > refuses some files that `check` passes.
 

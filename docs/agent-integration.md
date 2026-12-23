@@ -89,8 +89,8 @@ Example configuration:
 
 Available tools:
 
-- `check_motion`: plays a Lottie, SVG or CSS animation and reports what a viewer would see go
-  wrong, with pictures and, when it finds one, a tested fix
+- `check_motion`: plays a Lottie, SVG or CSS animation and returns a film of it to look at,
+  what a viewer would see go wrong, and, when it finds one, a tested fix
 - `explain_rule`: what each rule stops and its exact limit
 - `create_motion`
 - `certify_motion`

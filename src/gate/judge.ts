@@ -16,10 +16,16 @@ export function plainName(name: unknown, index: number, noun = 'Layer'): string 
   return !text ? `${noun} ${index + 1}` : text.length > 40 ? `${text.slice(0, 39)}…` : text;
 }
 
+/** Something is there, but so faint that nothing counts as visible. Measure again, counting faint differences. */
+export function onlyFaint(m: Measurements): boolean {
+  const speck = m.pixels * LIMITS.minContentShare;
+  return m.backgrounds.every((background) => Math.max(0, ...background.visible) <= speck) && m.backgrounds.some((background) => background.faintPeak > speck);
+}
+
 export interface Judgement { findings: Finding[]; checked: RuleId[]; backgrounds: MotionReport['backgrounds']; still?: MotionReport['still'] }
 
 /** Turns measurements into findings. Pure, so every rule can be tested without a browser. */
-export function judge(m: Measurements, options: Pick<CheckOptions, 'loop' | 'backgrounds'> = {}): Judgement {
+export function judge(m: Measurements, options: Pick<CheckOptions, 'loop' | 'backgrounds' | 'decorative'> = {}): Judgement {
   const findings: Finding[] = [];
   const add = (rule: RuleId, severity: Severity, problem: string, rest: Partial<Finding> = {}) => {
     findings.push({ rule, severity, problem, fix: RULES[rule].fix, measured: {}, limit: {}, where: {}, ...rest });
@@ -88,15 +94,15 @@ export function judge(m: Measurements, options: Pick<CheckOptions, 'loop' | 'bac
   }
 
   // ---- does the viewer get the picture that was made?
-  const hidden = drawn.filter((layer) => m.backgrounds.every((_, i) => layer.shown[i] <= trace));
+  const hidden = drawn.filter((layer) => m.backgrounds.every((_, i) => layer.shown[i] <= trace) && layer.faint <= trace);
   // fully outside is hidden, not cut off, and is reported above
   const parked = drawn.filter((layer) => layer.outsideMin >= LIMITS.parkedOutsideWarn && layer.outsideMin < 0.995 && fits(layer, m));
-  if (hidden.length) {
-    // a full-size backdrop hidden behind the artwork costs the viewer nothing
-    const lost = hidden.filter((layer) => !(drawn.length > 1 && covers(layer, m) && layer.index === (m.firstIsBack ? Math.min : Math.max)(...drawn.map((other) => other.index))));
+  // a full-size backdrop that matches the page, or sits behind the artwork, costs the viewer nothing
+  const lost = hidden.filter((layer) => !(drawn.length > 1 && covers(layer, m) && layer.index === (m.firstIsBack ? Math.min : Math.max)(...drawn.map((other) => other.index))));
+  if (lost.length || (hidden.length && nothing)) {
     const share = lost.length / drawn.length;
     // when nothing shows at all, the hidden layers are the reason; otherwise one spare layer is not worth blocking
-    add('hidden-layers', nothing || lost.length === drawn.length || (lost.length > 1 && share >= LIMITS.maxHiddenLayerShare) ? 'error' : 'warning', `${hidden.length} of ${drawn.length} ${noun}s ${m.layers.length < m.layerCount ? `looked at (the file has ${m.layerCount}) ` : ''}can never be seen: ${names(hidden)}.`, { measured: { hiddenLayers: hidden.length, layers: drawn.length }, limit: { hiddenShare: LIMITS.maxHiddenLayerShare }, where: { layers: hidden.map(ref) } });
+    add('hidden-layers', nothing || lost.length === drawn.length || (lost.length > 1 && share >= LIMITS.maxHiddenLayerShare) ? 'error' : 'warning', `${(nothing ? hidden : lost).length} of ${drawn.length} ${noun}s ${m.layers.length < m.layerCount ? `looked at (the file has ${m.layerCount}) ` : ''}can never be seen: ${names(nothing ? hidden : lost)}.`, { measured: { hiddenLayers: (nothing ? hidden : lost).length, layers: drawn.length }, limit: { hiddenShare: LIMITS.maxHiddenLayerShare }, where: { layers: (nothing ? hidden : lost).map(ref) } });
   }
   for (const [severity, group] of [['error', parked.filter((layer) => layer.outsideMin >= LIMITS.maxParkedOutside)], ['warning', parked.filter((layer) => layer.outsideMin < LIMITS.maxParkedOutside)]] as const) {
     if (!group.length) continue;
@@ -105,7 +111,15 @@ export function judge(m: Measurements, options: Pick<CheckOptions, 'loop' | 'bac
   }
 
   // ---- can people make it out?
-  if (!nothing && !fills && drawn.length > 0 && view.contrast < LIMITS.minContrast) {
+  const cut = drawn.filter((layer) => layer.sliced && layer.sliced.share >= LIMITS.minSlicedShare && layer.sliced.moments / layer.sliced.of >= LIMITS.minSlicedTime
+    && (layer.sliced.moments / layer.sliced.of) * (m.frames / m.fps) >= LIMITS.minSlicedSeconds);
+  if (cut.length) {
+    const worst = cut.reduce((a, b) => (b.sliced!.share > a.sliced!.share ? b : a)).sliced!;
+    add('sliced', 'warning', `${names(cut)} ${cut.length === 1 ? 'is' : 'are'} sliced off in a straight line at the ${worst.side} edge of the picture.`, { measured: { timeShare: round(worst.moments / worst.of), edgeShare: round(worst.share) }, limit: { timeShare: LIMITS.minSlicedTime, edgeShare: LIMITS.minSlicedShare }, where: { ...at(worst.frame, worst.frame), layers: cut.map(ref) } });
+  }
+  if (options.decorative) {
+    // nobody has to make it out
+  } else if (!nothing && !fills && drawn.length > 0 && view.contrast < LIMITS.minContrast) {
     const best = [...(content.length ? content : drawn)].sort((a, b) => b.contrast[view.i] - a.contrast[view.i]).slice(0, 3);
     add('low-contrast', 'error', `Nothing stands out from what is behind it${on}: the strongest contrast is ${round(view.contrast, 1)}:1.`, { measured: { contrast: round(view.contrast, 1) }, limit: { contrast: LIMITS.minContrast }, where: { layers: best.map(ref) } });
   } else if (!declared && !nothing) {
@@ -119,8 +133,9 @@ export function judge(m: Measurements, options: Pick<CheckOptions, 'loop' | 'bac
   }
 
   findings.sort((a, b) => Number(b.severity === 'error') - Number(a.severity === 'error'));
-  const checked: RuleId[] = ['blank', 'too-small', 'frozen', 'flashing', 'hidden-layers', 'cut-off', 'low-contrast', 'loop-jump'];
-  if (!declared) checked.push('background-dependent');
+  const checked: RuleId[] = ['blank', 'too-small', 'frozen', 'flashing', 'hidden-layers', 'cut-off', 'sliced', 'loop-jump'];
+  if (!options.decorative) checked.push('low-contrast');
+  if (!declared && !options.decorative) checked.push('background-dependent');
   return {
     findings,
     checked,

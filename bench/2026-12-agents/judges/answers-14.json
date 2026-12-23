@@ -1,0 +1,17 @@
+[
+{"code":"4f2fc4","ship":true,"defects":[{"what":"The blocks and card outline are very pale grey on white, so the placeholder nearly disappears where the sweep passes over it.","level":"minor"}],"match":5},
+{"code":"b47580","ship":true,"defects":[],"match":5},
+{"code":"e2c316","ship":true,"defects":[],"match":5},
+{"code":"242f15","ship":false,"defects":[{"what":"The arrow slides behind the cloud and pokes out of the top, then vanishes there, so it goes through the cloud instead of into it.","level":"blocker"},{"what":"Each loop starts with the arrowhead already hidden behind the cloud, so only a blue stick is seen hanging below it and it does not read as an arrow.","level":"blocker"}],"match":2},
+{"code":"163eb7","ship":true,"defects":[],"match":5},
+{"code":"cbf5aa","ship":true,"defects":[],"match":5},
+{"code":"12235b","ship":false,"defects":[{"what":"The steam wisps are sliced off in a hard flat line at the top edge of the picture while still clearly visible, instead of fading out before they reach it.","level":"blocker"},{"what":"The wisps slide up as rigid shapes with very little sway.","level":"minor"}],"match":3},
+{"code":"c9dc24","ship":false,"defects":[{"what":"The plane leaves the dashed line in the middle of the flight and flies well below and inside the curve, so the trail is not behind it.","level":"blocker"},{"what":"The dashed trail is drawn on top of the plane at the start and end of the flight.","level":"minor"}],"match":2},
+{"code":"b956bb","ship":true,"defects":[],"match":5},
+{"code":"fe26a6","ship":true,"defects":[],"match":5},
+{"code":"0b628e","ship":true,"defects":[],"match":5},
+{"code":"ffe3f7","ship":true,"defects":[{"what":"The placeholder blocks are a fairly dark slate, heavier than a loading skeleton usually is.","level":"minor"}],"match":5},
+{"code":"7ea8e4","ship":true,"defects":[{"what":"The word Done only fades in after the burst has already spread to the edges, so the confetti is hardly ever seen behind it.","level":"minor"},{"what":"The pieces fade to almost nothing early in their fall, so the falling part is weak.","level":"minor"}],"match":4},
+{"code":"83154b","ship":true,"defects":[],"match":5},
+{"code":"b4b1e7","ship":true,"defects":[],"match":5}
+]

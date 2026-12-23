@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loading card</title>
+<style>
+  body { margin: 0; background: #ffffff; }
+  .card {
+    position: relative;
+    box-sizing: border-box;
+    width: 320px;
+    height: 112px;
+    margin: 16px auto;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    background: #ffffff;
+  }
+  /* --x is each shape's left edge inside the card, so that one band of light
+     crosses the whole card instead of each shape shimmering on its own. */
+  .bone {
+    position: absolute;
+    left: var(--x);
+    overflow: hidden;
+    background: #8391a7;
+    border-radius: 6px;
+  }
+  .avatar { --x: 20px; top: 31px; width: 48px; height: 48px; border-radius: 50%; }
+  .line { --x: 84px; height: 12px; }
+  .line-1 { top: 29px; width: 180px; }
+  .line-2 { top: 49px; width: 214px; }
+  .line-3 { top: 69px; width: 134px; }
+  .bone::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(-1px - var(--x));
+    width: 320px;
+    background: linear-gradient(90deg,
+      rgba(255, 255, 255, 0) 30%,
+      rgba(255, 255, 255, 0.6) 50%,
+      rgba(255, 255, 255, 0) 70%);
+    transform: translateX(-100%);
+    animation: sweep 1.6s linear infinite;
+  }
+  @keyframes sweep {
+    from { transform: translateX(-70%); }
+    to   { transform: translateX(100%); }
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bone::after { animation: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="card" role="status">
+    <span class="sr-only">Loading</span>
+    <div class="bone avatar" aria-hidden="true"></div>
+    <div class="bone line line-1" aria-hidden="true"></div>
+    <div class="bone line line-2" aria-hidden="true"></div>
+    <div class="bone line line-3" aria-hidden="true"></div>
+  </div>
+</body>
+</html>
