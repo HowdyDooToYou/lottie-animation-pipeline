@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loading card</title>
+<style>
+  body { margin: 0; padding: 24px; background: #ffffff; }
+  /* --w is the card's inner width. Each shape's --x is its left offset in the card,
+     so every highlight lines up and reads as one sweep. */
+  .card {
+    --w: min(320px, calc(100vw - 50px));
+    display: flex;
+    gap: 16px;
+    box-sizing: content-box;
+    width: var(--w);
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    background: #ffffff;
+  }
+  .avatar { flex: none; width: 48px; height: 48px; margin: 20px 0 20px 20px; border-radius: 50%; --x: 20px; }
+  .lines { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 10px; padding-right: 20px; }
+  .line { height: 12px; border-radius: 6px; --x: 84px; }
+  .line:nth-child(1) { width: 60%; }
+  .line:nth-child(3) { width: 80%; }
+  .bone { position: relative; overflow: hidden; isolation: isolate; background: #e5e7eb; }
+  .bone::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(-1 * var(--x));
+    width: var(--w);
+    background: linear-gradient(90deg, transparent 32%, rgba(255, 255, 255, .85) 50%, transparent 68%);
+    transform: translateX(-100%);
+    animation: sweep 1.6s linear infinite;
+  }
+  @keyframes sweep { to { transform: translateX(100%); } }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  @media (prefers-reduced-motion: reduce) { .bone::after { display: none; } }
+</style>
+</head>
+<body>
+  <div class="card" role="status">
+    <span class="sr-only">Loading</span>
+    <div class="bone avatar" aria-hidden="true"></div>
+    <div class="lines" aria-hidden="true">
+      <div class="bone line"></div>
+      <div class="bone line"></div>
+      <div class="bone line"></div>
+    </div>
+  </div>
+</body>
+</html>

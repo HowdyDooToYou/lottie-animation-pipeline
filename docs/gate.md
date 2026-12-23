@@ -1,7 +1,13 @@
-# The gate
+# The gate, and the film
 
-`motionproof check` answers one question: if this animation shipped now, what
-would a viewer see go wrong?
+`motionproof look` is for whoever makes the animation: it checks the file, films it,
+and says what to look for. `motionproof check` is for CI: the rules only.
+
+The rules answer one question: if this animation shipped now, is anything measurably
+broken? They cannot say whether it looks right. In a
+[blind test](../bench/2026-12-agents/README.md), reviewers rejected animations that
+every rule had passed. So a pass always points at the film: twenty moments on one
+sheet, next to the request, with six questions to answer by looking.
 
 It checks three kinds of file: **Lottie** (`.json`), animated **SVG** (`.svg`,
 with CSS or SMIL), and **CSS** animations with their HTML (`.html`, or `.css` with
@@ -23,14 +29,15 @@ rules turn the measurements into findings. No model takes part in the decision.
 | `file-unsafe` | Expressions, scripts, linked images, audio, remote fonts | None |
 | `broken-keyframes` | Lottie keyframes with no easing. CSS that names keyframes that do not exist, or has no duration. SMIL with no duration or target | None |
 | `file-too-big` | Heavy files | 500 kB |
-| `duration` | Far too long, or over before it is seen | 0.1 s to 2 min, 1,800 frames. SVG and CSS: a warning past 30 s |
+| `duration` | Far too long, or over before it is seen | 0.1 s to 2 min, 1,800 frames. SVG and CSS: a warning past 30 s, which `--strict` leaves alone |
 | `blank` | An empty canvas | Something visible at least half the time |
 | `too-small` | A speck | 0.15% of the canvas |
 | `frozen` | Nothing visibly moves | 0.15% of the canvas changes |
 | `flashing` | A seizure risk ([WCAG 2.3.1](https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold)) | Three flashes a second over 25% of the canvas |
 | `hidden-layers` | Artwork nobody can ever see | Half of the layers, and more than one |
 | `cut-off` | A layer parked outside the canvas | 70% outside, the whole time |
-| `low-contrast` | Artwork too faint to make out ([WCAG 1.4.11](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast)) | 3:1 |
+| `sliced` | Artwork cut in a straight line by the edge of the picture, with no background there to explain it | A warning, or a failure with `--strict`: a quarter of the time, and 0.8 s |
+| `low-contrast` | Artwork too faint to make out ([WCAG 1.4.11](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast)) | 3:1, unless `--decorative` |
 | `background-dependent` | Vanishes on a light or a dark page | Warning |
 | `loop-jump` | A visible jump when it repeats | Lottie: failure with `--loop`, otherwise a warning. SVG and CSS: a warning, or a failure with `--strict` |
 
@@ -88,6 +95,7 @@ these files are text:
 - `suggestion` is offered only after the patch was applied to a copy and the gate
   ran on the result. It is never applied for you: whoever makes the animation
   still does not get to approve it, and the gate does not get to redraw it.
+- `look` is there when a film was made: the request, where the film is, and the questions.
 - `still` is a good frame to show people who turn motion off.
 
 Exit codes: `0` passed, `1` blocked, `2` wrong usage, `3` could not be checked.
@@ -119,7 +127,8 @@ and anything moved by a script (GSAP, Framer Motion, canvas).
 
 ## What it cannot tell you
 
-- Whether the animation matches what was asked for, or whether it is any good.
+- Whether the animation matches what was asked for, or whether it is any good. That is
+  what the film is for.
 - How it looks in players other than lottie-web's SVG renderer, or in browsers
   other than Chromium.
 - How a component looks on your real page. Only the styles in the file are used.

@@ -1,4 +1,6 @@
 /** The exam for SVG and CSS. Same rules as cases.ts: every file says what the right answer is. */
+import fs from 'node:fs';
+
 import type { Case } from './cases.ts';
 
 const svg = (body: string, view = '0 0 24 24') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${view}">${body}</svg>`;
@@ -8,6 +10,8 @@ const TURN = '@keyframes turn { to { transform: rotate(360deg) } }';
 const ring = (animation: string) => `.ring { width: 40px; height: 40px; border: 5px solid #767676; border-top-color: #1d4ed8; border-radius: 50%; animation: ${animation} }`;
 const arc = (extra = '') => `<path ${extra} d="M12 3a9 9 0 1 0 9 9" fill="none" stroke="#1d4ed8" stroke-width="3"/>`;
 const CARD = '.card { width: 180px; padding: 20px; background: #1d4ed8; color: #fff; }';
+/** Files that real agents made in the December 2026 test, judged by reviewers who did not know about MotionProof. */
+const made = (name: string) => fs.readFileSync(new URL(`../bench/2026-12-agents/files/without/${name}`, import.meta.url), 'utf8');
 const PIXEL = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPj/HwADAgH/p7sWkwAAAABJRU5ErkJggg==';
 
 export const WEB_CASES: Case[] = [
@@ -27,6 +31,11 @@ export const WEB_CASES: Case[] = [
   { name: 'svg: SMIL points at nothing', expect: ['broken-keyframes'], animation: svg('<circle id="dot" cx="12" cy="12" r="8" fill="#1d4ed8"/><animate href="#dto" attributeName="r" values="4;8;4" dur="1s" repeatCount="indefinite"/>') },
   { name: 'svg: SMIL entrance that vanishes at the end', expect: ['snap'], animation: svg('<rect x="4" y="4" width="16" height="16" fill="#1d4ed8" opacity="0"><animate attributeName="opacity" from="0" to="1" dur="1s"/></rect>') },
 
+  // ---- made by agents, and rejected by the reviewers for this
+  { name: 'agent svg: steam sliced off at the top (strict)', expect: ['sliced'], options: { strict: true, backgrounds: ['#ffffff'] }, animation: made('t19.svg') },
+  { name: 'agent svg: cloud sliced in open sky (strict)', expect: ['sliced'], options: { strict: true, backgrounds: ['#0f172a'] }, animation: made('t13.svg') },
+  { name: 'css: a pale spinner is not a placeholder', expect: ['low-contrast'], options: { backgrounds: ['#ffffff'] }, animation: page(`${ring('turn 1s linear infinite')} .ring { border-color: #f1f5f9; border-top-color: #e2e8f0 } ${TURN}`, '<div class="ring"></div>') },
+
   // ---- the same ways to be broken as Lottie
   { name: 'css: full-screen strobe', expect: ['flashing'], animation: page('.flash { position: fixed; inset: 0; background: #000; animation: flash .1s steps(1) infinite } @keyframes flash { 50% { background: #fff } }', '<div class="flash"></div>'), options: { size: { width: 400, height: 300 } } },
   { name: 'svg: covered by a panel drawn later', expect: ['hidden-layers'], animation: svg(`<style>.s { animation: turn 1s linear infinite; transform-origin: 12px 12px } ${TURN}</style>${arc('class="s"')}<rect width="24" height="24" fill="#0b1220"/>`) },
@@ -44,6 +53,13 @@ export const WEB_CASES: Case[] = [
   { name: 'html: moved by a script', expect: ['file-unsafe'], animation: '<!doctype html><body><div id="a">Hi</div><script>setInterval(() => a.style.left = "1px", 9)</script></body>' },
   { name: 'svg: no xmlns', expect: ['file-invalid'], animation: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"><animate attributeName="r" values="4;8;4" dur="1s" repeatCount="indefinite"/></circle></svg>' },
   { name: 'svg: not closed', expect: ['file-invalid'], animation: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g><circle cx="12" cy="12" r="8"/></svg>' },
+
+  // ---- made by agents and accepted by the reviewers, but once blocked here
+  { name: 'agent css: pale loading placeholder (strict, decorative)', expect: 'pass', options: { strict: true, decorative: true, backgrounds: ['#ffffff'] }, animation: made('t05.html') },
+  { name: 'agent svg: a backdrop the colour of its page (strict)', expect: 'pass', options: { strict: true, backgrounds: ['#ffffff'] }, animation: made('t16.svg') },
+  { name: 'agent svg: a clock with a slow hour hand (strict)', expect: 'pass', options: { strict: true, backgrounds: ['#ffffff'] }, animation: made('t25.svg') },
+  { name: 'svg: slides in from the edge and stays (strict)', expect: 'pass', options: { strict: true }, animation: svg(`<style>.s { animation: enter 1.5s ease-out both } @keyframes enter { from { transform: translateX(-24px) } } ${CALM}</style><rect class="s" x="5" y="5" width="14" height="14" fill="#1d4ed8"/>`) },
+  { name: 'svg: a cloud crosses a sky with its own background (strict)', expect: 'pass', options: { strict: true }, animation: svg(`<style>.s { animation: drift 4s linear infinite } @keyframes drift { from { transform: translateX(-20px) } to { transform: translateX(26px) } } ${CALM}</style><rect width="24" height="24" fill="#1e3a8a"/><ellipse class="s" cx="10" cy="12" rx="8" ry="4" fill="#ffffff"/>`) },
 
   // ---- good files that must not be blocked
   { name: 'css: ordinary spinner (strict)', expect: 'pass', options: { strict: true }, animation: page(`${ring('turn 1s linear infinite')} ${TURN} ${CALM}`, '<div class="ring"></div>') },

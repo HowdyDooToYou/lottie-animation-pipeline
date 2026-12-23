@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 
 import type { Browser, Page } from 'puppeteer-core';
 
-import { judge, plainName, type Judgement } from './judge.ts';
+import { judge, onlyFaint, plainName, type Judgement } from './judge.ts';
 import { compare, extent, measure, preparePage, type Change } from './probe.ts';
 import { LIMITS, RULES } from './rules.ts';
 import { attachEvidence, CannotCheckError, DEFAULT_BACKGROUNDS, finding, finish, launch, list, message, normaliseColor } from './shared.ts';
@@ -41,7 +41,7 @@ export async function checkWebMotion(text: string, options: CheckOptions = {}): 
       Object.assign(report.animation, { width: Math.round(run.measured.width), height: Math.round(run.measured.height), fps: run.timeline.fps, frames: run.timeline.frames, seconds: run.timeline.seconds, layers: run.measured.layerCount, loops: run.timeline.loops, ...(run.timeline.coverage ? { coverage: run.timeline.coverage } : {}) });
       report.backgrounds = run.judgement.backgrounds;
       report.still = run.judgement.still;
-      if (options.evidenceDirectory || options.inlineEvidence) await attachEvidence(bench.page, report, run.measured, run.judgement, options);
+      if (options.evidenceDirectory || options.inlineEvidence || options.film) await attachEvidence(bench.page, report, run.measured, run.judgement, options);
       await run.stage.close();
       if (options.suggest !== false) report.suggestion = await findSuggestion(browser, bench, source, run, backgrounds, options);
     }
@@ -87,18 +87,20 @@ async function play(browser: Browser, bench: Bench, source: WebSource, backgroun
   const timeline = planTimeline(inventory.clips);
   const longest = Math.max(0, ...inventory.clips.map((clip) => clip.duration * (clip.iterations ?? 1)));
   if (inventory.clips.length && longest < LIMITS.minSeconds * 1000) findings.push(problem('duration', `It is over in ${Number((longest / 1000).toFixed(3))} seconds.`, { measured: { seconds: longest / 1000 }, limit: { seconds: LIMITS.minSeconds } }));
-  if (timeline.tooLong) findings.push(problem('duration', `It takes ${timeline.tooLong} seconds to play through, so only the first ${timeline.seconds} seconds were looked at.`, { severity: 'warning', measured: { seconds: timeline.tooLong }, limit: { seconds: LIMITS.maxPlayedSeconds } }));
+  if (timeline.tooLong) findings.push(problem('duration', `It takes ${timeline.tooLong} seconds to play through, so only the first ${timeline.seconds} seconds were looked at. That is fine if it is meant to be slow.`, { severity: 'warning', depends: true, measured: { seconds: timeline.tooLong }, limit: { seconds: LIMITS.maxPlayedSeconds } }));
 
   await stage.survey(timeline.seconds, timeline.fps, source.kind !== 'svg' && !options.size ? (png) => extent(bench.page, png) : undefined);
-  const measured = await measure(bench.page, {
-    sheet: { raster: RASTER, w: stage.clip.width, h: stage.clip.height, fps: timeline.fps, first: 0, frames: timeline.frames, firstIsBack: true, noun: 'element', parts: stage.parts.map((part) => ({ ...part, from: 0, to: timeline.frames - 1 })) },
+  const request = {
+    sheet: { raster: RASTER, w: stage.clip.width, h: stage.clip.height, fps: timeline.fps, first: 0, frames: timeline.frames, firstIsBack: true, edges: source.kind === 'svg' || Boolean(options.size), noun: 'element', parts: stage.parts.map((part) => ({ ...part, from: 0, to: timeline.frames - 1 })) },
     backgrounds, minShiftShare: LIMITS.minShiftShare, maxLayers: LIMITS.maxLayersInspected,
-  });
+  };
+  let measured = await measure(bench.page, request);
+  if (onlyFaint(measured)) measured = await measure(bench.page, { ...request, faint: true });
   if (await stage.strays() > 0) throw new CannotCheckError('One animation starts another part-way through, and MotionProof cannot hold the second one still.');
   if (stage.requested.size) return { findings: [problem('file-unsafe', 'It tries to load a file from outside while it plays.', { measured: { places: stage.requested.size }, limit: { places: 0 } })], checked, stage };
 
   // the file repeats by itself, so its joins are inside the timeline and are looked at separately
-  const judgement = judge(measured, { loop: false, backgrounds: options.backgrounds });
+  const judgement = judge(measured, { loop: false, backgrounds: options.backgrounds, decorative: options.decorative });
   for (const item of judgement.findings) {
     item.fix = RULES[item.rule].web ?? item.fix;
     if (item.rule === 'frozen' && !inventory.clips.length) item.problem = 'Nothing moves: no animation starts by itself.';

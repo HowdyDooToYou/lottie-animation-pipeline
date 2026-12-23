@@ -1,0 +1,17 @@
+[
+{"code":"b956bb","ship":true,"defects":[{"what":"The gear teeth are leaf-shaped and look slightly skewed and pinched at the root rather than cleanly cut.","level":"minor"}],"match":5},
+{"code":"23017e","ship":true,"defects":[],"match":5},
+{"code":"76bad8","ship":true,"defects":[{"what":"Both bubbles sit flush against the left and right edges of the screen with no margin.","level":"minor"},{"what":"As each bubble overshoots during its pop, it briefly pokes past the screen area into the white bezel (1.20 s and 1.80 s).","level":"minor"},{"what":"The first bubble is pale grey on a pale grey screen, so it is hard to see.","level":"minor"}],"match":4},
+{"code":"c9dc24","ship":false,"defects":[{"what":"The plane leaves its trail in mid flight and flies clearly below and inside the dashed curve from about 0.8 s to 1.6 s, so the trail does not come from the plane.","level":"blocker"},{"what":"The dashed trail is drawn on top of the plane at the start and end of the flight.","level":"minor"},{"what":"The plane finishes level and tipping slightly downward instead of climbing to the top right.","level":"minor"}],"match":2},
+{"code":"0a73ce","ship":false,"defects":[{"what":"The phone's speaker bar is already in its final place from the first moment and floats alone in empty space until the outline slides up around it at about 0.8 s.","level":"blocker"}],"match":3},
+{"code":"60e403","ship":false,"defects":[{"what":"The shackle comes completely off the body and stays hovering above it with a clear gap under both legs, so the final lock looks broken apart rather than open.","level":"blocker"},{"what":"The keyhole's circle and slot are separated by a thin gap.","level":"minor"}],"match":3},
+{"code":"379afe","ship":true,"defects":[{"what":"Halfway through the turn the bars cross off centre to the right with the faded middle bar still showing, which looks lopsided for an instant.","level":"minor"}],"match":5},
+{"code":"6e0032","ship":true,"defects":[{"what":"The full state is very short: the last step is already see-through at 2.60 s and the battery is empty again by 3.00 s.","level":"minor"},{"what":"The bolt's white outline cuts a small stray notch in the top of the first fill step at 0.65 s.","level":"minor"},{"what":"The square-cornered fill has a gap at the sides and top but none at the bottom, so it does not sit evenly in the rounded case.","level":"minor"}],"match":4},
+{"code":"2dbb7e","ship":true,"defects":[],"match":5},
+{"code":"37e24d","ship":true,"defects":[],"match":5},
+{"code":"cbf5aa","ship":true,"defects":[],"match":5},
+{"code":"b4b1e7","ship":true,"defects":[],"match":5},
+{"code":"802221","ship":false,"defects":[{"what":"The eight small hour marks are in the wrong places: they bunch in pairs around the diagonals, all tilted at 45 degrees, instead of being evenly spaced and pointing at the centre, so the clock face looks wrong and the hands miss the marks.","level":"blocker"}],"match":4},
+{"code":"12235b","ship":false,"defects":[{"what":"Each wisp is sliced off in a hard flat line at the top edge of the picture while it is still clearly visible, instead of fading out before it gets there.","level":"blocker"},{"what":"Only one wisp shows for the first second, and all three are not seen together until about 2 s.","level":"minor"}],"match":3},
+{"code":"4f2fc4","ship":true,"defects":[],"match":5}
+]

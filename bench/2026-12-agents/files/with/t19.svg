@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Coffee cup with rising steam">
+  <title>Coffee with steam</title>
+  <style>
+    .wisp {
+      fill: none;
+      stroke: #9ca3af;
+      stroke-width: 3;
+      stroke-linecap: round;
+      opacity: 0;
+      animation: rise 2.4s ease-in-out infinite;
+    }
+    .w1 { animation-delay: 0s; }
+    .w2 { animation-delay: -0.8s; }
+    .w3 { animation-delay: -1.6s; }
+
+    @keyframes rise {
+      0% { opacity: 0; transform: translate(0px, 0px); }
+      15% { opacity: 0.85; }
+      45% { opacity: 0.6; transform: translate(3px, -6px); }
+      75% { opacity: 0.3; transform: translate(-3px, -9px); }
+      100% { opacity: 0; transform: translate(0px, -12px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .wisp { animation: none; opacity: 0.6; }
+    }
+  </style>
+
+  <ellipse cx="60" cy="98" rx="48" ry="8" fill="#cbd5e1"/>
+  <path d="M84 60 C100 60 102 82 84 84" fill="none" stroke="#4b5563" stroke-width="4" stroke-linecap="round"/>
+  <path d="M30 56 H84 V76 C84 92 74 98 60 98 C46 98 30 92 30 76 Z" fill="#b45309" stroke="#4b5563" stroke-width="2" stroke-linejoin="round"/>
+  <ellipse cx="57" cy="56" rx="27" ry="5" fill="#78350f"/>
+
+  <path class="wisp w1" d="M44 44 C38 38 50 32 44 26 C40 20 46 18 44 14"/>
+  <path class="wisp w2" d="M57 44 C51 38 63 32 57 26 C53 20 59 18 57 14"/>
+  <path class="wisp w3" d="M70 44 C64 38 76 32 70 26 C66 20 72 18 70 14"/>
+</svg>

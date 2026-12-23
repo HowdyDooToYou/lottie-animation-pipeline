@@ -55,7 +55,7 @@ const LOTTIE_CASES: Case[] = [
   { name: 'v2 fake: full-screen strobe', expect: ['flashing'], animation: strobe(1) },
   { name: 'v2 fake: real content hidden, speck still moving', expect: ['frozen', 'hidden-layers'], fixable: true, animation: change(load('approval-checkpoint'), (a) => { for (const item of a.layers) if (item.nm !== 'background') item.ks.o = still(0); a.layers.unshift(layer('speck', group(rect(4, 4), fill(WHITE)), { p: slide }, { op: 150 })); }) },
   { name: 'v2 fake: frozen picture, speck still moving', expect: ['frozen'], animation: film([speck, layer('card', group(rect(90, 60, 6), fill(WHITE))), panel()]) },
-  { name: 'v2 fake: artwork the colour of its background', expect: ['blank', 'hidden-layers'], animation: film([layer('card', group(rect(60, 40), fill([0.11, 0.17, 0.33])), { p: slide }), panel()]) },
+  { name: 'v2 fake: artwork the colour of its background', expect: ['low-contrast'], animation: film([layer('card', group(rect(60, 40), fill([0.11, 0.17, 0.33])), { p: slide }), panel()]) },
 
   // ---- other ways to be broken
   { name: 'nothing moves', expect: ['frozen'], animation: film([layer('card', group(rect(80, 50), fill(BLUE)))]) },
@@ -102,4 +102,8 @@ const LOTTIE_CASES: Case[] = [
   { name: 'picture stored inside the file', expect: 'pass', animation: film([{ ...ball(), ty: 2, refId: 'photo', shapes: undefined }], { assets: [{ id: 'photo', w: 40, h: 40, u: '', e: 1, p: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAIAAAADnC86AAAAMElEQVR42u3NQQkAAAgEsEtiMLMbxhKCn8H+S/W8iFgsFovFYrFYLBaLxWKxWHxnAexhTXlGrliOAAAAAElFTkSuQmCC' }] }) },
 ];
 
-export const CASES: Case[] = [...LOTTIE_CASES, ...WEB_CASES];
+const AGENT_CASES: Case[] = [
+  { name: 'agent lottie: a phone screen in a barely different grey (strict)', expect: 'pass', options: { strict: true, backgrounds: ['#ffffff'] }, animation: JSON.parse(fs.readFileSync(new URL('../bench/2026-12-agents/files/without/t30.json', import.meta.url), 'utf8')) },
+];
+
+export const CASES: Case[] = [...AGENT_CASES, ...LOTTIE_CASES, ...WEB_CASES];

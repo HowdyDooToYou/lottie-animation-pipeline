@@ -4,7 +4,7 @@ import { createRequire } from 'node:module';
 import type { Browser, Page } from 'puppeteer-core';
 
 import { brokenKeyframes, linearEasing } from './keyframes.ts';
-import { judge, plainName, type Judgement } from './judge.ts';
+import { judge, onlyFaint, plainName, type Judgement } from './judge.ts';
 import { portabilityProblems } from './portable.ts';
 import { measure, preparePage } from './probe.ts';
 import { LIMITS } from './rules.ts';
@@ -57,6 +57,7 @@ export async function checkMotion(source: unknown, options: CheckOptions = {}): 
     let measured: Measurements;
     try {
       measured = await measure(page, { animation, backgrounds, ...SCOPE });
+      if (onlyFaint(measured)) measured = await measure(page, { animation, backgrounds, ...SCOPE, faint: true });
     } catch (error) {
       // a crash or a timeout is our problem, not a verdict on the file
       if (/timed out|Protocol error|Target closed|detached|crash/i.test(message(error))) throw error;
@@ -64,12 +65,12 @@ export async function checkMotion(source: unknown, options: CheckOptions = {}): 
       report.findings.push(finding('blank', `The player could not draw it: ${message(error)}.`));
       return finish(report, options);
     }
-    const judgement = judge(measured, { loop: options.loop, backgrounds: options.backgrounds });
+    const judgement = judge(measured, { loop: options.loop, backgrounds: options.backgrounds, decorative: options.decorative });
     report.findings.push(...judgement.findings);
     report.checked.push(...judgement.checked);
     report.backgrounds = judgement.backgrounds;
     report.still = judgement.still;
-    if (options.evidenceDirectory || options.inlineEvidence) await attachEvidence(page, report, measured, judgement, options);
+    if (options.evidenceDirectory || options.inlineEvidence || options.film) await attachEvidence(page, report, measured, judgement, options);
     if (options.suggest !== false && report.findings.some((item) => item.severity === 'error')) {
       report.suggestion = await findSuggestion(page, animation, measured, report.findings, backgrounds, options, easing);
     }
@@ -119,7 +120,7 @@ async function findSuggestion(page: Page, animation: Record<string, unknown>, me
     try {
       next = applyPatch(current, candidate.patch);
       const again = await measure(page, { animation: next, backgrounds, ...SCOPE });
-      result = { measured: again, judgement: judge(again, { loop: options.loop, backgrounds: options.backgrounds }) };
+      result = { measured: again, judgement: judge(again, { loop: options.loop, backgrounds: options.backgrounds, decorative: options.decorative }) };
     } catch { continue; }
     const before = errors(state.findings);
     const introduced = [...errors(result.judgement.findings)].some((rule) => !before.has(rule));

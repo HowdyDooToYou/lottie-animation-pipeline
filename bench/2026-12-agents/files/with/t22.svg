@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300" role="img" aria-label="Orbit logo: a planet circling a sun">
+  <defs>
+    <radialGradient id="sun-fill" cx="0.4" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#fef3c7"/>
+      <stop offset="0.5" stop-color="#fbbf24"/>
+      <stop offset="1" stop-color="#f59e0b"/>
+    </radialGradient>
+  </defs>
+
+  <style>
+    .ring {
+      fill: none;
+      stroke: #475569;
+      stroke-width: 1.5;
+    }
+
+    .planet {
+      fill: #38bdf8;
+      transform: translate(110px, 0px);
+    }
+
+    .planet-back {
+      opacity: 0;
+      animation: orbit 4s linear infinite both, show-back 4s step-end infinite both;
+    }
+
+    .planet-front {
+      opacity: 1;
+      animation: orbit 4s linear infinite both, show-front 4s step-end infinite both;
+    }
+
+    @keyframes orbit {
+      0% { transform: translate(110px, 0px); }
+      6.25% { transform: translate(101.63px, 13.01px); }
+      12.5% { transform: translate(77.78px, 24.04px); }
+      18.75% { transform: translate(42.09px, 31.41px); }
+      25% { transform: translate(0px, 34px); }
+      31.25% { transform: translate(-42.09px, 31.41px); }
+      37.5% { transform: translate(-77.78px, 24.04px); }
+      43.75% { transform: translate(-101.63px, 13.01px); }
+      50% { transform: translate(-110px, 0px); }
+      56.25% { transform: translate(-101.63px, -13.01px); }
+      62.5% { transform: translate(-77.78px, -24.04px); }
+      68.75% { transform: translate(-42.09px, -31.41px); }
+      75% { transform: translate(0px, -34px); }
+      81.25% { transform: translate(42.09px, -31.41px); }
+      87.5% { transform: translate(77.78px, -24.04px); }
+      93.75% { transform: translate(101.63px, -13.01px); }
+      100% { transform: translate(110px, 0px); }
+    }
+
+    /* Near half of the orbit (bottom of the ellipse) passes in front of the sun. */
+    @keyframes show-front {
+      0% { opacity: 1; }
+      50% { opacity: 0; }
+      100% { opacity: 0; }
+    }
+
+    /* Far half (top of the ellipse) passes behind the sun. */
+    @keyframes show-back {
+      0% { opacity: 0; }
+      50% { opacity: 1; }
+      100% { opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .planet-back {
+        display: none;
+      }
+      .planet-front {
+        animation: none;
+        transform: translate(110px, 0px);
+        opacity: 1;
+      }
+    }
+  </style>
+
+  <!-- Far half of the orbit: ring and planet, drawn behind the sun -->
+  <g transform="rotate(-18 200 150)">
+    <ellipse class="ring" cx="200" cy="150" rx="110" ry="34"/>
+    <circle class="planet planet-back" cx="200" cy="150" r="9"/>
+  </g>
+
+  <circle cx="200" cy="150" r="56" fill="#fbbf24" opacity="0.14"/>
+  <circle cx="200" cy="150" r="42" fill="url(#sun-fill)"/>
+
+  <!-- Near half of the orbit: planet drawn in front of the sun -->
+  <g transform="rotate(-18 200 150)">
+    <circle class="planet planet-front" cx="200" cy="150" r="9"/>
+  </g>
+</svg>

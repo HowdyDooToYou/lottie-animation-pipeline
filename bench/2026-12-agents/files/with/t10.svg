@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 30 240 230" width="240" height="230" role="img" aria-label="An envelope opens and a letter rises out of it">
+<style>
+/* Base styles are the finished, open state; the animations start from closed. */
+.flap-shut { transform-origin: 120px 120px; transform: scaleY(0); animation: shut .35s cubic-bezier(.55,0,1,.45) .4s both; }
+.flap-open { transform-origin: 120px 120px; animation: open .35s cubic-bezier(0,.55,.45,1) .75s both; }
+.letter { transform: translateY(-62px); animation: rise .9s cubic-bezier(.3,.7,.25,1) 1.15s both; }
+@keyframes shut { from { transform: scaleY(1); } to { transform: scaleY(0); } }
+@keyframes open { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes rise { from { transform: translateY(0); } to { transform: translateY(-62px); } }
+@media (prefers-reduced-motion: reduce) { .flap-shut, .flap-open, .letter { animation: none; } }
+</style>
+<rect x="30" y="120" width="180" height="120" rx="4" fill="#1e3a8a"/>
+<path class="flap-open" d="M30 120L113 39Q120 33 127 39L210 120Z" fill="#1d4ed8"/>
+<g class="letter">
+<rect x="52" y="128" width="136" height="108" rx="5" fill="#ffffff" stroke="#475569" stroke-width="2.5"/>
+<g stroke="#475569" stroke-width="5" stroke-linecap="round">
+<path d="M68 146H126"/>
+<path d="M68 160H172"/>
+<path d="M68 174H156"/>
+</g>
+</g>
+<path d="M30 120L120 170L210 120V236Q210 240 206 240H34Q30 240 30 236Z" fill="#3b82f6"/>
+<path d="M32 238L104 161M208 238L136 161" stroke="#1d4ed8" stroke-width="2.5" fill="none"/>
+<path class="flap-shut" d="M30 120H210L126 174Q120 178 114 174Z" fill="#2563eb"/>
+</svg>

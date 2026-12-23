@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="200" viewBox="0 0 120 200" role="img" aria-label="Battery charging">
+  <style>
+    .battery-fill {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: charge 3s linear infinite both, fade-out 3s linear infinite both;
+    }
+
+    .bolt {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulse 1s ease-in-out infinite both;
+    }
+
+    /* Fill rises in four steps from empty to full. */
+    @keyframes charge {
+      0%   { transform: scaleY(0);    animation-timing-function: step-end; }
+      20%  { transform: scaleY(0.25); animation-timing-function: step-end; }
+      40%  { transform: scaleY(0.5);  animation-timing-function: step-end; }
+      60%  { transform: scaleY(0.75); animation-timing-function: step-end; }
+      80%  { transform: scaleY(1);    animation-timing-function: step-end; }
+      100% { transform: scaleY(1); }
+    }
+
+    /* Full charge holds, then fades before the loop restarts from empty. */
+    @keyframes fade-out {
+      0%, 80% { opacity: 1; }
+      100%    { opacity: 0; }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.45; transform: scale(0.9); }
+      50%      { opacity: 1;    transform: scale(1.08); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .battery-fill,
+      .bolt {
+        animation: none;
+      }
+    }
+  </style>
+
+  <!-- Terminal -->
+  <rect x="50" y="12" width="20" height="14" rx="3" fill="#0f172a"/>
+
+  <!-- Battery body -->
+  <rect x="20" y="30" width="80" height="150" rx="10" fill="#ffffff" stroke="#0f172a" stroke-width="8"/>
+
+  <!-- Charge level -->
+  <rect class="battery-fill" x="28" y="38" width="64" height="138" fill="#16a34a"/>
+
+  <!-- Lightning bolt -->
+  <path class="bolt" d="M66 70 L44 112 L58 112 L52 142 L78 98 L63 98 L70 70 Z"
+        fill="#0f172a" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
+</svg>

@@ -2,9 +2,10 @@ import type { Page } from 'puppeteer-core';
 
 import type { Measurements } from './types.ts';
 
-export interface Sheet { raster: number; w: number; h: number; fps: number; first: number; frames: number; firstIsBack: boolean; noun: string; parts: { name: string; path: string; skip: boolean; from: number; to: number }[] }
-export interface ProbeInput { animation?: unknown; /** Instead of a Lottie animation: a description of the page that draws it. */ sheet?: Sheet; backgrounds: string[]; minShiftShare: number; maxLayers: number }
-export interface StripRequest { frames: number[]; background: string; box?: [number, number, number, number]; tone?: 'fail' | 'plain' }
+export interface Sheet { raster: number; w: number; h: number; fps: number; first: number; frames: number; firstIsBack: boolean; noun: string; /** false when the picture is only a crop, so its edge does not exist for a viewer. */
+  edges: boolean; parts: { name: string; path: string; skip: boolean; from: number; to: number }[] }
+export interface ProbeInput { animation?: unknown; /** Instead of a Lottie animation: a description of the page that draws it. */ sheet?: Sheet; backgrounds: string[]; minShiftShare: number; maxLayers: number; /** Count differences most people would hardly notice. */ faint?: boolean }
+export interface StripRequest { frames: number[]; background: string; /** Width of one picture, and how many go side by side. */ cell?: number; columns?: number; box?: [number, number, number, number]; tone?: 'fail' | 'plain' }
 
 /**
  * Runs inside the page. It plays every frame, turns each into pixels, and reports numbers. It makes
@@ -115,7 +116,7 @@ function installProbe(): void {
     },
     seen(r: number, g: number, b: number, l: number, r2: number, g2: number, b2: number, l2: number): boolean {
       const d = Math.max(Math.abs(r - r2), Math.abs(g - g2), Math.abs(b - b2));
-      if (d >= 28) return true;
+      if (d >= (state.faint ? 6 : 28)) return true;
       if (d < 6) return false;
       return (Math.max(l, l2) + 0.05) / (Math.min(l, l2) + 0.05) >= 1.25;
     },
@@ -137,6 +138,7 @@ function installProbe(): void {
       return count;
     },
 
+    faint(on: boolean) { state.faint = on; },
     parse: (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)),
 
     /** Everything that stands out from the colour the picture sits on. */
@@ -148,9 +150,10 @@ function installProbe(): void {
       let r = 0, g = 0, b = 0, c = 0;
       for (let q = 0; q < rgb.length; q += 3) if ((((rgb[q] >> 4) << 8) | ((rgb[q + 1] >> 4) << 4) | (rgb[q + 2] >> 4)) === top) { r += rgb[q]; g += rgb[q + 1]; b += rgb[q + 2]; c += 1; }
       r /= c; g /= c; b /= c; const l = 0.2126 * linear[Math.round(r)] + 0.7152 * linear[Math.round(g)] + 0.0722 * linear[Math.round(b)];
-      let count = 0, x0 = W, y0 = H, x1 = -1, y1 = -1; const ratios = new Uint32Array(211); // tenths, 0 to 21
+      let count = 0, faint = 0, x0 = W, y0 = H, x1 = -1, y1 = -1; const ratios = new Uint32Array(211); // tenths, 0 to 21
+      for (let q = 0; q < rgb.length; q += 3) if (Math.max(Math.abs(rgb[q] - r), Math.abs(rgb[q + 1] - g), Math.abs(rgb[q + 2] - b)) >= 6) faint += 1;
       for (let i = 0, q = 0; i < n; i += 1, q += 3) if (this.seen(rgb[q], rgb[q + 1], rgb[q + 2], lum[i], r, g, b, l)) { count += 1; ratios[Math.min(210, Math.round(((Math.max(lum[i], l) + 0.05) / (Math.min(lum[i], l) + 0.05)) * 10))] += 1; const x = i % W, y = (i / W) | 0; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
-      return { count, box: count ? [x0, y0, x1 - x0 + 1, y1 - y0 + 1].map((v) => Math.round(v / scale)) : null, ratios };
+      return { count, box: count ? [x0, y0, x1 - x0 + 1, y1 - y0 + 1].map((v) => Math.round(v / scale)) : null, ratios, faint };
     },
 
     async picture(png: string, bgs: number[][]) { return this.read(await this.unpack(png), bgs); },
@@ -171,7 +174,7 @@ function installProbe(): void {
 
     async measure(colors: string[], minShiftShare: number, maxLayers: number) {
       const { W, H, frames, fps } = state, n = W * H, bgs = colors.map(this.parse);
-      const out = colors.map((color) => ({ color, visible: [] as number[], box: [] as any[], moving: [] as number[], contrast: 0, seam: 0, step: 0, stepCount: 0, luminance: [] as number[][], red: [] as number[][], steps: [] as number[] }));
+      const out = colors.map((color) => ({ color, visible: [] as number[], box: [] as any[], moving: [] as number[], faintPeak: 0, contrast: 0, seam: 0, step: 0, stepCount: 0, luminance: [] as number[][], red: [] as number[][], steps: [] as number[] }));
       const gx = Math.min(48, W), gy = Math.min(36, H), grid: number[] = [];
       for (let y = 0; y < gy; y += 1) for (let x = 0; x < gx; x += 1) grid.push(Math.floor((y + 0.5) * H / gy) * W + Math.floor((x + 0.5) * W / gx));
       const quarter = Math.max(1, Math.round(fps / 4)), second = Math.min(120, Math.max(1, Math.round(fps))), reach = Math.max(1, Math.round(Math.max(W, H) * minShiftShare)), enough = Math.max(20, Math.round(n / 100)), history: any[][] = [];
@@ -183,9 +186,9 @@ function installProbe(): void {
         views.forEach((view: any, k: number) => {
           const o = out[k], { rgb, lum } = view;
           shared = shared && view === views[0];
-          if (k > 0 && shared) { const a = out[0]; o.visible.push(a.visible[f]); o.box.push(a.box[f]); o.moving.push(a.moving[f]); o.luminance.push(a.luminance[f]); o.red.push(a.red[f]); o.seam = a.seam; o.steps = a.steps; o.contrast = a.contrast; return; }
+          if (k > 0 && shared) { const a = out[0]; o.visible.push(a.visible[f]); o.box.push(a.box[f]); o.moving.push(a.moving[f]); o.luminance.push(a.luminance[f]); o.red.push(a.red[f]); o.seam = a.seam; o.steps = a.steps; o.contrast = a.contrast; o.faintPeak = a.faintPeak; return; }
           if (same) { o.visible.push(o.visible[f - 1]); o.box.push(o.box[f - 1]); } else {
-            const { count, box, ratios } = this.standout(view);
+            const { count, box, ratios, faint } = this.standout(view); o.faintPeak = Math.max(o.faintPeak, faint);
             if (count > 3) { let above = 0, r = 210; for (; r > 0 && above + ratios[r] < count * 0.1; r -= 1) above += ratios[r]; o.contrast = Math.max(o.contrast, r / 10); }
             o.visible.push(count); o.box.push(box);
           }
@@ -214,7 +217,7 @@ function installProbe(): void {
       for (let turn = 0; turn < inspect; turn += 1) {
         const index = Math.floor((turn * total) / inspect);
         const part = parts[index];
-        const result: any = { index, name: part.name, path: part.path, skip: false, contrast: bgs.map(() => 0), shown: bgs.map(() => 0), backdrop: false, outsideMin: 1, outsideMax: 0, box: null };
+        const result: any = { index, name: part.name, path: part.path, skip: false, contrast: bgs.map(() => 0), shown: bgs.map(() => 0), faint: 0, backdrop: false, outsideMin: 1, outsideMax: 0, box: null };
         if (part.skip) { result.skip = true; result.outsideMin = 0; results.push(result); continue; }
         const from = part.from, to = Math.min(frames - 1, part.to);
         const count = Math.min(inspect > 40 ? 6 : 16, Math.max(1, to - from + 1)); let found = 0, present = 0, full = 0, exists = false;
@@ -227,18 +230,39 @@ function installProbe(): void {
             const outside = 1 - (iw * ih) / (rw * rh); present += 1; result.outsideMin = Math.min(result.outsideMin, outside); result.outsideMax = Math.max(result.outsideMax, outside);
             if (!result.box || rw * rh > result.box[2] * result.box[3]) result.box = [at[0], at[1], rw, rh].map((v: number) => Math.round(v));
           }
-          if (found >= 4 && Math.max(...result.contrast) >= 3) continue; // seen well enough; keep going only for its position
+          // sides it pokes out of, while most of it is still in the picture
+          const crossing = state.edges === false || !at || at[2] > state.w * 1.05 || at[3] > state.h * 1.05 ? [] : (['left', 'top', 'right', 'bottom'] as const).filter((side) => {
+            const [low, size, full] = side === 'left' || side === 'right' ? [at[0], at[2], state.w] : [at[1], at[3], state.h], beyond = side === 'left' || side === 'top' ? -low : low + size - full;
+            return beyond > size * 0.03 && beyond < size * 0.97;
+          });
+              if (!crossing.length && found >= 4 && Math.max(...result.contrast) >= 3) continue; // seen well enough; keep going only for its position
           const withIt = await this.pixels(f, bgs); await state.hide(index, true); const without = await this.pixels(f, bgs); await state.hide(index, false);
           let any = false;
           withIt.forEach((a: any, k: number) => {
             const b = without[k];
             if (k > 0 && a === withIt[0] && b === without[0]) { result.shown[k] = Math.max(result.shown[k], result.shown[0]); result.contrast[k] = Math.max(result.contrast[k], result.contrast[0]); return; }
-            const ratios: number[] = []; let shown = 0;
+            const ratios: number[] = []; let shown = 0, faint = 0;
             for (let i = 0, q = 0; i < a.lum.length; i += 1, q += 3) if (this.seen(a.rgb[q], a.rgb[q + 1], a.rgb[q + 2], a.lum[i], b.rgb[q], b.rgb[q + 1], b.rgb[q + 2], b.lum[i])) { shown += 1; ratios.push((Math.max(a.lum[i], b.lum[i]) + 0.05) / (Math.min(a.lum[i], b.lum[i]) + 0.05)); }
-            result.shown[k] = Math.max(result.shown[k], shown); if (shown) any = true;
+            for (let q = 0; q < a.rgb.length; q += 3) if (Math.max(Math.abs(a.rgb[q] - b.rgb[q]), Math.abs(a.rgb[q + 1] - b.rgb[q + 1]), Math.abs(a.rgb[q + 2] - b.rgb[q + 2])) >= 6) faint += 1;
+            result.faint = Math.max(result.faint, faint); result.shown[k] = Math.max(result.shown[k], shown); if (shown) any = true;
             if (shown > 3) { ratios.sort((x, y) => x - y); result.contrast[k] = Math.max(result.contrast[k], ratios[Math.floor(ratios.length * 0.9)]); }
             if (shown > W * H * 0.8) full += 1;
           });
+          let cut = 0;
+          for (const side of crossing) {
+            // the last row of pixels on that side: how much of it is this layer, and is it open page otherwise?
+            const upright = side === 'left' || side === 'right', length = upright ? H : W, a = withIt[0], b = without[0], bg = bgs[0], light = 0.2126 * linear[bg[0]] + 0.7152 * linear[bg[1]] + 0.0722 * linear[bg[2]];
+            let touched = 0, filled = 0;
+            for (let j = 0; j < length; j += 1) {
+              const i = side === 'left' ? j * W : side === 'right' ? j * W + W - 1 : side === 'top' ? j : (H - 1) * W + j, q = i * 3;
+              if (this.seen(a.rgb[q], a.rgb[q + 1], a.rgb[q + 2], a.lum[i], b.rgb[q], b.rgb[q + 1], b.rgb[q + 2], b.lum[i])) touched += 1;
+              if (this.seen(b.rgb[q], b.rgb[q + 1], b.rgb[q + 2], b.lum[i], bg[0], bg[1], bg[2], light)) filled += 1;
+            }
+            if (filled > length * 0.4) continue; // the scene has its own background, so its edge reads as a frame
+            const share = touched / length; if (share < 0.01) continue; cut = Math.max(cut, share);
+            if (!result.sliced || share > result.sliced.share) result.sliced = { share, moments: result.sliced?.moments ?? 0, of: count, frame: f, side };
+          }
+          if (cut) result.sliced.moments += 1;
           if (any) found += 1;
         }
         // leave a layer nobody can see switched off, so two copies of the same thing do not hide each other
@@ -251,8 +275,8 @@ function installProbe(): void {
     },
 
     /** Frames side by side with their numbers, and a box round the trouble. */
-    async strip(frames: number[], background: string, box: number[] | null, tone: string) {
-      const { W, H, scale, first, fps } = state, cell = Math.max(170, Math.min(260, W)), k = cell / W, h = Math.round(H * k), columns = Math.min(4, frames.length), rows = Math.ceil(frames.length / columns), gap = 8, label = 22;
+    async strip(frames: number[], background: string, box: number[] | null, tone: string, wide: number, across: number) {
+      const { W, H, scale, first, fps } = state, cell = wide || Math.max(170, Math.min(260, W)), k = cell / W, h = Math.round(H * k), columns = Math.min(across || 4, frames.length), rows = Math.ceil(frames.length / columns), gap = 8, label = 22;
       const sheet = document.createElement('canvas'); sheet.width = columns * (cell + gap) + gap; sheet.height = rows * (h + label + gap) + gap;
       const c = sheet.getContext('2d')!; c.fillStyle = '#d6dbde'; c.fillRect(0, 0, sheet.width, sheet.height); c.font = '600 13px system-ui, sans-serif'; c.textBaseline = 'middle';
       for (const [i, frame] of frames.entries()) {
@@ -277,16 +301,17 @@ export async function preparePage(page: Page, playerPath?: string): Promise<void
 }
 
 export async function measure(page: Page, input: ProbeInput): Promise<Measurements> {
-  return await page.evaluate(async (animation, sheet, backgrounds, minShiftShare, maxLayers) => {
+  return await page.evaluate(async (animation, sheet, backgrounds, minShiftShare, maxLayers, faint) => {
     const probe = (window as any).__motionproof; // eslint-disable-line
     if (sheet) probe.attach(sheet); else await probe.load(animation);
+    probe.faint(faint);
     return await probe.measure(backgrounds, minShiftShare, maxLayers);
-  }, input.animation as never, (input.sheet ?? null) as never, input.backgrounds, input.minShiftShare, input.maxLayers) as Measurements;
+  }, input.animation as never, (input.sheet ?? null) as never, input.backgrounds, input.minShiftShare, input.maxLayers, Boolean(input.faint)) as Measurements;
 }
 
 export async function drawStrip(page: Page, request: StripRequest): Promise<string> {
-  return await page.evaluate(async (frames, background, box, tone) => (window as any).__motionproof.strip(frames, background, box, tone), // eslint-disable-line
-    request.frames, request.background, request.box ?? null, request.tone ?? 'plain') as string;
+  return await page.evaluate(async (frames, background, box, tone, cell, columns) => (window as any).__motionproof.strip(frames, background, box, tone, cell, columns), // eslint-disable-line
+    request.frames, request.background, request.box ?? null, request.tone ?? 'plain', request.cell ?? 0, request.columns ?? 0) as string;
 }
 
 export interface Change { changed: number; before: number; after: number }

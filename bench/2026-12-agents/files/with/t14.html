@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Progress: 72%</title>
+<style>
+  body { margin: 0; background: #ffffff; display: grid; place-items: center; min-height: 100vh; }
+  .ring { display: block; width: 160px; height: 160px; }
+  .track, .value { fill: none; stroke-width: 12; }
+  .track { stroke: #e2e8f0; }
+  /* pathLength="100" makes dash units percentages. Butt caps keep the arc at exactly 72%. */
+  .value { stroke: #4f46e5; stroke-dasharray: 100 100; stroke-dashoffset: 28; animation: fill 1.4s cubic-bezier(.33, 1, .68, 1) .2s both; }
+  .label { fill: #0f172a; font: 700 34px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; text-anchor: middle; }
+  @keyframes fill {
+    from { stroke-dashoffset: 100; }
+    to   { stroke-dashoffset: 28; }
+  }
+  @media (prefers-reduced-motion: reduce) { .value { animation: none; } }
+</style>
+</head>
+<body>
+<svg class="ring" viewBox="0 0 160 160" role="img" aria-label="72% complete">
+  <circle class="track" cx="80" cy="80" r="66"/>
+  <circle class="value" cx="80" cy="80" r="66" pathLength="100" transform="rotate(-90 80 80)"/>
+  <text class="label" x="80" y="92">72%</text>
+</svg>
+</body>
+</html>

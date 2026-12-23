@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Live badge</title>
+<style>
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0f172a; }
+.live {
+  display: inline-flex; align-items: center; gap: 14px;
+  padding: 12px 22px 12px 20px; border-radius: 999px;
+  background: #1e1b2e; border: 1px solid #7f1d1d;
+  box-shadow: 0 0 18px rgba(239, 68, 68, .35);
+  color: #f8fafc; font: 600 20px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  letter-spacing: .02em;
+}
+.live__dot { position: relative; width: 14px; height: 14px; }
+.live__dot::before, .live__dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; }
+.live__dot::before { background: #ef4444; box-shadow: 0 0 10px 2px rgba(239, 68, 68, .8); }
+.live__dot::after { border: 2px solid #f87171; opacity: 0; animation: live-pulse 1.6s cubic-bezier(.2, .6, .4, 1) infinite both; }
+@keyframes live-pulse {
+  0%   { transform: scale(1);   opacity: 0; }
+  12%  { transform: scale(1.3); opacity: 1; }
+  80%  { transform: scale(2.7); opacity: 0; }
+  100% { transform: scale(2.7); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .live__dot::after { animation: none; transform: scale(1.8); opacity: .5; }
+}
+</style>
+</head>
+<body>
+<span class="live"><span class="live__dot" aria-hidden="true"></span>Live</span>
+</body>
+</html>

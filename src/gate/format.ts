@@ -23,5 +23,11 @@ export function formatReport(file: string, report: MotionReport): string {
     const { fixed, remaining, introduced } = report.progress;
     lines.push('', `  Since last time: ${fixed.length} fixed, ${remaining.length} left, ${introduced.length} new${introduced.length ? ` (${introduced.join(', ')})` : ''}.`);
   }
+  if (report.look) {
+    lines.push('', `  Now look at it${report.look.film ? `: ${report.look.film}` : ''}`);
+    if (report.look.ask) lines.push(`      Asked for  ${report.look.ask}`);
+    lines.push(`      ${report.look.how}`);
+    report.look.questions.forEach((question, i) => lines.push(`      ${i + 1}. ${question}`));
+  } else if (report.ok) lines.push('', `  Rules cannot tell whether it looks right. Film it: motionproof look ${file} --ask "what was asked for"`);
   return `${lines.join('\n')}\n`;
 }

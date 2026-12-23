@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changes saved</title>
+<style>
+  html, body { height: 100%; margin: 0; background: #ffffff; }
+  .toast-area {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    box-sizing: border-box;
+    height: 100%;
+    min-height: 96px;
+    padding: 0 16px 24px;
+    overflow: hidden;
+  }
+  .toast {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 18px 12px 14px;
+    border-radius: 10px;
+    background: #111827;
+    color: #ffffff;
+    font: 500 14px/20px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, .18);
+    animation: toast-in .42s cubic-bezier(.22, 1, .36, 1) both;
+  }
+  .toast svg { flex: none; }
+  @keyframes toast-in {
+    from { opacity: 0; transform: translateY(calc(100% + 24px)); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes toast-fade { from { opacity: 0; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .toast { animation-name: toast-fade; }
+  }
+</style>
+</head>
+<body>
+  <div class="toast-area">
+    <div class="toast" role="status">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+        <circle cx="10" cy="10" r="10" fill="#15803d"/>
+        <path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Changes saved</span>
+    </div>
+  </div>
+</body>
+</html>

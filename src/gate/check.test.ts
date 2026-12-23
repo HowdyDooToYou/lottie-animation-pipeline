@@ -81,7 +81,7 @@ test('evidence and a fixed copy are written only where asked', async (t) => {
   const io = { stdout: { write: (text: string) => { out.text += text; } }, stderr: { write: () => undefined } };
   assert.equal(await runCheck([file, '--json', '--evidence', path.join(folder, 'evidence'), '--write-fix', path.join(folder, 'fixed.json')], io), 1);
   const { files } = JSON.parse(out.text) as { files: MotionReport[] };
-  await fs.access(files[0].evidence!.overview!);
+  await fs.access(files[0].evidence!.film!);
   await fs.access(files[0].findings[0].evidence!);
   assert.equal(await fs.readFile(file, 'utf8'), original);
   await fs.writeFile(path.join(folder, 'first.json'), out.text);

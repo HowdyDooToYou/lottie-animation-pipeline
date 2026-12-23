@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" role="img" aria-labelledby="t">
+  <title id="t">Loading</title>
+  <style>
+    .ring { transform-origin: 24px 24px; animation: spin .9s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .ring { animation-duration: 2.4s; } }
+  </style>
+  <g class="ring">
+    <circle cx="24" cy="24" r="20" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="75 25"/>
+  </g>
+</svg>

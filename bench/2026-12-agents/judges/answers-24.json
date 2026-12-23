@@ -1,0 +1,135 @@
+[
+  {
+    "code": "42fb2d",
+    "ship": true,
+    "defects": [
+      {
+        "what": "The pieces hang almost still in a neat ring from about 0.5 to 0.65 s, then drop off the bottom in under half a second, so the fall feels abrupt and rushed.",
+        "level": "minor"
+      }
+    ],
+    "match": 4
+  },
+  {
+    "code": "83154b",
+    "ship": true,
+    "defects": [],
+    "match": 5
+  },
+  {
+    "code": "7b30b7",
+    "ship": true,
+    "defects": [],
+    "match": 5
+  },
+  {
+    "code": "6de630",
+    "ship": true,
+    "defects": [
+      {
+        "what": "At the left end of the orbit (3.0 s) the front half of the orbit line is drawn on top of the planet, leaving a small dark stub on it.",
+        "level": "minor"
+      }
+    ],
+    "match": 5
+  },
+  {
+    "code": "6f2020",
+    "ship": true,
+    "defects": [],
+    "match": 5
+  },
+  {
+    "code": "b59af4",
+    "ship": true,
+    "defects": [
+      {
+        "what": "While the toast slides up (0.20 s) its soft shadow is cut off in a straight horizontal line just below it.",
+        "level": "minor"
+      }
+    ],
+    "match": 5
+  },
+  {
+    "code": "1e10e8",
+    "ship": true,
+    "defects": [],
+    "match": 5
+  },
+  {
+    "code": "8e4d1a",
+    "ship": true,
+    "defects": [],
+    "match": 5
+  },
+  {
+    "code": "fe26a6",
+    "ship": true,
+    "defects": [],
+    "match": 5
+  },
+  {
+    "code": "163eb7",
+    "ship": true,
+    "defects": [],
+    "match": 5
+  },
+  {
+    "code": "860207",
+    "ship": true,
+    "defects": [
+      {
+        "what": "The front of the orbit line disappears behind the sun although the planet passes in front of it there, so the line and planet disagree on depth.",
+        "level": "minor"
+      }
+    ],
+    "match": 5
+  },
+  {
+    "code": "bb127a",
+    "ship": true,
+    "defects": [
+      {
+        "what": "The label already reads 72% while the ring is still empty, so number and ring disagree during the fill.",
+        "level": "minor"
+      }
+    ],
+    "match": 5
+  },
+  {
+    "code": "7ed742",
+    "ship": true,
+    "defects": [],
+    "match": 5
+  },
+  {
+    "code": "e2c68d",
+    "ship": true,
+    "defects": [
+      {
+        "what": "The badge floats clear of the bell with a visible gap instead of overlapping its corner.",
+        "level": "minor"
+      },
+      {
+        "what": "The badge is slightly wider than it is tall, so it reads as a squashed circle.",
+        "level": "minor"
+      }
+    ],
+    "match": 4
+  },
+  {
+    "code": "0e5158",
+    "ship": true,
+    "defects": [
+      {
+        "what": "The hill ends in hard vertical sides and a flat bottom edge against the same dark background, so it looks like a cut-out strip.",
+        "level": "minor"
+      },
+      {
+        "what": "The moon glow is a flat disc with a hard edge rather than a soft glow.",
+        "level": "minor"
+      }
+    ],
+    "match": 5
+  }
+]

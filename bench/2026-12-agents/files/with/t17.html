@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wrong password</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #ffffff; }
+  body {
+    display: grid;
+    place-items: center;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #111827;
+  }
+  .form { width: min(320px, 90vw); }
+  label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 16px;
+    color: #111827;
+    background: #ffffff;
+    border: 2px solid #dc2626;
+    border-radius: 8px;
+    outline: none;
+    animation: shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) 1 both;
+  }
+  input:focus-visible { box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.25); }
+  .error {
+    margin: 6px 0 0;
+    font-size: 14px;
+    color: #b91c1c;
+  }
+  @keyframes shake {
+    10%, 90% { transform: translateX(-1px); }
+    20%, 80% { transform: translateX(2px); }
+    30%, 50%, 70% { transform: translateX(-6px); }
+    40%, 60% { transform: translateX(6px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    input { animation: none; }
+  }
+</style>
+</head>
+<body>
+  <form class="form" autocomplete="off">
+    <label for="pw">Password</label>
+    <input id="pw" name="password" type="password" value="guess123" aria-invalid="true" aria-describedby="pw-error">
+    <p id="pw-error" class="error">Wrong password</p>
+  </form>
+</body>
+</html>

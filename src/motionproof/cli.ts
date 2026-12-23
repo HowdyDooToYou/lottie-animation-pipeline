@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import { runCheck, runRules } from '../gate/commands.ts';
+import { runCheck, runLook, runRules } from '../gate/commands.ts';
 import { createMotion } from './create-motion.ts';
 import type { MotionProofRequestInput, MotionProofResult, MotionProofTheme } from './contracts.ts';
 import { startMcpServer } from './mcp.ts';
@@ -17,6 +17,7 @@ const HELP = `MotionProof: checks an animation the way a viewer would, before it
 
 Usage:
   motionproof check <file...> [--strict] [--loop] [--evidence <folder>] [--json]
+  motionproof look <file> --ask "what was asked for"
   motionproof rules [rule] [--json]
   motionproof create "A calm checkout success state" [options]
   motionproof certify ./candidate.json --prompt "Describe the intended motion" [options]
@@ -52,6 +53,7 @@ export async function runCli(
     return 0;
   }
   if (command === 'check') return await runCheck(rest, io);
+  if (command === 'look') return await runLook(rest, io);
   if (command === 'rules') return runRules(rest, io);
   if (command === 'mcp') {
     await startMcpServer();
