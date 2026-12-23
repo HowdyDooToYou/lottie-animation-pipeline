@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No results yet</title>
+<style>
+  html, body { margin: 0; background: #f5f5f4; }
+
+  .scene {
+    position: relative;
+    width: 400px;
+    height: 220px;
+    overflow: hidden;
+  }
+
+  /* Four paper sheets in a row. Each one lifts and turns its lines orange while the glass is over it. */
+  .sheet {
+    position: absolute;
+    top: 70px;
+    width: 70px;
+    height: 96px;
+    box-sizing: border-box;
+    background: #ffffff;
+    border: 1px solid #e7e5e4;
+    border-radius: 4px;
+    box-shadow: 0 1px 2px rgba(28, 25, 23, 0.08);
+    color: #9ca3af;
+  }
+  .ln {
+    position: absolute;
+    left: 10px;
+    height: 5px;
+    border-radius: 2px;
+    background: currentColor;
+  }
+  .l1 { top: 16px; width: 52px; }
+  .l2 { top: 28px; width: 56px; }
+  .l3 { top: 40px; width: 46px; }
+  .l4 { top: 52px; width: 56px; }
+  .l5 { top: 64px; width: 32px; }
+
+  .s1 { left: 40px;  animation: pick1 5s infinite; }
+  .s2 { left: 130px; animation: pick2 5s infinite; }
+  .s3 { left: 220px; animation: pick3 5s infinite; }
+  .s4 { left: 310px; animation: pick4 5s infinite; }
+
+  /* The magnifier: the lens centre sits at x 75, 165, 255, 345 over the sheets */
+  .glass {
+    position: absolute;
+    left: 47px;
+    top: 76px;
+    width: 56px;
+    height: 56px;
+    animation: glide 5s infinite;
+  }
+  .handle {
+    position: absolute;
+    left: 38px;
+    top: 44px;
+    width: 12px;
+    height: 36px;
+    border-radius: 6px;
+    background: #f97316;
+    transform: rotate(-45deg);
+    transform-origin: 50% 0;
+  }
+  .lens {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 56px;
+    height: 56px;
+    box-sizing: border-box;
+    border-radius: 50%;
+    border: 7px solid #1f2937;
+    background: rgba(255, 255, 255, 0.45);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+  }
+
+  @keyframes glide {
+    0%, 8%     { transform: translateX(0); animation-timing-function: ease-in-out; }
+    22%, 34%   { transform: translateX(90px); animation-timing-function: ease-in-out; }
+    48%, 60%   { transform: translateX(180px); animation-timing-function: ease-in-out; }
+    72%, 82%   { transform: translateX(270px); animation-timing-function: ease-in-out; }
+    96%, 100%  { transform: translateX(0); }
+  }
+
+  @keyframes pick1 {
+    0%, 11%    { transform: scale(1.06); color: #f97316; animation-timing-function: ease-in-out; }
+    14%, 94%   { transform: scale(1);    color: #9ca3af; animation-timing-function: ease-in-out; }
+    97%, 100%  { transform: scale(1.06); color: #f97316; }
+  }
+  @keyframes pick2 {
+    0%, 21%    { transform: scale(1);    color: #9ca3af; animation-timing-function: ease-in-out; }
+    23%, 36%   { transform: scale(1.06); color: #f97316; animation-timing-function: ease-in-out; }
+    39%, 100%  { transform: scale(1);    color: #9ca3af; }
+  }
+  @keyframes pick3 {
+    0%, 47%    { transform: scale(1);    color: #9ca3af; animation-timing-function: ease-in-out; }
+    49%, 62%   { transform: scale(1.06); color: #f97316; animation-timing-function: ease-in-out; }
+    65%, 100%  { transform: scale(1);    color: #9ca3af; }
+  }
+  @keyframes pick4 {
+    0%, 71%    { transform: scale(1);    color: #9ca3af; animation-timing-function: ease-in-out; }
+    73%, 84%   { transform: scale(1.06); color: #f97316; animation-timing-function: ease-in-out; }
+    87%, 100%  { transform: scale(1);    color: #9ca3af; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .glass, .sheet { animation: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="scene" role="img" aria-label="No results yet: four blank pages in a row, and a magnifying glass that moves along them. Each page it passes lifts slightly and its lines turn orange.">
+    <div class="sheet s1"><div class="ln l1"></div><div class="ln l2"></div><div class="ln l3"></div><div class="ln l4"></div><div class="ln l5"></div></div>
+    <div class="sheet s2"><div class="ln l1"></div><div class="ln l2"></div><div class="ln l3"></div><div class="ln l4"></div><div class="ln l5"></div></div>
+    <div class="sheet s3"><div class="ln l1"></div><div class="ln l2"></div><div class="ln l3"></div><div class="ln l4"></div><div class="ln l5"></div></div>
+    <div class="sheet s4"><div class="ln l1"></div><div class="ln l2"></div><div class="ln l3"></div><div class="ln l4"></div><div class="ln l5"></div></div>
+
+    <div class="glass">
+      <div class="handle"></div>
+      <div class="lens"></div>
+    </div>
+  </div>
+</body>
+</html>

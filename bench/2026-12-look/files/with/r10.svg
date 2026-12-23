@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="340" viewBox="0 0 300 340" role="img" aria-label="Four digits accepted and the padlock opens">
+<style>
+@keyframes f0{0%,15.000%{fill:rgba(255,255,255,0);stroke:#a1a1aa}18.500%,61.500%{fill:rgba(255,255,255,1);stroke:#ffffff}66.500%,100%{fill:rgba(34,197,94,1);stroke:#22c55e}}
+.c0{animation:f0 4s linear both}
+@keyframes f1{0%,28.750%{fill:rgba(255,255,255,0);stroke:#a1a1aa}32.250%,61.500%{fill:rgba(255,255,255,1);stroke:#ffffff}66.500%,100%{fill:rgba(34,197,94,1);stroke:#22c55e}}
+.c1{animation:f1 4s linear both}
+@keyframes f2{0%,42.500%{fill:rgba(255,255,255,0);stroke:#a1a1aa}46.000%,61.500%{fill:rgba(255,255,255,1);stroke:#ffffff}66.500%,100%{fill:rgba(34,197,94,1);stroke:#22c55e}}
+.c2{animation:f2 4s linear both}
+@keyframes f3{0%,56.250%{fill:rgba(255,255,255,0);stroke:#a1a1aa}59.750%,61.500%{fill:rgba(255,255,255,1);stroke:#ffffff}66.500%,100%{fill:rgba(34,197,94,1);stroke:#22c55e}}
+.c3{animation:f3 4s linear both}
+@keyframes nudge{0%{transform:translateY(0)}15.000%{transform:translateY(0)}17.000%{transform:translateY(-7px)}19.250%{transform:translateY(2px)}21.250%{transform:translateY(0)}28.750%{transform:translateY(0)}30.750%{transform:translateY(-7px)}33.000%{transform:translateY(2px)}35.000%{transform:translateY(0)}42.500%{transform:translateY(0)}44.500%{transform:translateY(-7px)}46.750%{transform:translateY(2px)}48.750%{transform:translateY(0)}56.250%{transform:translateY(0)}58.250%{transform:translateY(-7px)}60.500%{transform:translateY(2px)}62.500%{transform:translateY(0)}100%{transform:translateY(0)}}
+@keyframes lift{0%,64.000%{transform:translateY(0);animation-timing-function:cubic-bezier(.2,.7,.3,1)}70.000%{transform:translateY(-33px)}73.250%{transform:translateY(-24px)}76.000%,100%{transform:translateY(-28px)}}
+@keyframes swing{0%,75.500%{transform:scaleX(1);animation-timing-function:cubic-bezier(.45,0,.35,1)}87.500%,100%{transform:scaleX(-1)}}
+.lock{animation:nudge 4s linear both}
+.lift{animation:lift 4s linear both}
+.swing{transform-origin:182px 0px;animation:swing 4s linear both}
+@media (prefers-reduced-motion:reduce){.lock,.lift,.swing,.c0,.c1,.c2,.c3{animation:none}.lift{transform:translateY(-28px)}.swing{transform:scaleX(-1)}circle.c0,circle.c1,circle.c2,circle.c3{fill:#22c55e;stroke:#22c55e}}
+</style>
+<g class="lock">
+<g class="lift"><g class="swing"><path d="M118 152V110A32 32 0 0 1 182 110V184" fill="none" stroke="#d4a017" stroke-width="15" stroke-linecap="round" vector-effect="non-scaling-stroke"/></g></g>
+<rect x="88" y="138" width="124" height="98" rx="16" fill="#f5c542"/>
+<circle cx="150" cy="178" r="12" fill="#5c4308"/>
+<path d="M144 184H156L159 208H141Z" fill="#5c4308"/>
+</g>
+<circle class="c0" cx="90" cy="282" r="13" fill="none" stroke="#a1a1aa" stroke-width="3"/>
+<circle class="c1" cx="130" cy="282" r="13" fill="none" stroke="#a1a1aa" stroke-width="3"/>
+<circle class="c2" cx="170" cy="282" r="13" fill="none" stroke="#a1a1aa" stroke-width="3"/>
+<circle class="c3" cx="210" cy="282" r="13" fill="none" stroke="#a1a1aa" stroke-width="3"/>
+</svg>

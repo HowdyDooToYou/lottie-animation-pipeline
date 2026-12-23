@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiet hours</title>
+<style>
+  html, body { margin: 0; background: #111827; }
+  body { display: grid; place-items: center; min-height: 100vh; }
+  svg { display: block; width: 400px; height: 260px; }
+
+  .orbit, .upright, .win, .star { animation: 6s linear infinite; }
+  /* moon is drawn at (35,225) and swung about the middle of the ground line */
+  .orbit   { transform-origin: 200px 225px; animation-name: orbit; }
+  .upright { transform-origin: 35px 225px; animation-name: upright; }
+  @keyframes orbit   { from { transform: rotate(-8deg); } to { transform: rotate(188deg); } }
+  @keyframes upright { from { transform: rotate(8deg); }  to { transform: rotate(-188deg); } }
+
+  /* off one at a time on the way up (all dark by 40%), on again on the way down */
+  .win { fill: #fde047; }
+  .w1 { animation-name: w1; } .w2 { animation-name: w2; }
+  .w3 { animation-name: w3; } .w4 { animation-name: w4; }
+  @keyframes w1 { 0%,13% { fill:#fde047 } 15%,85% { fill:#0b1120 } 87%,100% { fill:#fde047 } }
+  @keyframes w2 { 0%,21% { fill:#fde047 } 23%,77% { fill:#0b1120 } 79%,100% { fill:#fde047 } }
+  @keyframes w3 { 0%,29% { fill:#fde047 } 31%,69% { fill:#0b1120 } 71%,100% { fill:#fde047 } }
+  @keyframes w4 { 0%,37% { fill:#fde047 } 39%,61% { fill:#0b1120 } 63%,100% { fill:#fde047 } }
+
+  .star { animation-name: twinkle; animation-timing-function: ease-in-out; }
+  .s2 { animation-delay: -2s; } .s3 { animation-delay: -4s; }
+  @keyframes twinkle { 0%,100% { opacity: 1 } 50% { opacity: .35 } }
+
+  /* still picture: moon overhead, house asleep */
+  @media (prefers-reduced-motion: reduce) {
+    .orbit, .upright, .win, .star { animation: none; }
+    .orbit { transform: rotate(90deg); }
+    .upright { transform: rotate(-90deg); }
+    .win { fill: #0b1120; }
+  }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 400 260" role="img" aria-label="Quiet hours: the moon crosses over a house as its lights go out and come back on">
+  <defs>
+    <clipPath id="sky"><rect x="0" y="0" width="400" height="224"/></clipPath>
+  </defs>
+
+  <g fill="#e2e8f0">
+    <circle class="star" cx="58" cy="52" r="2"/>
+    <circle class="star s2" cx="112" cy="28" r="1.5"/>
+    <circle class="star s3" cx="152" cy="84" r="1.5"/>
+    <circle class="star s2" cx="262" cy="24" r="2"/>
+    <circle class="star" cx="318" cy="66" r="1.5"/>
+    <circle class="star s3" cx="364" cy="36" r="2"/>
+  </g>
+
+  <g clip-path="url(#sky)">
+    <g class="orbit">
+      <g class="upright">
+        <circle cx="35" cy="225" r="16" fill="#fef9e7"/>
+        <circle cx="29" cy="220" r="3.5" fill="#e7e2c8"/>
+        <circle cx="41" cy="229" r="4.5" fill="#e7e2c8"/>
+        <circle cx="38" cy="217" r="2" fill="#e7e2c8"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- house -->
+  <rect x="234" y="115" width="13" height="28" fill="#1e3a8a"/>
+  <rect x="145" y="148" width="110" height="77" fill="#1e3a8a"/>
+  <path d="M133 151L200 108L267 151Z" fill="#1e40af" stroke="#1e40af" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="191" y="194" width="18" height="31" rx="2" fill="#172554"/>
+
+  <g stroke="#3b5bb5" stroke-width="2">
+    <rect class="win w1" x="158" y="160" width="24" height="20" rx="2"/>
+    <rect class="win w2" x="218" y="160" width="24" height="20" rx="2"/>
+    <rect class="win w3" x="158" y="193" width="24" height="20" rx="2"/>
+    <rect class="win w4" x="218" y="193" width="24" height="20" rx="2"/>
+  </g>
+
+  <path d="M10 225H390" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>
+</svg>
+</body>
+</html>

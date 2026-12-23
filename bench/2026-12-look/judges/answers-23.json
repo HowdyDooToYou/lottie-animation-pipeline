@@ -1,0 +1,167 @@
+[
+ {
+  "code": "9e2b36",
+  "ship": true,
+  "defects": [
+   {
+    "what": "The pale glass highlight crosses the bulb outline, so a small piece of the outline looks rubbed out at lower right and, once the sand drops, at upper left.",
+    "level": "minor"
+   }
+  ],
+  "match": 5
+ },
+ {
+  "code": "525297",
+  "ship": false,
+  "defects": [
+   {
+    "what": "When the press comes down its short rod leaves the grey ceiling mount, so the rod and head float in mid-air with a clear gap above them on every stamp.",
+    "level": "blocker"
+   },
+   {
+    "what": "Boxes overhang the ends of the belt and are cut off by a hard vertical edge just beyond it as they enter and leave.",
+    "level": "minor"
+   }
+  ],
+  "match": 3
+ },
+ {
+  "code": "09a63d",
+  "ship": true,
+  "defects": [
+   {
+    "what": "The closed doors show no centre seam, so the car reads as one plain panel until it opens at floor 3.",
+    "level": "minor"
+   },
+   {
+    "what": "The opening doors slide over the front of the car's side frame and hide it.",
+    "level": "minor"
+   }
+  ],
+  "match": 5
+ },
+ {
+  "code": "224927",
+  "ship": true,
+  "defects": [],
+  "match": 5
+ },
+ {
+  "code": "a07d40",
+  "ship": true,
+  "defects": [],
+  "match": 5
+ },
+ {
+  "code": "dd659d",
+  "ship": true,
+  "defects": [
+   {
+    "what": "Each cube fades in on top of the beam end and falls in front of the beam, pivot and hangers, so it seems to pass through the scale on its way to the pan.",
+    "level": "minor"
+   }
+  ],
+  "match": 4
+ },
+ {
+  "code": "b28f2a",
+  "ship": true,
+  "defects": [
+   {
+    "what": "The drops fall at the far right edge of the soil, close to the rim and well away from the stem.",
+    "level": "minor"
+   },
+   {
+    "what": "The pot rim has small pointed corners sticking up at each side of the soil.",
+    "level": "minor"
+   }
+  ],
+  "match": 5
+ },
+ {
+  "code": "af44b5",
+  "ship": true,
+  "defects": [
+   {
+    "what": "The incoming circles are sliced by a straight, invisible edge while they enter, because the picture's border does not show against the page.",
+    "level": "minor"
+   }
+  ],
+  "match": 5
+ },
+ {
+  "code": "5afaf4",
+  "ship": true,
+  "defects": [],
+  "match": 5
+ },
+ {
+  "code": "c9e91a",
+  "ship": true,
+  "defects": [
+   {
+    "what": "The doors open only about half the width of the car and slide over its side frame, hiding it.",
+    "level": "minor"
+   }
+  ],
+  "match": 5
+ },
+ {
+  "code": "819a40",
+  "ship": true,
+  "defects": [
+   {
+    "what": "A full left-and-right cycle takes about 1 second instead of the 2 seconds asked for, so the toy looks hurried.",
+    "level": "minor"
+   },
+   {
+    "what": "The balls slow down as they reach the row instead of striking at full speed, so the hit has little snap.",
+    "level": "minor"
+   }
+  ],
+  "match": 3
+ },
+ {
+  "code": "550068",
+  "ship": true,
+  "defects": [
+   {
+    "what": "The cloud swells about half a second after the dot has gone into it, not as the dot enters.",
+    "level": "minor"
+   },
+   {
+    "what": "The dot stays hidden in the cloud for over a second, which leaves a gap with almost nothing moving.",
+    "level": "minor"
+   }
+  ],
+  "match": 4
+ },
+ {
+  "code": "143b91",
+  "ship": true,
+  "defects": [
+   {
+    "what": "The drops land near the right edge of the soil, away from the stem.",
+    "level": "minor"
+   }
+  ],
+  "match": 5
+ },
+ {
+  "code": "50073b",
+  "ship": true,
+  "defects": [],
+  "match": 5
+ },
+ {
+  "code": "8bdd95",
+  "ship": true,
+  "defects": [
+   {
+    "what": "The trailing wedge is two flat bands with hard edges, not a soft fade.",
+    "level": "minor"
+   }
+  ],
+  "match": 4
+ }
+]

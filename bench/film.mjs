@@ -1,12 +1,12 @@
 // The reviewers' camera. Plays each file in real time, the way a page would, and lays the pictures out
 // with their times. It shares no code with the gate. Usage, from the repository:
-//   CHROMIUM_BIN=/path/to/chrome node bench/2026-12-agents/film.mjs ./films [t01 t02 ...]
+//   CHROMIUM_BIN=/path/to/chrome node bench/film.mjs bench/2026-12-look ./films [r01 r02 ...]
 import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const puppeteer = require('puppeteer-core'); const lottie = fs.readFileSync(require.resolve('lottie-web/build/player/lottie.min.js'), 'utf8');
-const [out, ...only] = process.argv.slice(2); const exe = process.env.CHROMIUM_BIN;
-if (!out || !exe) { console.error('Set CHROMIUM_BIN and name a folder for the films.'); process.exit(2); }
-const here = (name) => new URL(name, import.meta.url);
+const [test, out, ...only] = process.argv.slice(2); const exe = process.env.CHROMIUM_BIN;
+if (!out || !exe) { console.error('Set CHROMIUM_BIN, then name a test folder and a folder for the films.'); process.exit(2); }
+const here = (name) => path.join(test, name);
 const tasks = JSON.parse(fs.readFileSync(here('tasks.json'))).filter((t) => !only.length || only.includes(t.id)), ext = { svg: 'svg', html: 'html', lottie: 'json' };
 const TIMES = [0.05, 0.2, 0.35, 0.5, 0.65, 0.8, 1, 1.2, 1.4, 1.6, 1.8, 2, 2.3, 2.6, 3, 3.4, 3.8, 4.3, 5, 6];
 const W = 420, H = 460;
@@ -27,7 +27,7 @@ for (const t of tasks) for (const arm of ['A', 'B']) {
   } else {
     await p.setContent(shell('<div id=a style="width:320px;height:380px"></div>'));
     await p.addScriptTag({ content: lottie });
-    const once = /plays once/i.test(t.ask);
+    const once = t.loops === undefined ? /plays once/i.test(t.ask) : !t.loops;
     await p.evaluate((json, loop) => { try { window.L = lottie.loadAnimation({ container: document.getElementById('a'), renderer: 'svg', loop, autoplay: true, animationData: JSON.parse(json) }); } catch (e) { document.title = 'ERR ' + e; } }, src, !once).catch((e) => errors.push(String(e).slice(0, 100)));
   }
   start = Date.now(); const shots = [];

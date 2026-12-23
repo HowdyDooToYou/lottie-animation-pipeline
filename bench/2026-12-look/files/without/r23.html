@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audio player</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #1f2937; }
+  .player { position: relative; width: 360px; height: 200px; overflow: hidden; }
+  .bar { position: absolute; bottom: 70px; width: 18px; border-radius: 9px; background-color: #6b7280; }
+  .track { position: absolute; left: 40px; top: 159px; width: 280px; height: 2px; background: #4b5563; }
+  .knob { position: absolute; left: 34px; top: 154px; width: 12px; height: 12px; border-radius: 50%; background: #ffffff;
+           animation: slide 5s linear infinite; }
+  .marker { position: absolute; left: 39px; top: 14px; width: 2px; height: 140px; background: #ffffff;
+             animation: slide 5s linear infinite; }
+  .b0 { left: 59px; height: 28px; animation: bar0 5s linear infinite; }
+  .b1 { left: 87px; height: 46px; animation: bar1 5s linear infinite; }
+  .b2 { left: 115px; height: 64px; animation: bar2 5s linear infinite; }
+  .b3 { left: 143px; height: 38px; animation: bar3 5s linear infinite; }
+  .b4 { left: 171px; height: 84px; animation: bar4 5s linear infinite; }
+  .b5 { left: 199px; height: 56px; animation: bar5 5s linear infinite; }
+  .b6 { left: 227px; height: 74px; animation: bar6 5s linear infinite; }
+  .b7 { left: 255px; height: 32px; animation: bar7 5s linear infinite; }
+  .b8 { left: 283px; height: 50px; animation: bar8 5s linear infinite; }
+  @keyframes slide {
+    0% { transform: translateX(0); }
+    80% { transform: translateX(280px); }
+    96% { transform: translateX(0); }
+    100% { transform: translateX(0); }
+  }
+  @keyframes bar0 {
+    0% { height: 28px; background-color: #6b7280; }
+    8% { height: 28px; background-color: #6b7280; }
+    11% { height: 50px; background-color: #ff7f50; }
+    15% { height: 28px; background-color: #ff7f50; }
+    80% { height: 28px; background-color: #ff7f50; }
+    96% { height: 28px; background-color: #6b7280; }
+    100% { height: 28px; background-color: #6b7280; }
+  }
+  @keyframes bar1 {
+    0% { height: 46px; background-color: #6b7280; }
+    16% { height: 46px; background-color: #6b7280; }
+    19% { height: 68px; background-color: #ff7f50; }
+    23% { height: 46px; background-color: #ff7f50; }
+    80% { height: 46px; background-color: #ff7f50; }
+    96% { height: 46px; background-color: #6b7280; }
+    100% { height: 46px; background-color: #6b7280; }
+  }
+  @keyframes bar2 {
+    0% { height: 64px; background-color: #6b7280; }
+    24% { height: 64px; background-color: #6b7280; }
+    27% { height: 86px; background-color: #ff7f50; }
+    31% { height: 64px; background-color: #ff7f50; }
+    80% { height: 64px; background-color: #ff7f50; }
+    96% { height: 64px; background-color: #6b7280; }
+    100% { height: 64px; background-color: #6b7280; }
+  }
+  @keyframes bar3 {
+    0% { height: 38px; background-color: #6b7280; }
+    32% { height: 38px; background-color: #6b7280; }
+    35% { height: 60px; background-color: #ff7f50; }
+    39% { height: 38px; background-color: #ff7f50; }
+    80% { height: 38px; background-color: #ff7f50; }
+    96% { height: 38px; background-color: #6b7280; }
+    100% { height: 38px; background-color: #6b7280; }
+  }
+  @keyframes bar4 {
+    0% { height: 84px; background-color: #6b7280; }
+    40% { height: 84px; background-color: #6b7280; }
+    43% { height: 106px; background-color: #ff7f50; }
+    47% { height: 84px; background-color: #ff7f50; }
+    80% { height: 84px; background-color: #ff7f50; }
+    96% { height: 84px; background-color: #6b7280; }
+    100% { height: 84px; background-color: #6b7280; }
+  }
+  @keyframes bar5 {
+    0% { height: 56px; background-color: #6b7280; }
+    48% { height: 56px; background-color: #6b7280; }
+    51% { height: 78px; background-color: #ff7f50; }
+    55% { height: 56px; background-color: #ff7f50; }
+    80% { height: 56px; background-color: #ff7f50; }
+    96% { height: 56px; background-color: #6b7280; }
+    100% { height: 56px; background-color: #6b7280; }
+  }
+  @keyframes bar6 {
+    0% { height: 74px; background-color: #6b7280; }
+    56% { height: 74px; background-color: #6b7280; }
+    59% { height: 96px; background-color: #ff7f50; }
+    63% { height: 74px; background-color: #ff7f50; }
+    80% { height: 74px; background-color: #ff7f50; }
+    96% { height: 74px; background-color: #6b7280; }
+    100% { height: 74px; background-color: #6b7280; }
+  }
+  @keyframes bar7 {
+    0% { height: 32px; background-color: #6b7280; }
+    64% { height: 32px; background-color: #6b7280; }
+    67% { height: 54px; background-color: #ff7f50; }
+    71% { height: 32px; background-color: #ff7f50; }
+    80% { height: 32px; background-color: #ff7f50; }
+    96% { height: 32px; background-color: #6b7280; }
+    100% { height: 32px; background-color: #6b7280; }
+  }
+  @keyframes bar8 {
+    0% { height: 50px; background-color: #6b7280; }
+    72% { height: 50px; background-color: #6b7280; }
+    75% { height: 72px; background-color: #ff7f50; }
+    79% { height: 50px; background-color: #ff7f50; }
+    80% { height: 50px; background-color: #ff7f50; }
+    96% { height: 50px; background-color: #6b7280; }
+    100% { height: 50px; background-color: #6b7280; }
+  }
+</style>
+</head>
+<body>
+  <div class="player" role="img" aria-label="Audio player with nine bars and a progress knob">
+    <span class="bar b0"></span>
+    <span class="bar b1"></span>
+    <span class="bar b2"></span>
+    <span class="bar b3"></span>
+    <span class="bar b4"></span>
+    <span class="bar b5"></span>
+    <span class="bar b6"></span>
+    <span class="bar b7"></span>
+    <span class="bar b8"></span>
+    <div class="track"></div>
+    <div class="marker"></div>
+    <div class="knob"></div>
+  </div>
+</body>
+</html>

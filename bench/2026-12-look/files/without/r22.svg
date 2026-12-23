@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="260" viewBox="0 0 400 260" role="img" aria-labelledby="t22">
+  <title id="t22">You're back online</title>
+
+  <!-- water in the channel between the banks -->
+  <rect x="0" y="180" width="400" height="80" fill="#38bdf8"/>
+  <g fill="none" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round">
+    <path d="M146 200 q6 -4 12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0"/>
+    <path d="M150 226 q6 -4 12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0"/>
+    <path d="M144 248 q6 -4 12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0"/>
+  </g>
+
+  <!-- banks -->
+  <rect x="0" y="170" width="140" height="90" fill="#65a30d"/>
+  <rect x="260" y="170" width="140" height="90" fill="#65a30d"/>
+
+  <!-- title -->
+  <text x="200" y="44" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#075985">You're back online</text>
+
+  <!-- drawbridge leaves: raised at the bank edges, swing down together onto the deck at 0.6 s to 2.0 s -->
+  <g>
+    <rect x="140" y="170" width="60" height="10" fill="#92400e"/>
+    <animateTransform attributeName="transform" type="rotate"
+      values="-90 140 180;-90 140 180;0 140 180;0 140 180"
+      keyTimes="0;0.1;0.333;1" calcMode="spline"
+      keySplines="0 0 1 1;0.42 0 0.58 1;0 0 1 1"
+      dur="6s" begin="0s" fill="freeze"/>
+  </g>
+  <g>
+    <rect x="200" y="170" width="60" height="10" fill="#92400e"/>
+    <animateTransform attributeName="transform" type="rotate"
+      values="90 260 180;90 260 180;0 260 180;0 260 180"
+      keyTimes="0;0.1;0.333;1" calcMode="spline"
+      keySplines="0 0 1 1;0.42 0 0.58 1;0 0 1 1"
+      dur="6s" begin="0s" fill="freeze"/>
+  </g>
+
+  <!-- signal: red at first, turns green as the deck closes at 2 s -->
+  <rect x="112" y="118" width="4" height="52" fill="#374151"/>
+  <rect x="103" y="92" width="22" height="34" rx="4" fill="#1f2937"/>
+  <circle cx="114" cy="99" r="5" fill="#ef4444">
+    <set attributeName="fill" to="#7f1d1d" begin="2s" fill="freeze"/>
+  </circle>
+  <circle cx="114" cy="109" r="5" fill="#78350f"/>
+  <circle cx="114" cy="119" r="5" fill="#14532d">
+    <set attributeName="fill" to="#22c55e" begin="2s" fill="freeze"/>
+  </circle>
+
+  <!-- yellow car: waits on the left bank, drives across from 2.2 s to 4.6 s, stops on the right bank -->
+  <g transform="translate(30 170)">
+    <animateTransform attributeName="transform" type="translate"
+      values="30 170;290 170" keyTimes="0;1" calcMode="spline" keySplines="0.42 0 0.58 1"
+      begin="2.2s" dur="2.4s" fill="freeze"/>
+    <rect x="0" y="-22" width="60" height="14" rx="4" fill="#facc15"/>
+    <path d="M12 -22 L20 -34 L42 -34 L50 -22 Z" fill="#eab308"/>
+    <path d="M16 -22 L22 -30 L30 -30 L30 -22 Z" fill="#bae6fd"/>
+    <path d="M34 -22 L34 -30 L41 -30 L46 -22 Z" fill="#bae6fd"/>
+    <rect x="55" y="-18" width="5" height="4" rx="1" fill="#fef9c3"/>
+    <g transform="translate(14 -7)">
+      <circle r="7" fill="#111827"/>
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="0" to="2128"
+          calcMode="spline" keyTimes="0;1" keySplines="0.42 0 0.58 1"
+          begin="2.2s" dur="2.4s" fill="freeze"/>
+        <line x1="-5" y1="0" x2="5" y2="0" stroke="#d1d5db" stroke-width="2"/>
+        <line x1="0" y1="-5" x2="0" y2="5" stroke="#d1d5db" stroke-width="2"/>
+      </g>
+    </g>
+    <g transform="translate(46 -7)">
+      <circle r="7" fill="#111827"/>
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="0" to="2128"
+          calcMode="spline" keyTimes="0;1" keySplines="0.42 0 0.58 1"
+          begin="2.2s" dur="2.4s" fill="freeze"/>
+        <line x1="-5" y1="0" x2="5" y2="0" stroke="#d1d5db" stroke-width="2"/>
+        <line x1="0" y1="-5" x2="0" y2="5" stroke="#d1d5db" stroke-width="2"/>
+      </g>
+    </g>
+  </g>
+</svg>

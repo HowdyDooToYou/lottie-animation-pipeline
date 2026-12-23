@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backup finished</title>
+<style>
+  html, body {
+    margin: 0;
+    background: #eff6ff;
+  }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* One play of 4 seconds, then the last frame is held. */
+  .stage {
+    position: relative;
+    width: 320px;
+    height: 300px;
+    overflow: hidden;
+    perspective: 700px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+
+  .back,
+  .tab {
+    position: absolute;
+    background: #1e40af;
+  }
+  .back {
+    left: 70px;
+    top: 110px;
+    width: 180px;
+    height: 140px;
+    border-radius: 0 0 10px 10px;
+    z-index: 1;
+  }
+  .tab {
+    left: 70px;
+    top: 96px;
+    width: 74px;
+    height: 18px;
+    border-radius: 6px 6px 0 0;
+    z-index: 1;
+  }
+
+  /* Sheets sit 122 px from the top: only their top edges show above the closed flap at 140 px. */
+  .sheet {
+    position: absolute;
+    top: 122px;
+    width: 76px;
+    height: 96px;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(30, 58, 138, 0.25);
+    box-sizing: border-box;
+  }
+  .pink   { left: 96px;  background: #f9a8d4; z-index: 2; animation: fly-left 0.8s ease-out 1.0s both; }
+  .yellow { left: 124px; background: #fde047; z-index: 3; animation: fly-top 0.8s ease-out 1.4s both; }
+  .green  { left: 152px; background: #86efac; z-index: 4; animation: fly-right 0.8s ease-out 1.8s both; }
+
+  /* The front flap hinges at its bottom edge, swings towards the viewer, then closes over the sheets. */
+  .flap {
+    position: absolute;
+    left: 70px;
+    top: 140px;
+    width: 180px;
+    height: 110px;
+    box-sizing: border-box;
+    background: #3b82f6;
+    border-radius: 0 0 10px 10px;
+    transform-origin: 50% 100%;
+    z-index: 10;
+    animation: flap 4s ease-in-out both;
+  }
+
+  .label {
+    position: absolute;
+    left: 105px;
+    top: 178px;
+    width: 110px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(30, 58, 138, 0.25);
+    color: #1e3a8a;
+    font-size: 20px;
+    font-weight: 700;
+    z-index: 20;
+    animation: pop 0.4s cubic-bezier(0.3, 1.4, 0.5, 1) 3.5s both;
+  }
+
+  /* Timeline: flap opens 0.1 to 0.9 s, sheets fly in 1.0 to 2.6 s, flap closes 3.0 to 3.5 s. */
+  @keyframes flap {
+    0%, 2.5%     { transform: rotateX(0deg); }
+    22.5%, 75%   { transform: rotateX(-75deg); }
+    87.5%, 100%  { transform: rotateX(0deg); }
+  }
+
+  /* Each sheet flies in for about 70% of its time, then slides down into the folder. */
+  @keyframes fly-left {
+    0%   { transform: translate(-260px, -40px); }
+    70%  { transform: translate(0, -40px); }
+    100% { transform: translate(0, 0); }
+  }
+  @keyframes fly-top {
+    0%   { transform: translate(24px, -250px); }
+    70%  { transform: translate(0, -40px); }
+    100% { transform: translate(0, 0); }
+  }
+  @keyframes fly-right {
+    0%   { transform: translate(260px, -40px); }
+    70%  { transform: translate(0, -40px); }
+    100% { transform: translate(0, 0); }
+  }
+
+  @keyframes pop {
+    from { opacity: 0; transform: scale(0.4); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+</style>
+</head>
+<body>
+  <div class="stage" role="img" aria-label="Backup finished: pink, yellow and green sheets are filed into a blue folder, and the folder shows a Saved label">
+    <div class="back"></div>
+    <div class="tab"></div>
+    <div class="sheet pink"></div>
+    <div class="sheet yellow"></div>
+    <div class="sheet green"></div>
+    <div class="flap"></div>
+    <div class="label">Saved</div>
+  </div>
+</body>
+</html>

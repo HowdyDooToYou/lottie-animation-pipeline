@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>7 day streak</title>
+<style>
+html,body{margin:0;background:#0b1120}
+svg{display:block;width:400px;height:260px;max-width:100%;height:auto}
+text{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-weight:700;text-anchor:middle}
+.dot{fill:#f97316;animation:light 5s linear both}
+.letter{fill:#2a1205;font-size:17px;animation:ink 5s linear both}
+.flame{transform-origin:200px 148px;animation:grow 5s ease-in-out both}
+.words{fill:#fff7ed;font-size:30px;transform-origin:200px 168px;animation:words 5s linear both}
+@keyframes grow{0%{transform:translateY(0px) scale(0.520,0.300)}6%{transform:translateY(0px) scale(0.520,0.300)}8.8%{transform:translateY(0px) scale(0.577,0.428)}11.6%{transform:translateY(0px) scale(0.589,0.400)}14%{transform:translateY(0px) scale(0.589,0.400)}16.8%{transform:translateY(0px) scale(0.644,0.535)}19.6%{transform:translateY(0px) scale(0.657,0.500)}22%{transform:translateY(0px) scale(0.657,0.500)}24.8%{transform:translateY(0px) scale(0.711,0.642)}27.6%{transform:translateY(0px) scale(0.726,0.600)}30%{transform:translateY(0px) scale(0.726,0.600)}32.8%{transform:translateY(0px) scale(0.778,0.749)}35.6%{transform:translateY(0px) scale(0.794,0.700)}38%{transform:translateY(0px) scale(0.794,0.700)}40.8%{transform:translateY(0px) scale(0.846,0.856)}43.6%{transform:translateY(0px) scale(0.863,0.800)}46%{transform:translateY(0px) scale(0.863,0.800)}48.8%{transform:translateY(0px) scale(0.913,0.963)}51.6%{transform:translateY(0px) scale(0.931,0.900)}54%{transform:translateY(0px) scale(0.931,0.900)}56.8%{transform:translateY(0px) scale(0.980,1.070)}59.6%{transform:translateY(0px) scale(1.000,1.000)}62%{transform:translateY(0px) scale(1.000,1.000)}64.4%{transform:translateY(0px) scale(1.100,0.880)}69%{transform:translateY(-18px) scale(0.950,1.050)}73.6%{transform:translateY(0px) scale(1.000,1.020)}75.6%{transform:translateY(0px) scale(1.120,0.870)}79%{transform:translateY(0px) scale(0.970,1.030)}82%{transform:translateY(0px) scale(1.000,1.000)}100%{transform:translateY(0px) scale(1.000,1.000)}}
+.d0 .dot{animation-name:light0}.d0 .letter{animation-name:ink0}
+@keyframes light0{0%{fill:#475569}6%{fill:#475569}9.6%{fill:#f97316}100%{fill:#f97316}}
+@keyframes ink0{0%{fill:#f1f5f9}6%{fill:#f1f5f9}9.6%{fill:#2a1205}100%{fill:#2a1205}}
+.d1 .dot{animation-name:light1}.d1 .letter{animation-name:ink1}
+@keyframes light1{0%{fill:#475569}14%{fill:#475569}17.6%{fill:#f97316}100%{fill:#f97316}}
+@keyframes ink1{0%{fill:#f1f5f9}14%{fill:#f1f5f9}17.6%{fill:#2a1205}100%{fill:#2a1205}}
+.d2 .dot{animation-name:light2}.d2 .letter{animation-name:ink2}
+@keyframes light2{0%{fill:#475569}22%{fill:#475569}25.6%{fill:#f97316}100%{fill:#f97316}}
+@keyframes ink2{0%{fill:#f1f5f9}22%{fill:#f1f5f9}25.6%{fill:#2a1205}100%{fill:#2a1205}}
+.d3 .dot{animation-name:light3}.d3 .letter{animation-name:ink3}
+@keyframes light3{0%{fill:#475569}30%{fill:#475569}33.6%{fill:#f97316}100%{fill:#f97316}}
+@keyframes ink3{0%{fill:#f1f5f9}30%{fill:#f1f5f9}33.6%{fill:#2a1205}100%{fill:#2a1205}}
+.d4 .dot{animation-name:light4}.d4 .letter{animation-name:ink4}
+@keyframes light4{0%{fill:#475569}38%{fill:#475569}41.6%{fill:#f97316}100%{fill:#f97316}}
+@keyframes ink4{0%{fill:#f1f5f9}38%{fill:#f1f5f9}41.6%{fill:#2a1205}100%{fill:#2a1205}}
+.d5 .dot{animation-name:light5}.d5 .letter{animation-name:ink5}
+@keyframes light5{0%{fill:#475569}46%{fill:#475569}49.6%{fill:#f97316}100%{fill:#f97316}}
+@keyframes ink5{0%{fill:#f1f5f9}46%{fill:#f1f5f9}49.6%{fill:#2a1205}100%{fill:#2a1205}}
+.d6 .dot{animation-name:light6}.d6 .letter{animation-name:ink6}
+@keyframes light6{0%{fill:#475569}54%{fill:#475569}57.6%{fill:#f97316}100%{fill:#f97316}}
+@keyframes ink6{0%{fill:#f1f5f9}54%{fill:#f1f5f9}57.6%{fill:#2a1205}100%{fill:#2a1205}}
+@keyframes words{0%{opacity:0;transform:scale(.6)}76%{opacity:0;transform:scale(.6);animation-timing-function:ease-out}83%{opacity:1;transform:scale(1.12);animation-timing-function:ease-in-out}88%{opacity:1;transform:scale(1)}100%{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.dot,.letter,.flame,.words{animation:none!important}}
+</style>
+</head>
+<body>
+<svg viewBox="0 0 400 260" width="400" height="260" role="img" aria-label="7 day streak: every day from Monday to Sunday is lit">
+  <g class="flame">
+    <path d="M200 148C175 148 160 132 160 110C160 91 171 81 180 66C182 76 186 82 192 84C188 62 195 44 208 30C208 52 222 62 230 76C237 88 240 97 240 108C240 132 224 148 200 148Z" fill="#f97316"/>
+    <path d="M200 144C189 144 180 137 180 125C180 110 194 102 200 86C208 102 220 110 220 125C220 137 211 144 200 144Z" fill="#facc15"/>
+  </g>
+  <text class="words" x="200" y="179">7 days</text>
+  <g class="d0"><circle class="dot" cx="50" cy="216" r="19"/><text class="letter" x="50" y="222">M</text></g>
+  <g class="d1"><circle class="dot" cx="100" cy="216" r="19"/><text class="letter" x="100" y="222">T</text></g>
+  <g class="d2"><circle class="dot" cx="150" cy="216" r="19"/><text class="letter" x="150" y="222">W</text></g>
+  <g class="d3"><circle class="dot" cx="200" cy="216" r="19"/><text class="letter" x="200" y="222">T</text></g>
+  <g class="d4"><circle class="dot" cx="250" cy="216" r="19"/><text class="letter" x="250" y="222">F</text></g>
+  <g class="d5"><circle class="dot" cx="300" cy="216" r="19"/><text class="letter" x="300" y="222">S</text></g>
+  <g class="d6"><circle class="dot" cx="350" cy="216" r="19"/><text class="letter" x="350" y="222">S</text></g>
+</svg>
+</body>
+</html>

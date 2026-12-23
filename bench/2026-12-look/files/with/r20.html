@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backup finished</title>
+<style>
+  html, body { margin: 0; background: #eff6ff; }
+
+  .scene {
+    position: relative;
+    width: 320px;
+    height: 300px;
+    overflow: hidden;
+    perspective: 700px;
+  }
+
+  .tab {
+    position: absolute;
+    left: 40px;
+    top: 44px;
+    width: 84px;
+    height: 22px;
+    border-radius: 6px 6px 0 0;
+    background: #1e40af;
+  }
+  .back {
+    position: absolute;
+    left: 40px;
+    top: 60px;
+    width: 240px;
+    height: 200px;
+    border-radius: 6px;
+    background: #1e3a8a;
+  }
+
+  /* Sheets start off the picture, fly in in turn, then slide down inside the folder.
+     Their top edges stay above the front flap when it closes. */
+  .sheet {
+    position: absolute;
+    width: 60px;
+    height: 76px;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(30, 58, 138, 0.25);
+    animation-fill-mode: both;
+    animation-duration: 0.7s;
+  }
+  .pink {
+    left: 80px;
+    top: 96px;
+    background: #f9a8d4;
+    animation-name: in-left;
+    animation-delay: 0.9s;
+  }
+  .yellow {
+    left: 130px;
+    top: 88px;
+    background: #fde68a;
+    animation-name: in-top;
+    animation-delay: 1.6s;
+  }
+  .green {
+    left: 180px;
+    top: 100px;
+    background: #86efac;
+    animation-name: in-right;
+    animation-delay: 2.3s;
+  }
+
+  @keyframes in-left {
+    0%  { transform: translate(-220px, -30px); animation-timing-function: ease-out; }
+    57% { transform: translate(0, -30px); animation-timing-function: ease-in-out; }
+    100% { transform: translate(0, 0); }
+  }
+  @keyframes in-top {
+    0%  { transform: translate(0, -200px); animation-timing-function: ease-out; }
+    57% { transform: translate(0, -22px); animation-timing-function: ease-in-out; }
+    100% { transform: translate(0, 0); }
+  }
+  @keyframes in-right {
+    0%  { transform: translate(220px, -30px); animation-timing-function: ease-out; }
+    57% { transform: translate(0, -30px); animation-timing-function: ease-in-out; }
+    100% { transform: translate(0, 0); }
+  }
+
+  /* Front flap: hinged at its bottom edge, opens towards the viewer, then closes over the sheets */
+  .flap {
+    position: absolute;
+    left: 40px;
+    top: 130px;
+    width: 240px;
+    height: 130px;
+    box-sizing: border-box;
+    border-radius: 6px;
+    background: linear-gradient(#60a5fa, #3b82f6);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    transform-origin: 50% 100%;
+    animation: flap 4s both;
+  }
+  @keyframes flap {
+    0%, 10%   { transform: rotateX(0deg); }
+    25%, 75%  { transform: rotateX(-75deg); }
+    85%, 100% { transform: rotateX(0deg); }
+  }
+
+  /* The label pops onto the front of the folder once it is shut */
+  .label {
+    position: absolute;
+    left: 105px;
+    top: 186px;
+    width: 110px;
+    height: 34px;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #1e40af;
+    font: 700 20px/34px system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(30, 58, 138, 0.25);
+    animation: pop 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) 3.4s both;
+  }
+  @keyframes pop {
+    0%   { opacity: 0; transform: scale(0.4); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+
+  /* Reduced motion: show the finished picture */
+  @media (prefers-reduced-motion: reduce) {
+    .sheet, .flap, .label { animation: none; }
+    .flap { transform: none; }
+    .label { opacity: 1; transform: none; }
+    .sheet.pink { transform: translate(0, 0); }
+    .sheet.yellow { transform: translate(0, 0); }
+    .sheet.green { transform: translate(0, 0); }
+  }
+</style>
+</head>
+<body>
+  <div class="scene" role="img" aria-label="Backup finished: a blue folder. Pink, yellow and green sheets fly into it in turn, the front flap closes over them, and a Saved label appears.">
+    <div class="tab"></div>
+    <div class="back"></div>
+    <div class="sheet pink"></div>
+    <div class="sheet yellow"></div>
+    <div class="sheet green"></div>
+    <div class="flap"></div>
+    <div class="label">Saved</div>
+  </div>
+</body>
+</html>

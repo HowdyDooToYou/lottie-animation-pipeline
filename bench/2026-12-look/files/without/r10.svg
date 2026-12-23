@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="340" viewBox="0 0 300 340" role="img" aria-labelledby="t">
+  <title id="t">Sign-in complete: four code circles fill, turn green, and the padlock opens.</title>
+  <style>
+    /* Base styles are the finished picture; the animations lead up to it. */
+    .lock, .lift, .swing, .dot, .ring { animation-duration: 4s; animation-fill-mode: both; animation-timing-function: ease-in-out; }
+    .lock { animation-name: nudge; }
+    .lift { transform: translateY(-24px); animation-name: spring; }
+    .swing { transform-box: view-box; transform-origin: 122px 100px; transform: scaleX(-1); animation-name: swing; }
+    .dot { fill: #22c55e; transform-box: fill-box; transform-origin: center; }
+    .ring { fill: none; stroke: #22c55e; stroke-width: 3; animation-name: ring; }
+    .d1 { animation-name: fill1; }
+    .d2 { animation-name: fill2; }
+    .d3 { animation-name: fill3; }
+    .d4 { animation-name: fill4; }
+
+    /* One nudge as each circle fills: 0.5s, 1.0s, 1.5s, 2.0s. */
+    @keyframes nudge {
+      0%, 12.5%, 17.5%, 25%, 30%, 37.5%, 42.5%, 50%, 55%, 100% { transform: translateY(0); }
+      14.5%, 27%, 39.5%, 52% { transform: translateY(6px); }
+    }
+    @keyframes fill1 {
+      0%, 12.5% { transform: scale(0); fill: #fff; }
+      16% { transform: scale(1.12); }
+      18%, 57% { transform: scale(1); fill: #fff; }
+      60%, 100% { transform: scale(1); fill: #22c55e; }
+    }
+    @keyframes fill2 {
+      0%, 25% { transform: scale(0); fill: #fff; }
+      28.5% { transform: scale(1.12); }
+      30.5%, 57% { transform: scale(1); fill: #fff; }
+      60%, 100% { transform: scale(1); fill: #22c55e; }
+    }
+    @keyframes fill3 {
+      0%, 37.5% { transform: scale(0); fill: #fff; }
+      41% { transform: scale(1.12); }
+      43%, 57% { transform: scale(1); fill: #fff; }
+      60%, 100% { transform: scale(1); fill: #22c55e; }
+    }
+    @keyframes fill4 {
+      0%, 50% { transform: scale(0); fill: #fff; }
+      53.5% { transform: scale(1.12); }
+      55.5%, 57% { transform: scale(1); fill: #fff; }
+      60%, 100% { transform: scale(1); fill: #22c55e; }
+    }
+    @keyframes ring {
+      0%, 57% { stroke: #a1a1aa; }
+      60%, 100% { stroke: #22c55e; }
+    }
+    @keyframes spring {
+      0%, 60% { transform: translateY(0); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+      67% { transform: translateY(-29px); }
+      71%, 100% { transform: translateY(-24px); }
+    }
+    @keyframes swing {
+      0%, 68% { transform: scaleX(1); }
+      80% { transform: scaleX(-1.08); }
+      85%, 100% { transform: scaleX(-1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .lock, .lift, .swing, .dot, .ring { animation: none; }
+    }
+  </style>
+
+  <g class="lock">
+    <!-- shackle sits behind the body; the long leg stays put while the rest swings around it -->
+    <g class="lift" fill="none" stroke="#d99a06" stroke-width="14" stroke-linecap="round">
+      <g class="swing">
+        <path d="M122 100 A28 28 0 0 1 178 100 V141"/>
+      </g>
+      <path d="M122 100 V172"/>
+    </g>
+    <rect x="100" y="130" width="100" height="82" rx="14" fill="#fbbf24"/>
+    <circle cx="150" cy="164" r="10" fill="#713f12"/>
+    <path d="M146 168 H154 L157 190 H143 Z" fill="#713f12"/>
+  </g>
+
+  <circle class="ring" cx="90" cy="270" r="13"/>
+  <circle class="ring" cx="130" cy="270" r="13"/>
+  <circle class="ring" cx="170" cy="270" r="13"/>
+  <circle class="ring" cx="210" cy="270" r="13"/>
+  <circle class="dot d1" cx="90" cy="270" r="11.5"/>
+  <circle class="dot d2" cx="130" cy="270" r="11.5"/>
+  <circle class="dot d3" cx="170" cy="270" r="11.5"/>
+  <circle class="dot d4" cx="210" cy="270" r="11.5"/>
+</svg>

@@ -1,0 +1,185 @@
+[
+ {
+  "code": "decf4a",
+  "ship": true,
+  "defects": [
+   {
+    "what": "The green arrow sits almost touching the top of the ball, so the two read as one crowded shape in the held picture.",
+    "level": "minor"
+   }
+  ],
+  "match": 5
+ },
+ {
+  "code": "362464",
+  "ship": true,
+  "defects": [],
+  "match": 5
+ },
+ {
+  "code": "e266df",
+  "ship": true,
+  "defects": [
+   {
+    "what": "At ignition (2.30 s) the flame is drawn in front of the pad and hangs out below it, as if it passed through the solid pad.",
+    "level": "minor"
+   }
+  ],
+  "match": 5
+ },
+ {
+  "code": "525297",
+  "ship": false,
+  "defects": [
+   {
+    "what": "When the press comes down its rod comes away from the ceiling mount, leaving a clear gap, so the press floats in mid-air on every stamp (0.20 to 0.50 s and 3.40 s).",
+    "level": "blocker"
+   },
+   {
+    "what": "The green tick is small and low in contrast against the dark brown box.",
+    "level": "minor"
+   }
+  ],
+  "match": 3
+ },
+ {
+  "code": "2ef405",
+  "ship": true,
+  "defects": [
+   {
+    "what": "The highlight lags the glass: a sheet is still grey and normal size when the glass is already over it (1.20 s) and goes grey again before the glass has left it (0.50 s, 1.80 s).",
+    "level": "minor"
+   }
+  ],
+  "match": 4
+ },
+ {
+  "code": "dd659d",
+  "ship": true,
+  "defects": [
+   {
+    "what": "Each cube fades in on top of the beam end and falls straight through the beam tip and the pan's hangers to reach the pan.",
+    "level": "minor"
+   }
+  ],
+  "match": 5
+ },
+ {
+  "code": "5c37aa",
+  "ship": false,
+  "defects": [
+   {
+    "what": "The plug stops short, so about half the length of both pins stays visible outside the battery for the rest of the animation and in the held picture, instead of going fully into the socket.",
+    "level": "blocker"
+   },
+   {
+    "what": "The cable ends in a loose end in empty space once the plug has moved, so it is connected to nothing.",
+    "level": "minor"
+   },
+   {
+    "what": "The socket outline is so dark and thin that it hardly shows against the black.",
+    "level": "minor"
+   }
+  ],
+  "match": 3
+ },
+ {
+  "code": "107c49",
+  "ship": true,
+  "defects": [],
+  "match": 5
+ },
+ {
+  "code": "c58a3f",
+  "ship": true,
+  "defects": [
+   {
+    "what": "The words \"7 days\" are squeezed tightly between the flame and the row of circles.",
+    "level": "minor"
+   }
+  ],
+  "match": 5
+ },
+ {
+  "code": "18f1b8",
+  "ship": true,
+  "defects": [
+   {
+    "what": "The warehouse and house markers turn green slightly late, still white when the van is already standing on them (2.00 s, 4.30 s).",
+    "level": "minor"
+   },
+   {
+    "what": "The markers are drawn over the bottom of the van and touch its wheels.",
+    "level": "minor"
+   }
+  ],
+  "match": 5
+ },
+ {
+  "code": "438d26",
+  "ship": true,
+  "defects": [
+   {
+    "what": "The sheets drop only a little and stop in mid-air against the back of the folder, so they look stuck on it rather than slid down inside until the flap closes.",
+    "level": "minor"
+   }
+  ],
+  "match": 4
+ },
+ {
+  "code": "9e2b36",
+  "ship": true,
+  "defects": [
+   {
+    "what": "The pale glass highlight crosses the outline of the bulb and looks like a small break in the line where the bulb is empty.",
+    "level": "minor"
+   }
+  ],
+  "match": 5
+ },
+ {
+  "code": "a07d40",
+  "ship": true,
+  "defects": [
+   {
+    "what": "The marker dots are drawn over the van's wheels when it stands on them.",
+    "level": "minor"
+   }
+  ],
+  "match": 5
+ },
+ {
+  "code": "12df41",
+  "ship": true,
+  "defects": [
+   {
+    "what": "The sun is such a pale yellow that it looks washed out against the near-white background.",
+    "level": "minor"
+   },
+   {
+    "what": "The boat is a plain flat hull with a stick mast and does not read as folded paper.",
+    "level": "minor"
+   }
+  ],
+  "match": 4
+ },
+ {
+  "code": "67d68a",
+  "ship": false,
+  "defects": [
+   {
+    "what": "The numbers 3, 1 and 2 are missing from the podium blocks, which stay blank throughout and in the held picture.",
+    "level": "blocker"
+   },
+   {
+    "what": "Faint stray pink lines show below the ground line where the blocks wait before rising (0.05 to 1.40 s).",
+    "level": "minor"
+   },
+   {
+    "what": "The six dots burst unevenly, with one low on the right and none to match it on the left.",
+    "level": "minor"
+   }
+  ],
+  "match": 2
+ }
+]

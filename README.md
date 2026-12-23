@@ -2,10 +2,10 @@
   <strong>MOTIONPROOF</strong>
 </p>
 
-<h1 align="center">Agents can't see the animations they make. This can.</h1>
+<h1 align="center">See and check an animation before it ships.</h1>
 
 <p align="center">
-  Films Lottie, SVG and CSS animations in a real browser so an agent can look at what it made,<br />
+  Films Lottie, SVG and CSS animations in a real browser on one sheet,<br />
   catches what is measurably broken, and tests the fix. For Claude Code, Codex, CI and people.
 </p>
 
@@ -92,10 +92,21 @@ Rules, limits, the report format, and what the gate cannot tell you:
 
 ### Does it help?
 
-We tested it. Agents made 30 animations with the rules alone and 30 without, and blind
-reviewers rejected 3 and 5. That gap could easily be chance. The rules had caught none of the
-faults the reviewers saw, which is why `look` exists. Whether `look` helps has not been tested
-yet. The whole test, every file and every answer: [`bench/2026-12-agents`](bench/2026-12-agents/README.md).
+We tested it twice, blind, with 30 requests each time. Reviewers did not know which files were made with
+MotionProof.
+
+| Files reviewers would not ship | Without | With |
+| --- | --- | --- |
+| Rules alone ([test](bench/2026-12-agents/README.md)) | 5 of 30 | 3 of 30 |
+| Rules and film ([test](bench/2026-12-look/README.md)) | 3 of 30 | 2 of 30 |
+
+**Neither difference is more than chance.** Current Claude models rarely ship broken short animations, so
+there is little left to catch. Do not add MotionProof expecting better-looking work from them.
+
+What it is good for: a check in CI for things nobody notices in review, such as flashing that can cause
+seizures, motion that ignores people who turn it off, or a fade-in that vanishes. In the second test, every
+SVG and CSS file made with it supported reduced motion, against 12 of 20 without. That was counted
+afterwards, so it is a lead and not a proven benefit.
 
 ### Why version 3
 

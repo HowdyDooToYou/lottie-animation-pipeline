@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="380" viewBox="0 0 260 380" role="img" aria-labelledby="r16t r16d">
+  <title id="r16t">Waiting list: lift to floor 3 and back</title>
+  <desc id="r16d">A purple lift car rises from floor 1 to floor 2, pauses, rises to floor 3, opens its doors to show a yellow star, closes them and travels back down to floor 1. The cable above the car shortens as it rises.</desc>
+  <style>
+    .lbl { font: 700 18px/1 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; fill: #475569; text-anchor: middle; }
+    .cable { transform-box: fill-box; transform-origin: 50% 0; animation: cable 6s infinite; }
+    .car { animation: ride 6s infinite; }
+    .door-l { animation: door-l 6s infinite; }
+    .door-r { animation: door-r 6s infinite; }
+    .n1 { animation: n1 6s infinite; }
+    .n2 { animation: n2 6s infinite; }
+    .n3 { animation: n3 6s infinite; }
+
+    /* Car height above floor line: 0 at floor 1, -110 at floor 2, -220 at floor 3 */
+    @media (prefers-reduced-motion: reduce) {
+      .cable, .car, .door-l, .door-r, .n1, .n2, .n3 { animation: none; }
+      .n1 { fill: #7c3aed; }
+    }
+
+    @keyframes ride {
+      0%, 8.33% { transform: translateY(0); animation-timing-function: ease-in-out; }
+      25%, 36.67% { transform: translateY(-110px); animation-timing-function: ease-in-out; }
+      53.33%, 76.67% { transform: translateY(-220px); animation-timing-function: ease-in-out; }
+      93.33%, 100% { transform: translateY(0); }
+    }
+    /* Cable length as a share of 268 px (pulley at y 12 to car top at floor 1, y 280) */
+    @keyframes cable {
+      0%, 8.33% { transform: scaleY(1); animation-timing-function: ease-in-out; }
+      25%, 36.67% { transform: scaleY(0.5896); animation-timing-function: ease-in-out; }
+      53.33%, 76.67% { transform: scaleY(0.1791); animation-timing-function: ease-in-out; }
+      93.33%, 100% { transform: scaleY(1); }
+    }
+    @keyframes door-l {
+      0%, 53.33% { transform: translateX(0); animation-timing-function: ease-in-out; }
+      60%, 70% { transform: translateX(-22px); animation-timing-function: ease-in-out; }
+      76.67%, 100% { transform: translateX(0); }
+    }
+    @keyframes door-r {
+      0%, 53.33% { transform: translateX(0); animation-timing-function: ease-in-out; }
+      60%, 70% { transform: translateX(22px); animation-timing-function: ease-in-out; }
+      76.67%, 100% { transform: translateX(0); }
+    }
+    @keyframes n1 {
+      0%, 8.33% { fill: #7c3aed; }
+      10%, 93.33% { fill: #475569; }
+      95%, 100% { fill: #7c3aed; }
+    }
+    @keyframes n2 {
+      0%, 25% { fill: #475569; }
+      26.67%, 36.67% { fill: #7c3aed; }
+      38.33%, 100% { fill: #475569; }
+    }
+    @keyframes n3 {
+      0%, 53.33% { fill: #475569; }
+      55%, 76.67% { fill: #7c3aed; }
+      78.33%, 100% { fill: #475569; }
+    }
+  </style>
+
+  <!-- Shaft cutaway: walls, roof, landings and base -->
+  <rect x="60" y="24" width="140" height="336" fill="#ffffff"/>
+  <path d="M60 24 V360 M200 24 V360 M60 24 H200" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M60 140 H200 M60 250 H200" fill="none" stroke="#94a3b8" stroke-width="4"/>
+  <path d="M40 360 H220" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Floor numbers beside each storey -->
+  <text class="lbl n3" x="36" y="106">3</text>
+  <text class="lbl n2" x="36" y="216">2</text>
+  <text class="lbl n1" x="36" y="326">1</text>
+
+  <!-- Pulley and cable (scaled from the top so it shortens as the car rises) -->
+  <circle cx="130" cy="12" r="6" fill="#64748b"/>
+  <rect class="cable" x="129" y="12" width="2" height="268" fill="#334155"/>
+
+  <!-- Lift car, drawn at floor 1 and moved up by the ride animation -->
+  <defs>
+    <clipPath id="car-body">
+      <rect x="82" y="280" width="96" height="80" rx="5"/>
+    </clipPath>
+  </defs>
+  <g class="car">
+    <rect x="82" y="280" width="96" height="80" rx="5" fill="#7c3aed"/>
+    <rect x="90" y="288" width="80" height="64" fill="#3b0764"/>
+    <path d="M130 307 L133.23 315.55 L142.36 315.98 L135.23 321.70 L137.64 330.52 L130 325.5 L122.36 330.52 L124.77 321.70 L117.64 315.98 L126.77 315.55 Z" fill="#facc15"/>
+    <g clip-path="url(#car-body)">
+      <rect class="door-l" x="90" y="288" width="40" height="64" fill="#a78bfa"/>
+      <rect class="door-r" x="130" y="288" width="40" height="64" fill="#8b5cf6"/>
+    </g>
+  </g>
+</svg>

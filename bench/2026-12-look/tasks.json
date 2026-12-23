@@ -1,0 +1,242 @@
+[
+ {
+  "id": "r01",
+  "batch": 1,
+  "format": "svg",
+  "bg": "#0f172a",
+  "loops": true,
+  "ask": "A 360 by 240 pixel scene for our \"Syncing your devices\" screen, looping every 4 seconds: a laptop at lower left, a phone at lower right and a cloud above and between them, joined by two dotted lines. A glowing yellow dot leaves the laptop and climbs the first line to the cloud, which swells a little as the dot enters it, then the dot comes out and runs down the second line to the phone. The phone's screen lights up blue the moment the dot arrives, then fades back to grey before the next dot leaves the laptop."
+ },
+ {
+  "id": "r02",
+  "batch": 1,
+  "format": "html",
+  "bg": "#ffffff",
+  "loops": false,
+  "ask": "A 320 by 280 pixel picture for an empty inbox that plays once in about 4 seconds and holds its last picture. Three envelopes, coral, yellow and blue, drop one after another into an open grey tray, and the tray dips slightly each time one lands and disappears behind its front edge. After the third, a green circle with a white tick rises out of the tray and stops above it, with the words \"All clear\" appearing underneath the tray."
+ },
+ {
+  "id": "r03",
+  "batch": 1,
+  "format": "lottie",
+  "bg": "#f8fafc",
+  "loops": true,
+  "ask": "A 300 by 300 pixel \"Working on it\" scene that loops every 6 seconds: a large navy gear with 16 teeth and a small orange gear with 8 teeth sit side by side with their teeth meshed. The large gear makes one full clockwise turn per loop while the small one makes two full anticlockwise turns, so the teeth stay interlocked throughout. Below them three small grey dots light up orange one after another from left to right, once for each turn of the small gear."
+ },
+ {
+  "id": "r04",
+  "batch": 1,
+  "format": "svg",
+  "bg": "#fefce8",
+  "loops": false,
+  "ask": "A 320 by 320 pixel onboarding picture about growing a first project, playing once over 5 seconds and holding the last picture. A blue watering can at upper right tips towards a terracotta pot, and four drops fall from its spout into the soil. As the drops land, a green stem rises from the pot, two leaves unfold from its sides and a pink five-petal flower opens at the top, while the can tips back upright."
+ },
+ {
+  "id": "r05",
+  "batch": 1,
+  "format": "html",
+  "bg": "#111827",
+  "loops": true,
+  "ask": "A 400 by 260 pixel night scene for a \"Quiet hours\" setting, looping every 6 seconds: a dark blue house with four yellow windows stands on a ground line under a few small stars. A pale moon rises from the ground on the left, follows an arc over the roof and sets on the right. The windows go dark one at a time as the moon climbs, all four are dark when it is directly above the roof, and they come back on one at a time as it sinks."
+ },
+ {
+  "id": "r06",
+  "batch": 2,
+  "format": "lottie",
+  "bg": "#ffffff",
+  "loops": false,
+  "ask": "A 280 by 320 pixel payment confirmation that plays once in 4 seconds and holds its last picture. A purple bank card slides down into the slot at the top of a dark grey card reader until only its upper third shows, and the reader's small light changes from amber to green. A white receipt with three grey lines then feeds out of the bottom of the reader, and a green tick draws itself on the reader's screen as the receipt stops."
+ },
+ {
+  "id": "r07",
+  "batch": 2,
+  "format": "svg",
+  "bg": "#f1f5f9",
+  "loops": true,
+  "ask": "A 360 by 280 pixel balance scale for a plan comparison page, looping every 6 seconds: a navy post, a beam that pivots at its top, and a pan hanging from each end of the beam. A teal cube drops onto the left pan and that side sinks while the right side rises, then an equal orange cube drops onto the right pan and the beam settles level. The pans hang straight down the whole time, and both cubes lift off together at the end so the scale is empty and level for the next loop."
+ },
+ {
+  "id": "r08",
+  "batch": 2,
+  "format": "html",
+  "bg": "#f9fafb",
+  "loops": false,
+  "ask": "A 400 by 300 pixel feature picture of a small task board that plays once in 4 seconds and holds the last picture. The left column is headed \"To do 3\" with a red, a yellow and a blue card stacked in it, and the right column is headed \"Done 0\" and is empty. The red card at the top lifts, tilts slightly, travels across and settles flat at the top of the right column, the yellow and blue cards slide up to close the space, and the headings now read \"To do 2\" and \"Done 1\"."
+ },
+ {
+  "id": "r09",
+  "batch": 2,
+  "format": "lottie",
+  "bg": "#1e1b4b",
+  "loops": false,
+  "ask": "A 300 by 400 pixel launch moment for publishing a first site, playing once in 5 seconds and holding the last picture. A white rocket with a red nose stands on a grey pad beside a post with three round lamps, which turn green one by one from bottom to top. When the third lamp lights, an orange flame appears under the rocket and it climbs out of the top of the picture with the flame attached, while two pale smoke puffs spread sideways from the pad, leaving the empty pad, the green lamps and the word \"Live\" in the middle."
+ },
+ {
+  "id": "r10",
+  "batch": 2,
+  "format": "svg",
+  "bg": "#18181b",
+  "loops": false,
+  "ask": "A 300 by 340 pixel sign-in illustration that plays once in 4 seconds and holds its last picture: a closed gold padlock above a row of four hollow circles. The circles fill with white one after another from left to right, and the padlock gives a small nudge with each one. When the fourth fills, all four turn green together and the padlock's shackle springs up and swings open on one side."
+ },
+ {
+  "id": "r11",
+  "batch": 3,
+  "format": "html",
+  "bg": "#ecfeff",
+  "loops": true,
+  "ask": "A 400 by 200 pixel delivery tracker, looping every 6 seconds: a shop, a warehouse and a house stand from left to right above a grey road line, each with a round marker on the line below it. A small red van drives from the shop to the warehouse, pauses briefly, then drives on to the house, and the road behind it turns green exactly as far as the van has reached. Each marker turns green as the van gets to it, and at the end the van and the green colour fade out and the van fades back in at the shop."
+ },
+ {
+  "id": "r12",
+  "batch": 3,
+  "format": "lottie",
+  "bg": "#fff7ed",
+  "loops": true,
+  "ask": "A 260 by 340 pixel hourglass for a \"This may take a moment\" screen, looping every 6 seconds. Orange sand sinks in the upper bulb and runs through the neck in a thin stream while a heap grows in the lower bulb by the same amount. When the upper bulb is empty the stream stops and the whole hourglass, brown frame and sand together, turns half a circle so the full bulb is on top again."
+ },
+ {
+  "id": "r13",
+  "batch": 3,
+  "format": "svg",
+  "bg": "#ffffff",
+  "loops": false,
+  "ask": "A 400 by 280 pixel picture for a reports feature, playing once in 5 seconds and holding the last picture. Four blue bars grow up from a grey baseline one after another from left to right, each taller than the one before. An orange ball hops from the top of each bar to the top of the next as soon as that bar is full height, leaving a thin orange line that joins the bar tops, and on the fourth bar it comes to rest and a small green upward arrow appears above it."
+ },
+ {
+  "id": "r14",
+  "batch": 3,
+  "format": "html",
+  "bg": "#0b1120",
+  "loops": false,
+  "ask": "A 400 by 260 pixel celebration for a week-long streak that plays once in 5 seconds and holds the last picture. Seven grey circles sit in a row, marked M, T, W, T, F, S, S, and they turn orange one after another from left to right. An orange flame with a yellow centre stands above the row and grows a step taller with every circle that lights, and after the seventh it gives one bounce and the words \"7 days\" appear between the flame and the circles."
+ },
+ {
+  "id": "r15",
+  "batch": 3,
+  "format": "lottie",
+  "bg": "#f0fdf4",
+  "loops": false,
+  "ask": "A 320 by 320 pixel picture for connecting your tools, playing once in 4 seconds and holding the last picture. Four jigsaw pieces, red, yellow, green and blue, start apart in the four corners, each turned at a different angle. They move in one after another, straightening as they travel, and their tabs fit into each other's notches to make one complete square in the centre, which then swells slightly and settles while a thin dark green ring spreads outward from it and fades."
+ },
+ {
+  "id": "r16",
+  "batch": 4,
+  "format": "svg",
+  "bg": "#faf5ff",
+  "loops": true,
+  "ask": "A 260 by 380 pixel waiting-list scene, looping every 6 seconds: a cutaway of a three-storey lift shaft with a purple lift car on a cable, and the floor numbers 1, 2 and 3 beside the storeys. The car rises from floor 1 to floor 2, pauses, then rises to floor 3, with the cable above it getting shorter as it goes and the number of the floor it is stopped at turning purple. At floor 3 its two doors slide apart to show a yellow star, close again, and the car travels straight back down to floor 1."
+ },
+ {
+  "id": "r17",
+  "batch": 4,
+  "format": "html",
+  "bg": "#f5f5f4",
+  "loops": true,
+  "ask": "A 400 by 220 pixel \"No results yet\" picture, looping every 5 seconds: four white paper sheets with grey text lines stand in a row, and a magnifying glass with a dark round rim and an orange handle hovers over the first. The glass glides along the row to the fourth sheet and then back to the first. Whichever sheet is behind the glass grows a little and its lines turn orange, and it returns to its normal size and grey lines once the glass has moved on."
+ },
+ {
+  "id": "r18",
+  "batch": 4,
+  "format": "lottie",
+  "bg": "#022c22",
+  "loops": true,
+  "ask": "A 320 by 320 pixel radar for a \"Looking for nearby devices\" screen, looping every 4 seconds: three thin green rings share one centre, and a bright green arm reaches from the centre to the outer ring. The arm makes one full clockwise turn per loop with a soft green wedge trailing behind it. Three dots sit at different distances and directions, and each one flashes bright just as the arm crosses it, then dims slowly until the arm comes round again."
+ },
+ {
+  "id": "r19",
+  "batch": 4,
+  "format": "svg",
+  "bg": "#0c0a09",
+  "loops": false,
+  "ask": "A 400 by 220 pixel charging scene that plays once in 5 seconds and holds its last picture: a large outlined battery on the right with an empty socket on its left side, and a white two-pin plug with a trailing cable at the far left. The plug slides right and its pins go fully into the socket, pulling the cable along with it. Four bars then fill the battery one after another from left to right, the first red, the second orange and the last two green, and a white lightning bolt appears over the middle of the full battery."
+ },
+ {
+  "id": "r20",
+  "batch": 4,
+  "format": "html",
+  "bg": "#eff6ff",
+  "loops": false,
+  "ask": "A 320 by 300 pixel \"Backup finished\" picture that plays once in 4 seconds and holds the last picture. A blue folder opens its front flap towards the viewer, and three small sheets, pink, yellow and green, fly in from the left, the top and the right in turn and slide down inside it. The flap closes over them so only their top edges show, and a white label reading \"Saved\" pops onto the front of the folder."
+ },
+ {
+  "id": "r21",
+  "batch": 5,
+  "format": "lottie",
+  "bg": "#ffffff",
+  "loops": true,
+  "ask": "A 320 by 260 pixel swinging-ball toy for a loading screen, looping every 2 seconds: five equal balls hang in a touching row on thin strings from a dark bar, the two outer balls red and the three middle ones grey. The left ball swings out and back, and at the instant it strikes the row the right ball swings out by the same amount. When the right ball returns and strikes, the left one swings out again, while the three middle balls stay almost still and every string stays attached to its ball and the bar."
+ },
+ {
+  "id": "r22",
+  "batch": 5,
+  "format": "svg",
+  "bg": "#e0f2fe",
+  "loops": false,
+  "ask": "A 400 by 260 pixel \"You're back online\" scene, playing once in 6 seconds and holding the last picture: two halves of a brown drawbridge stand raised over blue water, with a yellow car waiting on the left bank beside a red signal light. The two halves swing down together until they meet in a flat road, and the signal turns green as they touch. The car then drives across, its wheels turning, and stops on the right bank."
+ },
+ {
+  "id": "r23",
+  "batch": 5,
+  "format": "html",
+  "bg": "#1f2937",
+  "loops": true,
+  "ask": "A 360 by 200 pixel audio player picture, looping every 5 seconds: nine rounded grey bars of different heights stand in a row above a thin progress line with a white knob at its left end. The knob slides steadily along the line to the right end, and a thin white vertical marker above it moves across the bars in step with it. Each bar stretches taller and turns coral as the marker reaches it, then drops back to its own height but stays coral, and at the end all the bars fade to grey as the knob and marker return to the start."
+ },
+ {
+  "id": "r24",
+  "batch": 5,
+  "format": "lottie",
+  "bg": "#fdf2f8",
+  "loops": false,
+  "ask": "A 340 by 320 pixel winner's moment that plays once in 4 seconds and holds its last picture. Three podium blocks marked 3, 1 and 2 from left to right rise from the ground line in the order 3, 2, 1, with block 1 in the centre the tallest and block 3 the shortest. A gold star falls from the top while spinning, lands upright on block 1, which squashes slightly under it and recovers, and six small coloured dots burst outward from the star and fade away."
+ },
+ {
+  "id": "r25",
+  "batch": 5,
+  "format": "svg",
+  "bg": "#f0f9ff",
+  "loops": true,
+  "ask": "A 320 by 340 pixel weather scene for an alerts feature, looping every 6 seconds: a yellow sun at the top, a grey cloud off to the left and a closed red umbrella standing upright below. The cloud slides in until it covers most of the sun, and rain starts falling from it as the umbrella opens wide, with the drops stopping at the top of the umbrella. The rain ends, the cloud slides away to the right, and the umbrella closes as the sun is uncovered."
+ },
+ {
+  "id": "r26",
+  "batch": 6,
+  "format": "html",
+  "bg": "#fffbeb",
+  "loops": false,
+  "ask": "A 360 by 360 pixel \"Your team is ready\" picture that plays once in 4 seconds and holds the last picture. A dark blue circle reading \"Team\" sits in the centre, and four smaller circles lettered A, B, C and D, in coral, teal, yellow and purple, come in one after another from the top, right, bottom and left edges. As each one stops at the same distance from the centre, a line grows from the centre circle to meet it, and once all four are joined the centre circle beats once and the four outer circles beat together just after it."
+ },
+ {
+  "id": "r27",
+  "batch": 6,
+  "format": "lottie",
+  "bg": "#172033",
+  "loops": false,
+  "ask": "A 320 by 320 pixel picture for a secure storage feature, playing once in 5 seconds and holding its last picture: a square steel-grey safe with a round dial in the middle of its door and two bolts sticking out of the door's right edge into the frame. The dial turns a quarter turn right, then a half turn left, and as it stops both bolts slide back into the door together. The door then swings open on its left side, carrying the dial with it, to show a gold coin inside that shines with a short white glint."
+ },
+ {
+  "id": "r28",
+  "batch": 6,
+  "format": "svg",
+  "bg": "#0a0a23",
+  "loops": true,
+  "ask": "A 360 by 300 pixel space scene for an \"Explore\" page, looping every 6 seconds: a large orange planet sits in the centre with a thin tilted oval path around it and five small stars in the background. A pale moon travels once around the path per loop, passing in front of the planet on the lower half and hidden behind it on the upper half, and it looks slightly larger in front than behind. A small round shadow slides across the planet's face just below the moon while the moon passes in front."
+ },
+ {
+  "id": "r29",
+  "batch": 6,
+  "format": "html",
+  "bg": "#f3f4f6",
+  "loops": true,
+  "ask": "A 400 by 260 pixel factory line for an automatic approvals feature, looping every 3 seconds: brown boxes ride from left to right on a dark conveyor belt with three round rollers, and a blue press hangs above the middle. Each time a box reaches the middle the belt and rollers stop, the press comes down, touches the top of the box and lifts, leaving a green tick on the front of the box. The belt then moves on, the rollers turning clockwise with it, taking the ticked box out to the right as a plain one arrives in the middle."
+ },
+ {
+  "id": "r30",
+  "batch": 6,
+  "format": "lottie",
+  "bg": "#fefefe",
+  "loops": true,
+  "ask": "A 360 by 280 pixel \"No messages yet\" picture, looping every 4 seconds: a white paper boat with a dark blue outline floats in the middle on two layers of blue waves, with a yellow sun behind it and a small red flag on its mast. The front waves drift left and the back waves drift right, and the boat rises and falls with the front waves, tipping its bow up as it climbs a crest and down as it slides into the dip. The flag flutters throughout, and the sun stays still, partly hidden by the back waves."
+ }
+]

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Task board: a card moves to Done</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #f9fafb; }
+  .board { position: relative; width: 400px; height: 300px; overflow: hidden;
+    font: 600 15px/20px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #111827; }
+  .column { position: absolute; top: 12px; width: 182px; height: 276px; border-radius: 12px; background: #e5e7eb; }
+  .todo { left: 12px; }
+  .done { left: 206px; }
+  .heading { position: absolute; top: 24px; height: 20px; white-space: nowrap; }
+  .heading.a { left: 24px; }
+  .heading.b { left: 218px; }
+  .card { position: absolute; left: 24px; width: 158px; height: 58px; border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(17, 24, 39, .25); }
+  .card::before, .card::after { content: ""; position: absolute; left: 14px; height: 7px; border-radius: 4px; }
+  .card::before { top: 17px; width: 104px; background: rgba(255, 255, 255, .92); }
+  .card::after { top: 33px; width: 68px; background: rgba(255, 255, 255, .65); }
+  .red { top: 60px; background: #dc2626; z-index: 2; animation: move 4s both; }
+  .yellow { top: 128px; background: #facc15; animation: close-up 4s both; }
+  .yellow::before { background: rgba(66, 32, 6, .7); }
+  .yellow::after { background: rgba(66, 32, 6, .45); }
+  .blue { top: 196px; background: #2563eb; animation: close-up 4s .08s both; }
+
+  /* Each heading is two stacked labels; they swap as the red card lands. */
+  .old, .new { position: absolute; left: 0; top: 0; }
+  .old { opacity: 0; animation: leave 4s step-end both; }
+  .new { animation: arrive 4s step-end both; }
+
+  @keyframes move {
+    0%, 15% { transform: translate(0, 0) rotate(0deg) scale(1); box-shadow: 0 1px 3px rgba(17, 24, 39, .25);
+      animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+    25% { transform: translate(0, -8px) rotate(5deg) scale(1.05); box-shadow: 0 12px 22px rgba(17, 24, 39, .3);
+      animation-timing-function: cubic-bezier(.55, 0, .35, 1); }
+    52% { transform: translate(194px, -8px) rotate(5deg) scale(1.05); box-shadow: 0 12px 22px rgba(17, 24, 39, .3);
+      animation-timing-function: cubic-bezier(.3, 0, .3, 1); }
+    62%, 100% { transform: translate(194px, 0) rotate(0deg) scale(1); box-shadow: 0 1px 3px rgba(17, 24, 39, .25); }
+  }
+  @keyframes close-up {
+    0%, 36% { transform: translateY(0); animation-timing-function: cubic-bezier(.45, 0, .25, 1); }
+    56%, 100% { transform: translateY(-68px); }
+  }
+  @keyframes leave { 0% { opacity: 1; } 62%, 100% { opacity: 0; } }
+  @keyframes arrive { 0% { opacity: 0; } 62%, 100% { opacity: 1; } }
+
+  /* Without motion, show the finished board. */
+  .red { transform: translate(194px, 0); }
+  .yellow, .blue { transform: translateY(-68px); }
+  @media (prefers-reduced-motion: reduce) {
+    .card, .old, .new { animation: none; }
+  }
+</style>
+</head>
+<body>
+<div class="board" role="img" aria-label="Task board: the red task moves from To do to Done, leaving To do 2 and Done 1.">
+  <div class="column todo"></div>
+  <div class="column done"></div>
+  <div class="heading a"><span class="old">To do 3</span><span class="new">To do 2</span></div>
+  <div class="heading b"><span class="old">Done 0</span><span class="new">Done 1</span></div>
+  <div class="card red"></div>
+  <div class="card yellow"></div>
+  <div class="card blue"></div>
+</div>
+</body>
+</html>
