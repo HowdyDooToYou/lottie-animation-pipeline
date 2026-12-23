@@ -89,7 +89,7 @@ Example configuration:
 
 Available tools:
 
-- `check_motion`: plays a Lottie file and reports what a viewer would see go
+- `check_motion`: plays a Lottie, SVG or CSS animation and reports what a viewer would see go
   wrong, with pictures and, when it finds one, a tested fix
 - `explain_rule`: what each rule stops and its exact limit
 - `create_motion`
@@ -171,7 +171,7 @@ Agents integrating MotionProof must:
 Check every animation in a folder. Only exit code `0` is a pass:
 
 ```bash
-npx motionproof check ./public/motion/*.json --strict --evidence ./evidence
+npx motionproof check ./public/motion/*.{json,svg} --strict --evidence ./evidence
 ```
 
 Certify one and keep the bundle:

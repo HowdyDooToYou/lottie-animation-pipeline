@@ -7,7 +7,8 @@ silently repair the production certification path.
 ## Start here
 
 - The gate, which decides everything: `src/gate/` (limits in `rules.ts`, contract in `docs/gate.md`)
-- The gate's exam: `corpus/cases.ts`
+- How the gate plays SVG and CSS: `src/gate/stage.ts` (the untrusted page) and `src/gate/web.ts`
+- The gate's exam: `corpus/cases.ts` (Lottie) and `corpus/web-cases.ts` (SVG and CSS)
 - Public SDK and artifact contract: `src/motionproof/`
 - Local motion-design evaluation corpus: `src/motionproof/motion-knowledge/`
 - Deterministic recipes: `src/motionproof/recipes.ts`
@@ -59,6 +60,8 @@ MCP server, or plugin bundle.
   is wrong in either direction, add the file to `corpus/cases.ts` before changing
   a limit.
 - A gate that could not run is never a pass.
+- Never let a file being checked run a script or reach the network, and treat every
+  name it contains as untrusted text.
 - The gate may suggest a fix only after testing it, and must never apply one.
 - Keep built-in recipes deterministic and zero-key.
 - Keep `src/motionproof/recipe-assets/` byte-identical to the matching public demos;

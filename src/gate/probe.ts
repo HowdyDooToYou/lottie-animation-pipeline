@@ -2,7 +2,8 @@ import type { Page } from 'puppeteer-core';
 
 import type { Measurements } from './types.ts';
 
-export interface ProbeInput { animation: unknown; backgrounds: string[]; minShiftShare: number; maxLayers: number }
+export interface Sheet { raster: number; w: number; h: number; fps: number; first: number; frames: number; firstIsBack: boolean; noun: string; parts: { name: string; path: string; skip: boolean; from: number; to: number }[] }
+export interface ProbeInput { animation?: unknown; /** Instead of a Lottie animation: a description of the page that draws it. */ sheet?: Sheet; backgrounds: string[]; minShiftShare: number; maxLayers: number }
 export interface StripRequest { frames: number[]; background: string; box?: [number, number, number, number]; tone?: 'fail' | 'plain' }
 
 /**
@@ -34,28 +35,61 @@ function installProbe(): void {
       const scale = Math.min(2, RASTER / Math.max(animation.w, animation.h));
       const W = Math.max(1, Math.round(animation.w * scale)), H = Math.max(1, Math.round(animation.h * scale));
       const canvas = document.createElement('canvas'); canvas.width = W; canvas.height = H;
-      Object.assign(state, { anim, svg, scale, W, H, canvas, ctx: canvas.getContext('2d', { willReadFrequently: true }), animation, last: null, drawn: 0, weight: 0 });
+      const nodes = (anim.renderer.elements ?? []).map((element: any) => element?.getBaseElement?.() ?? null);
+      this.use({
+        scale, W, H, canvas, w: animation.w, h: animation.h, fps: animation.fr, first: animation.ip, frames: Math.max(1, Math.round(anim.totalFrames)),
+        draw(frame: number) {
+          anim.goToAndStop(frame, true);
+          const clone = svg.cloneNode(true) as SVGSVGElement;
+          clone.setAttribute('width', String(W)); clone.setAttribute('height', String(H));
+          clone.setAttribute('viewBox', `0 0 ${animation.w} ${animation.h}`); clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+          const key = new XMLSerializer().serializeToString(clone);
+          return { key, url: () => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(key)}` };
+        },
+        parts: animation.layers.map((layer: any, index: number) => ({
+          name: layer.nm || `Layer ${index + 1}`, path: `/layers/${index}`, skip: Boolean(layer.hd || layer.td || [3, 6, 13].includes(layer.ty)),
+          from: Math.max(0, Math.floor(layer.ip - animation.ip)), to: Math.ceil(layer.op - animation.ip) - 1,
+        })),
+        place(index: number, frame: number) {
+          anim.goToAndStop(frame, true); const node = nodes[index]; if (!node) return null;
+          const c = svg.getBoundingClientRect(), r = node.getBoundingClientRect(); return [r.left - c.left, r.top - c.top, r.width, r.height];
+        },
+        hide(index: number, hidden: boolean) { nodes[index].style.visibility = hidden ? 'hidden' : ''; },
+      });
     },
 
+    /** SVG and CSS are drawn in a page of their own, which sends back a picture of each frame. */
+    attach(sheet: any) {
+      const scale = sheet.raster / Math.max(sheet.w, sheet.h), W = Math.max(1, Math.round(sheet.w * scale)), H = Math.max(1, Math.round(sheet.h * scale));
+      const canvas = document.createElement('canvas'); canvas.width = W; canvas.height = H;
+      const ask = (...args: any[]) => w.__motionproofStage(...args), unpack = this.unpack;
+      this.use({
+        ...sheet, scale, W, H, canvas,
+        async draw(frame: number) { const png = await ask('draw', frame); return { key: png, picture: () => unpack(png) }; },
+        place: (index: number, frame: number) => ask('place', index, frame),
+        hide: (index: number, hidden: boolean) => ask('hide', index, hidden),
+      });
+    },
+    /** Unlike an <img>, this does not wait for the page to be painted, which is slow in a page nobody is looking at. */
+    unpack: (png: string) => createImageBitmap(new Blob([Uint8Array.from(atob(png), (c) => c.charCodeAt(0))], { type: 'image/png' })),
+    use(next: any) { for (const key of Object.keys(state)) delete state[key]; Object.assign(state, next, { ctx: next.canvas.getContext('2d', { willReadFrequently: true }), last: null, drawn: 0, weight: 0 }); },
+
     async image(frame: number) {
-      const { anim, svg, animation } = state;
-      anim.goToAndStop(frame, true);
-      const clone = svg.cloneNode(true) as SVGSVGElement;
-      clone.setAttribute('width', String(state.W)); clone.setAttribute('height', String(state.H));
-      clone.setAttribute('viewBox', `0 0 ${animation.w} ${animation.h}`); clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
-      const markup = new XMLSerializer().serializeToString(clone);
-      if (state.last?.markup === markup) return state.last.image;
-      // every decoded picture keeps a whole document alive until the browser tidies up
-      state.drawn += 1; state.weight += markup.length;
+      const { key, url, picture } = await state.draw(frame);
+      if (state.last?.key === key) return state.last.image;
+      // every decoded SVG keeps a whole document alive until the browser tidies up; a bitmap is simply closed
+      if (!picture) { state.drawn += 1; state.weight += key.length; }
       if (state.drawn >= 30 || state.weight > 3_000_000) { state.drawn = 0; state.weight = 0; await w.__motionproofTidy?.(); }
-      const image = new Image(); image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(markup)}`;
-      await image.decode(); state.last = { markup, image };
+      let image: any;
+      if (picture) { state.last?.image.close?.(); image = await picture(); } else { image = new Image(); image.src = url(); await image.decode(); }
+      state.last = { key, image };
       return image;
     },
 
     /** One frame on one background: colours, and relative luminance. */
-    async pixels(frame: number, backgrounds: number[][]) {
-      const { W, H, ctx } = state; const image = await this.image(frame);
+    async pixels(frame: number, backgrounds: number[][]) { return this.read(await this.image(frame), backgrounds); },
+    read(image: CanvasImageSource, backgrounds: number[][]) {
+      const { W, H, ctx } = state;
       ctx.clearRect(0, 0, W, H); ctx.drawImage(image, 0, 0, W, H);
       const raw = ctx.getImageData(0, 0, W, H).data, n = W * H;
       let opaque = true; for (let p = 3; p < raw.length; p += 4) if (raw[p] < 255) { opaque = false; break; }
@@ -103,34 +137,57 @@ function installProbe(): void {
       return count;
     },
 
+    parse: (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)),
+
+    /** Everything that stands out from the colour the picture sits on. */
+    standout({ rgb, lum }: any) {
+      const { W, H, scale } = state, n = W * H, hist = new Uint32Array(4096);
+      // the dominant colour is what the picture sits on; anything that stands out from it is content
+      hist.fill(0); for (let q = 0; q < rgb.length; q += 3) hist[((rgb[q] >> 4) << 8) | ((rgb[q + 1] >> 4) << 4) | (rgb[q + 2] >> 4)] += 1;
+      let top = 0; for (let i = 1; i < 4096; i += 1) if (hist[i] > hist[top]) top = i;
+      let r = 0, g = 0, b = 0, c = 0;
+      for (let q = 0; q < rgb.length; q += 3) if ((((rgb[q] >> 4) << 8) | ((rgb[q + 1] >> 4) << 4) | (rgb[q + 2] >> 4)) === top) { r += rgb[q]; g += rgb[q + 1]; b += rgb[q + 2]; c += 1; }
+      r /= c; g /= c; b /= c; const l = 0.2126 * linear[Math.round(r)] + 0.7152 * linear[Math.round(g)] + 0.0722 * linear[Math.round(b)];
+      let count = 0, x0 = W, y0 = H, x1 = -1, y1 = -1; const ratios = new Uint32Array(211); // tenths, 0 to 21
+      for (let i = 0, q = 0; i < n; i += 1, q += 3) if (this.seen(rgb[q], rgb[q + 1], rgb[q + 2], lum[i], r, g, b, l)) { count += 1; ratios[Math.min(210, Math.round(((Math.max(lum[i], l) + 0.05) / (Math.min(lum[i], l) + 0.05)) * 10))] += 1; const x = i % W, y = (i / W) | 0; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      return { count, box: count ? [x0, y0, x1 - x0 + 1, y1 - y0 + 1].map((v) => Math.round(v / scale)) : null, ratios };
+    },
+
+    async picture(png: string, bgs: number[][]) { return this.read(await this.unpack(png), bgs); },
+    /** The box round everything painted in a picture of any size, or null when it is one flat colour. */
+    async extent(png: string) {
+      const image = await this.unpack(png), canvas = new OffscreenCanvas(image.width, image.height), c = canvas.getContext('2d', { willReadFrequently: true })!;
+      c.drawImage(image, 0, 0); const d = c.getImageData(0, 0, image.width, image.height).data; image.close();
+      let x0 = Infinity, y0 = Infinity, x1 = -1, y1 = -1;
+      // the page itself is whatever colour the corner is
+      for (let y = 0, p = 0; y < canvas.height; y += 1) for (let x = 0; x < canvas.width; x += 1, p += 4) if (Math.abs(d[p + 3] - d[3]) > 8 || (d[p + 3] > 8 && Math.max(Math.abs(d[p] - d[0]), Math.abs(d[p + 1] - d[1]), Math.abs(d[p + 2] - d[2])) > 8)) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      return x1 < 0 ? null : [x0, y0, x1 - x0 + 1, y1 - y0 + 1];
+    },
+    /** For moments between frames: how much changed from one picture to the next, and how much stands out in each. */
+    async compare(before: string, after: string, colors: string[]) {
+      const bgs = colors.map(this.parse), a = await this.picture(before, bgs), b = await this.picture(after, bgs);
+      return bgs.map((_, k) => ({ changed: this.differ(a[k], b[k]), before: this.standout(a[k]).count, after: this.standout(b[k]).count }));
+    },
+
     async measure(colors: string[], minShiftShare: number, maxLayers: number) {
-      const { anim, W, H, scale, animation } = state, n = W * H, frames = Math.max(1, Math.round(anim.totalFrames)), fps = animation.fr;
-      const parse = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)), bgs = colors.map(parse);
-      const out = colors.map((color) => ({ color, visible: [] as number[], box: [] as any[], moving: [] as number[], contrast: 0, seam: 0, step: 0, luminance: [] as number[][], red: [] as number[][], steps: [] as number[] }));
+      const { W, H, frames, fps } = state, n = W * H, bgs = colors.map(this.parse);
+      const out = colors.map((color) => ({ color, visible: [] as number[], box: [] as any[], moving: [] as number[], contrast: 0, seam: 0, step: 0, stepCount: 0, luminance: [] as number[][], red: [] as number[][], steps: [] as number[] }));
       const gx = Math.min(48, W), gy = Math.min(36, H), grid: number[] = [];
       for (let y = 0; y < gy; y += 1) for (let x = 0; x < gx; x += 1) grid.push(Math.floor((y + 0.5) * H / gy) * W + Math.floor((x + 0.5) * W / gx));
-      const quarter = Math.max(1, Math.round(fps / 4)), second = Math.min(120, Math.max(1, Math.round(fps))), reach = Math.max(1, Math.round(Math.max(W, H) * minShiftShare)), enough = Math.max(20, Math.round(n / 20)), history: any[][] = [];
-      let first: any[] = [], previousMarkup = '', shared = true;
-      const hist = new Uint32Array(4096);
+      const quarter = Math.max(1, Math.round(fps / 4)), second = Math.min(120, Math.max(1, Math.round(fps))), reach = Math.max(1, Math.round(Math.max(W, H) * minShiftShare)), enough = Math.max(20, Math.round(n / 100)), history: any[][] = [];
+      let first: any[] = [], previousKey = '', shared = true;
 
       for (let f = 0; f < frames; f += 1) {
-        const views = await this.pixels(f, bgs), same = state.last.markup === previousMarkup; previousMarkup = state.last.markup;
+        const views = await this.pixels(f, bgs), same = state.last.key === previousKey; previousKey = state.last.key;
         if (f === 0) first = views;
         views.forEach((view: any, k: number) => {
           const o = out[k], { rgb, lum } = view;
           shared = shared && view === views[0];
           if (k > 0 && shared) { const a = out[0]; o.visible.push(a.visible[f]); o.box.push(a.box[f]); o.moving.push(a.moving[f]); o.luminance.push(a.luminance[f]); o.red.push(a.red[f]); o.seam = a.seam; o.steps = a.steps; o.contrast = a.contrast; return; }
           if (same) { o.visible.push(o.visible[f - 1]); o.box.push(o.box[f - 1]); } else {
-            // the dominant colour is what the picture sits on; anything that stands out from it is content
-            hist.fill(0); for (let q = 0; q < rgb.length; q += 3) hist[((rgb[q] >> 4) << 8) | ((rgb[q + 1] >> 4) << 4) | (rgb[q + 2] >> 4)] += 1;
-            let top = 0; for (let i = 1; i < 4096; i += 1) if (hist[i] > hist[top]) top = i;
-            let r = 0, g = 0, b = 0, c = 0;
-            for (let q = 0; q < rgb.length; q += 3) if ((((rgb[q] >> 4) << 8) | ((rgb[q + 1] >> 4) << 4) | (rgb[q + 2] >> 4)) === top) { r += rgb[q]; g += rgb[q + 1]; b += rgb[q + 2]; c += 1; }
-            r /= c; g /= c; b /= c; const l = 0.2126 * linear[Math.round(r)] + 0.7152 * linear[Math.round(g)] + 0.0722 * linear[Math.round(b)];
-            let count = 0, x0 = W, y0 = H, x1 = -1, y1 = -1; const ratios = new Uint32Array(211); // tenths, 0 to 21
-            for (let i = 0, q = 0; i < n; i += 1, q += 3) if (this.seen(rgb[q], rgb[q + 1], rgb[q + 2], lum[i], r, g, b, l)) { count += 1; ratios[Math.min(210, Math.round(((Math.max(lum[i], l) + 0.05) / (Math.min(lum[i], l) + 0.05)) * 10))] += 1; const x = i % W, y = (i / W) | 0; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+            const { count, box, ratios } = this.standout(view);
             if (count > 3) { let above = 0, r = 210; for (; r > 0 && above + ratios[r] < count * 0.1; r -= 1) above += ratios[r]; o.contrast = Math.max(o.contrast, r / 10); }
-            o.visible.push(count); o.box.push(count ? [x0, y0, x1 - x0 + 1, y1 - y0 + 1].map((v) => Math.round(v / scale)) : null);
+            o.visible.push(count); o.box.push(box);
           }
           let moved = 0;
           if (f > 0) {
@@ -145,33 +202,33 @@ function installProbe(): void {
         });
         history.push(views); if (history.length > second) history.shift();
       }
-      for (const o of out) { const steps = [...o.steps].sort((a, b) => a - b); o.step = steps[steps.length >> 1] ?? 0; }
+      for (const o of out) { const steps = [...o.steps].sort((a, b) => a - b); o.step = steps[steps.length >> 1] ?? 0; o.stepCount = steps.length; }
 
-      return { width: animation.w, height: animation.h, fps, firstFrame: animation.ip, frames, pixels: n, backgrounds: out.map(({ steps, ...rest }) => rest), layers: await this.layers(bgs, frames, maxLayers), layerCount: animation.layers.length };
+      return { width: state.w, height: state.h, fps, firstFrame: state.first, frames, pixels: n, backgrounds: out.map(({ steps, ...rest }) => rest), layers: await this.layers(bgs, frames, maxLayers), layerCount: state.parts.length, firstIsBack: state.firstIsBack, noun: state.noun };
     },
 
     /** Take each layer away in turn. If the picture never changes, nobody can see that layer. */
     async layers(bgs: number[][], frames: number, maxLayers: number) {
-      const { anim, animation, svg, W, H } = state, elements = anim.renderer.elements ?? [], results = [];
-      const unseen: any[] = [], total = animation.layers.length, inspect = Math.min(total, maxLayers);
+      const { parts, W, H } = state, results = [];
+      const unseen: number[] = [], total = parts.length, inspect = Math.min(total, maxLayers);
       for (let turn = 0; turn < inspect; turn += 1) {
         const index = Math.floor((turn * total) / inspect);
-        const layer = animation.layers[index], node = elements[index]?.getBaseElement?.() ?? null;
-        const result: any = { index, name: layer.nm || `Layer ${index + 1}`, path: `/layers/${index}`, skip: false, contrast: bgs.map(() => 0), shown: bgs.map(() => 0), backdrop: false, outsideMin: 1, outsideMax: 0, box: null };
-        if (layer.hd || layer.td || [3, 6, 13].includes(layer.ty)) { result.skip = true; result.outsideMin = 0; results.push(result); continue; }
-        const from = Math.max(0, Math.floor(layer.ip - animation.ip)), to = Math.min(frames - 1, Math.ceil(layer.op - animation.ip) - 1);
-        const count = Math.min(inspect > 40 ? 6 : 16, Math.max(1, to - from + 1)); let found = 0, present = 0, full = 0;
+        const part = parts[index];
+        const result: any = { index, name: part.name, path: part.path, skip: false, contrast: bgs.map(() => 0), shown: bgs.map(() => 0), backdrop: false, outsideMin: 1, outsideMax: 0, box: null };
+        if (part.skip) { result.skip = true; result.outsideMin = 0; results.push(result); continue; }
+        const from = part.from, to = Math.min(frames - 1, part.to);
+        const count = Math.min(inspect > 40 ? 6 : 16, Math.max(1, to - from + 1)); let found = 0, present = 0, full = 0, exists = false;
         for (let s = 0; s < count && to >= from; s += 1) {
           const f = Math.round(from + (count === 1 ? 0 : (s * (to - from)) / (count - 1)));
-          anim.goToAndStop(f, true); if (!node) break;
-          const c = svg.getBoundingClientRect(), r = node.getBoundingClientRect();
-          if (r.width > 0 || r.height > 0) {
-            const rw = Math.max(1, r.width), rh = Math.max(1, r.height), iw = Math.max(0, Math.min(r.left + rw, c.right) - Math.max(r.left, c.left)), ih = Math.max(0, Math.min(r.top + rh, c.bottom) - Math.max(r.top, c.top));
+          const at = await state.place(index, f); if (!at) break;
+          exists = true;
+          if (at[2] > 0 || at[3] > 0) {
+            const rw = Math.max(1, at[2]), rh = Math.max(1, at[3]), iw = Math.max(0, Math.min(at[0] + rw, state.w) - Math.max(at[0], 0)), ih = Math.max(0, Math.min(at[1] + rh, state.h) - Math.max(at[1], 0));
             const outside = 1 - (iw * ih) / (rw * rh); present += 1; result.outsideMin = Math.min(result.outsideMin, outside); result.outsideMax = Math.max(result.outsideMax, outside);
-            if (!result.box || rw * rh > result.box[2] * result.box[3]) result.box = [r.left - c.left, r.top - c.top, rw, rh].map((v: number) => Math.round(v));
+            if (!result.box || rw * rh > result.box[2] * result.box[3]) result.box = [at[0], at[1], rw, rh].map((v: number) => Math.round(v));
           }
           if (found >= 4 && Math.max(...result.contrast) >= 3) continue; // seen well enough; keep going only for its position
-          const withIt = await this.pixels(f, bgs); node.style.visibility = 'hidden'; const without = await this.pixels(f, bgs); node.style.visibility = '';
+          const withIt = await this.pixels(f, bgs); await state.hide(index, true); const without = await this.pixels(f, bgs); await state.hide(index, false);
           let any = false;
           withIt.forEach((a: any, k: number) => {
             const b = without[k];
@@ -185,24 +242,24 @@ function installProbe(): void {
           if (any) found += 1;
         }
         // leave a layer nobody can see switched off, so two copies of the same thing do not hide each other
-        if (!found && node) { node.style.visibility = 'hidden'; unseen.push(node); }
+        if (!found && exists) { await state.hide(index, true); unseen.push(index); }
         result.backdrop = full > 0; if (!present) result.outsideMin = 0;
         results.push(result);
       }
-      for (const node of unseen) node.style.visibility = '';
+      for (const index of unseen.reverse()) await state.hide(index, false);
       return results;
     },
 
     /** Frames side by side with their numbers, and a box round the trouble. */
     async strip(frames: number[], background: string, box: number[] | null, tone: string) {
-      const { W, H, scale, animation } = state, cell = Math.max(170, Math.min(260, W)), k = cell / W, h = Math.round(H * k), columns = Math.min(4, frames.length), rows = Math.ceil(frames.length / columns), gap = 8, label = 22;
+      const { W, H, scale, first, fps } = state, cell = Math.max(170, Math.min(260, W)), k = cell / W, h = Math.round(H * k), columns = Math.min(4, frames.length), rows = Math.ceil(frames.length / columns), gap = 8, label = 22;
       const sheet = document.createElement('canvas'); sheet.width = columns * (cell + gap) + gap; sheet.height = rows * (h + label + gap) + gap;
       const c = sheet.getContext('2d')!; c.fillStyle = '#d6dbde'; c.fillRect(0, 0, sheet.width, sheet.height); c.font = '600 13px system-ui, sans-serif'; c.textBaseline = 'middle';
       for (const [i, frame] of frames.entries()) {
         const x = gap + (i % columns) * (cell + gap), y = gap + Math.floor(i / columns) * (h + label + gap), image = await this.image(frame);
         c.fillStyle = background; c.fillRect(x, y, cell, h); c.save(); c.beginPath(); c.rect(x, y, cell, h); c.clip(); c.drawImage(image, x, y, cell, h);
         if (box) { c.strokeStyle = '#ff2b18'; c.lineWidth = 3; const s = scale * k, pad = 5; c.strokeRect(Math.max(x + 2, x + box[0] * s - pad), Math.max(y + 2, y + box[1] * s - pad), Math.min(cell - 4, box[2] * s + pad * 2), Math.min(h - 4, box[3] * s + pad * 2)); }
-        c.restore(); c.fillStyle = tone === 'fail' ? '#8f1408' : '#20282d'; c.fillText(`frame ${frame + animation.ip}  ·  ${(frame / animation.fr).toFixed(2)} s`, x + 2, y + h + label / 2 + 1);
+        c.restore(); c.fillStyle = tone === 'fail' ? '#8f1408' : '#20282d'; c.fillText(`frame ${frame + first}  ·  ${(frame / fps).toFixed(2)} s`, x + 2, y + h + label / 2 + 1);
       }
       return sheet.toDataURL('image/png').split(',')[1];
     },
@@ -210,24 +267,33 @@ function installProbe(): void {
 }
 /* eslint-enable */
 
-export async function preparePage(page: Page, playerPath: string): Promise<void> {
+export async function preparePage(page: Page, playerPath?: string): Promise<void> {
   // bundlers wrap inner functions in a naming helper that does not exist inside the page
   await page.evaluate('globalThis.__name = (value) => value');
-  await page.addScriptTag({ path: playerPath });
+  if (playerPath) await page.addScriptTag({ path: playerPath });
   const session = await page.createCDPSession();
   await page.exposeFunction('__motionproofTidy', async () => { await session.send('HeapProfiler.collectGarbage').catch(() => undefined); });
   await page.evaluate(installProbe);
 }
 
 export async function measure(page: Page, input: ProbeInput): Promise<Measurements> {
-  return await page.evaluate(async (animation, backgrounds, minShiftShare, maxLayers) => {
+  return await page.evaluate(async (animation, sheet, backgrounds, minShiftShare, maxLayers) => {
     const probe = (window as any).__motionproof; // eslint-disable-line
-    await probe.load(animation);
+    if (sheet) probe.attach(sheet); else await probe.load(animation);
     return await probe.measure(backgrounds, minShiftShare, maxLayers);
-  }, input.animation as never, input.backgrounds, input.minShiftShare, input.maxLayers) as Measurements;
+  }, input.animation as never, (input.sheet ?? null) as never, input.backgrounds, input.minShiftShare, input.maxLayers) as Measurements;
 }
 
 export async function drawStrip(page: Page, request: StripRequest): Promise<string> {
   return await page.evaluate(async (frames, background, box, tone) => (window as any).__motionproof.strip(frames, background, box, tone), // eslint-disable-line
     request.frames, request.background, request.box ?? null, request.tone ?? 'plain') as string;
+}
+
+export interface Change { changed: number; before: number; after: number }
+export async function compare(page: Page, before: string, after: string, backgrounds: string[]): Promise<Change[]> {
+  return await page.evaluate(async (a, b, colors) => (window as any).__motionproof.compare(a, b, colors), before, after, backgrounds) as Change[]; // eslint-disable-line
+}
+
+export async function extent(page: Page, png: string): Promise<[number, number, number, number] | null> {
+  return await page.evaluate(async (data) => (window as any).__motionproof.extent(data), png) as [number, number, number, number] | null; // eslint-disable-line
 }

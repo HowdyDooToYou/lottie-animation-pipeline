@@ -5,8 +5,12 @@ export type Severity = 'error' | 'warning';
 export type RuleId =
   | 'file-invalid' | 'file-unsafe' | 'broken-keyframes' | 'file-too-big' | 'duration'
   | 'blank' | 'too-small' | 'frozen' | 'flashing' | 'hidden-layers'
-  | 'cut-off' | 'low-contrast' | 'background-dependent' | 'loop-jump';
+  | 'cut-off' | 'low-contrast' | 'background-dependent' | 'loop-jump'
+  | 'snap' | 'wrong-pivot' | 'reduced-motion';
 
+export type Format = 'lottie' | 'svg' | 'css';
+
+/** `path` is a JSON Pointer in a Lottie file and a CSS selector in SVG and CSS. */
 export interface LayerRef { index: number; name: string; path: string }
 
 export interface Finding {
@@ -16,6 +20,8 @@ export interface Finding {
   problem: string;
   /** What to change in the source to fix it. */
   fix: string;
+  /** It turns on something the file cannot say, such as where it will be used. Strict mode leaves it a warning. */
+  depends?: true;
   /** What was measured, and the limit it broke. */
   measured: Record<string, number | string>;
   limit: Record<string, number | string>;
@@ -25,10 +31,11 @@ export interface Finding {
   evidence?: string;
 }
 
-/** RFC 6902 JSON Patch. */
+/** RFC 6902 JSON Patch for Lottie. For SVG and CSS, `insert` puts text at a character offset (`line` is there for people). */
 export type PatchOperation =
   | { op: 'replace' | 'add'; path: string; value: unknown }
-  | { op: 'move'; from: string; path: string };
+  | { op: 'move'; from: string; path: string }
+  | { op: 'insert'; offset: number; line: number; value: string };
 
 export interface Suggestion {
   patch: PatchOperation[];
@@ -46,6 +53,10 @@ export interface CheckOptions {
   suggest?: boolean;
   /** true: it will loop, so a visible jump at the seam is an error. false: it plays once, so the seam is ignored. */
   loop?: boolean;
+  /** CSS only: the markup the styles are for. */
+  html?: string;
+  /** CSS and HTML only: the size of the area it plays in, in CSS pixels. */
+  size?: { width: number; height: number };
   /** Treat warnings as errors. Recommended for files an agent has just made. */
   strict?: boolean;
   /** Folder for evidence images. Nothing is written without it. */
@@ -62,7 +73,7 @@ export interface MotionReport {
   /** The only field to act on. True means no errors were found by the rules listed in `checked`. */
   ok: boolean;
   summary: string;
-  animation: { sha256: string; bytes: number; width?: number; height?: number; fps?: number; frames?: number; seconds?: number; layers?: number };
+  animation: { format: Format; sha256: string; bytes: number; width?: number; height?: number; fps?: number; frames?: number; seconds?: number; layers?: number; /** SVG and CSS: whether the file repeats forever by itself. */ loops?: boolean; /** Present when the whole timeline could not be played. */ coverage?: string };
   findings: Finding[];
   /** Rules that ran. A rule missing here was not checked. */
   checked: RuleId[];
@@ -84,6 +95,10 @@ export interface Measurements {
   /** Layers looked at one by one. In a very large file this is an even sample. */
   layers: LayerMeasurements[];
   layerCount: number;
+  /** SVG and CSS draw the first element at the back. Lottie draws the first layer in front. */
+  firstIsBack?: boolean;
+  /** What to call a layer in the report. */
+  noun?: string;
 }
 export interface BackgroundMeasurements {
   color: string;
@@ -91,7 +106,7 @@ export interface BackgroundMeasurements {
   visible: number[];
   /** Per frame: box round those pixels as [x, y, w, h] in canvas units, or null. */
   box: ([number, number, number, number] | null)[];
-  /** Per frame: most pixels visibly different from the frame before, a quarter second before, a second before, or the first frame. A shift too small to notice does not count, and counting stops at a twentieth of the canvas. */
+  /** Per frame: most pixels visibly different from the frame before, a quarter second before, a second before, or the first frame. A shift too small to notice does not count, and counting stops at a hundredth of the canvas. */
   moving: number[];
   /** Best contrast ratio of the visible content against the frame's dominant colour. */
   contrast: number;
@@ -99,6 +114,8 @@ export interface BackgroundMeasurements {
   seam: number;
   /** Median of visibly different pixels between neighbouring frames that differ at all. */
   step: number;
+  /** How many frames differ from the one before. */
+  stepCount: number;
   /** Per frame: relative luminance (0-1000) at a fixed grid of points, and saturated-red strength. */
   luminance: number[][];
   red: number[][];

@@ -3,8 +3,13 @@
 `motionproof check` answers one question: if this animation shipped now, what
 would a viewer see go wrong?
 
-It plays **every frame** in Chromium, turns each into pixels, and measures what
-stands out, what moves, what flashes, and which layers can never be seen. Fixed
+It checks three kinds of file: **Lottie** (`.json`), animated **SVG** (`.svg`,
+with CSS or SMIL), and **CSS** animations with their HTML (`.html`, or `.css` with
+`--html`).
+
+It plays the animation frame by frame in Chromium, turns each frame into pixels,
+and measures what stands out, what moves, what flashes, and which layers can never
+be seen. Fixed
 rules turn the measurements into findings. No model takes part in the decision.
 
 > New since 2.0.0 and not released yet. From this repository, use
@@ -14,11 +19,11 @@ rules turn the measurements into findings. No model takes part in the decision.
 
 | Rule | Stops | Limit |
 | --- | --- | --- |
-| `file-invalid` | A file players cannot draw | None missing |
-| `file-unsafe` | Expressions, linked images, audio, remote fonts | None |
-| `broken-keyframes` | Keyframes with no easing, which look different on every play | None |
+| `file-invalid` | A file players or browsers cannot draw | None missing |
+| `file-unsafe` | Expressions, scripts, linked images, audio, remote fonts | None |
+| `broken-keyframes` | Lottie keyframes with no easing. CSS that names keyframes that do not exist, or has no duration. SMIL with no duration or target | None |
 | `file-too-big` | Heavy files | 500 kB |
-| `duration` | Far too long, or over before it is seen | 0.1 s to 2 min, 1,800 frames |
+| `duration` | Far too long, or over before it is seen | 0.1 s to 2 min, 1,800 frames. SVG and CSS: a warning past 30 s |
 | `blank` | An empty canvas | Something visible at least half the time |
 | `too-small` | A speck | 0.15% of the canvas |
 | `frozen` | Nothing visibly moves | 0.15% of the canvas changes |
@@ -27,7 +32,15 @@ rules turn the measurements into findings. No model takes part in the decision.
 | `cut-off` | A layer parked outside the canvas | 70% outside, the whole time |
 | `low-contrast` | Artwork too faint to make out ([WCAG 1.4.11](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast)) | 3:1 |
 | `background-dependent` | Vanishes on a light or a dark page | Warning |
-| `loop-jump` | A visible jump when it repeats | Failure with `--loop`, otherwise a warning |
+| `loop-jump` | A visible jump when it repeats | Lottie: failure with `--loop`, otherwise a warning. SVG and CSS: a warning, or a failure with `--strict` |
+
+Three more apply to SVG and CSS only:
+
+| Rule | Stops | Limit |
+| --- | --- | --- |
+| `snap` | A jump the moment an animation ends (a failure) or starts after a delay (a warning). The classic: a fade-in without `animation-fill-mode`, which disappears | A quarter of the artwork |
+| `wrong-pivot` | An SVG shape that turns round the corner of the picture (a failure) or grows from it (a warning), because `transform-origin` was not set | 20 degrees, or a quarter bigger |
+| `reduced-motion` | Showing nothing to people who turn motion off (a failure), or ignoring them (a warning) | None |
 
 Every limit lives in [`src/gate/rules.ts`](../src/gate/rules.ts) with its reason.
 `npx motionproof rules` prints how to fix each one.
@@ -63,6 +76,13 @@ Every limit lives in [`src/gate/rules.ts`](../src/gate/rules.ts) with its reason
 }
 ```
 
+For SVG and CSS, `path` is a CSS selector, and the patch inserts text, because
+these files are text:
+
+```json
+{ "op": "insert", "offset": 149, "line": 1, "value": "\n.s { transform-box: fill-box; transform-origin: center; }\n" }
+```
+
 - `ok` is the only field to act on.
 - `checked` lists what ran. A rule missing from it was not checked.
 - `suggestion` is offered only after the patch was applied to a copy and the gate
@@ -73,17 +93,42 @@ Every limit lives in [`src/gate/rules.ts`](../src/gate/rules.ts) with its reason
 Exit codes: `0` passed, `1` blocked, `2` wrong usage, `3` could not be checked.
 Anything that stops the gate from doing its job is a `3`, never a pass.
 
+## How SVG and CSS are played
+
+The file is opened in a page of its own with scripts blocked and no way to reach
+the network. Every animation is stopped, then moved by hand to each moment and
+photographed. A second page, which never sees the file, measures the pictures.
+
+- It plays every entrance and at least one full cycle of every loop, at 60 frames a
+  second up to 10 seconds and 30 after that, for at most 30 seconds. When loops of
+  different lengths would take longer to line up, `animation.coverage` says so.
+- It also looks one millisecond before and after every start, end and repeat.
+- It loads the file a second time with `prefers-reduced-motion: reduce`.
+- Without `--size`, the picture is framed round whatever is drawn. A snippet gets a
+  400 by 300 pixel box, and may draw outside it. With `--size`, that box is the canvas.
+
+It cannot check these, and says so with exit code `3` instead of passing them:
+
+- animations driven by scrolling, and shadow roots
+- a GIF or animated SVG embedded as a picture
+- an animation that only starts part-way through another one
+- more than 5,000 elements, or more than 8,000 pixels on a side
+
+It does not play these at all: hover, focus and click animations, CSS transitions,
+and anything moved by a script (GSAP, Framer Motion, canvas).
+
 ## What it cannot tell you
 
 - Whether the animation matches what was asked for, or whether it is any good.
 - How it looks in players other than lottie-web's SVG renderer, or in browsers
   other than Chromium.
+- How a component looks on your real page. Only the styles in the file are used.
 - Whether text is spelled right, or big enough to read.
 - That flashing is safe at every size. Display size is unknown, so the canvas is
   treated as the whole field of view.
 - Anything inside a nested composition, layer by layer. Nested artwork is judged
   as one layer.
-- In files with more than 80 layers, `hidden-layers` and `cut-off` look at an even
+- In files with more than 80 layers or elements, `hidden-layers` and `cut-off` look at an even
   sample of 80.
 
 ## Testing the gate
@@ -93,6 +138,7 @@ npm run corpus                 # its own exam: bad files stopped, good files blo
 npm run corpus -- ./folder     # try it on your own files
 ```
 
-The exam is [`corpus/cases.ts`](../corpus/cases.ts). It includes the five fakes
+The exam is [`corpus/cases.ts`](../corpus/cases.ts) for Lottie and
+[`corpus/web-cases.ts`](../corpus/web-cases.ts) for SVG and CSS. It includes the five fakes
 that MotionProof 2 certified at 99 or 100. When the gate gets something wrong, in
 either direction, add the case there first.

@@ -6,12 +6,14 @@
 import fs from 'node:fs';
 
 import type { CheckOptions, RuleId } from '../src/gate/types.ts';
+import { WEB_CASES } from './web-cases.ts';
 
 type Json = Record<string, any>;
 export interface Case {
   name: string;
   /** Rules that must fire as errors, or 'pass'. */
   expect: RuleId[] | 'pass';
+  /** Lottie JSON, or the text of an SVG or HTML file. */
   animation: unknown;
   options?: CheckOptions;
   /** The gate should find a tested fix that makes it pass. */
@@ -47,7 +49,7 @@ const ball = (extra: Json = {}) => layer('ball', group(oval(40), fill(BLUE)), { 
 const strobe = (every: number, w = W, h = H) => film([layer('flash', group(rect(w, h), fill(WHITE)), { o: hold(...Array.from({ length: Math.ceil(60 / every) }, (_, i) => [i * every, i % 2 ? 0 : 100] as [number, number])) }), panel([0, 0, 0])]);
 const bare = (animation: Json) => change(animation, (copy) => JSON.stringify(copy, (_key, value) => { if (value && typeof value === 'object' && typeof value.t === 'number' && Array.isArray(value.s)) { delete value.i; delete value.o; } return value; }));
 
-export const CASES: Case[] = [
+const LOTTIE_CASES: Case[] = [
   // ---- the five fakes that MotionProof 2 certified at 99 or 100
   { name: 'v2 fake: blank card with a drifting speck', expect: ['too-small', 'frozen'], animation: film([speck, panel()]) },
   { name: 'v2 fake: full-screen strobe', expect: ['flashing'], animation: strobe(1) },
@@ -99,3 +101,5 @@ export const CASES: Case[] = [
   { name: 'older file without the "a" flags', expect: 'pass', animation: change(film([ball()]), (a) => JSON.stringify(a, (_key, value) => { if (value && typeof value === 'object' && 'a' in value && 'k' in value) delete value.a; return value; })) },
   { name: 'picture stored inside the file', expect: 'pass', animation: film([{ ...ball(), ty: 2, refId: 'photo', shapes: undefined }], { assets: [{ id: 'photo', w: 40, h: 40, u: '', e: 1, p: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAIAAAADnC86AAAAMElEQVR42u3NQQkAAAgEsEtiMLMbxhKCn8H+S/W8iFgsFovFYrFYLBaLxWKxWHxnAexhTXlGrliOAAAAAElFTkSuQmCC' }] }) },
 ];
+
+export const CASES: Case[] = [...LOTTIE_CASES, ...WEB_CASES];
