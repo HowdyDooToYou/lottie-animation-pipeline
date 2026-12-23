@@ -1,0 +1,156 @@
+[
+ {
+  "code": "c7efcf",
+  "ship": true,
+  "defects": [],
+  "match": 5
+ },
+ {
+  "code": "438d26",
+  "ship": true,
+  "defects": [
+   {
+    "what": "Each sheet slides down only a short way and stops in mid-air against the back panel, well above the folder's base, until the flap closes over it.",
+    "level": "minor"
+   }
+  ],
+  "match": 4
+ },
+ {
+  "code": "e266df",
+  "ship": true,
+  "defects": [
+   {
+    "what": "At ignition (2.3 s) the flame is drawn in front of the pad and pokes out below it, as if it burned through the pad.",
+    "level": "minor"
+   }
+  ],
+  "match": 5
+ },
+ {
+  "code": "78cf4a",
+  "ship": true,
+  "defects": [
+   {
+    "what": "The trailing cable is a short stub that fades to nothing and moves rigidly with the plug, so it does not look pulled along.",
+    "level": "minor"
+   }
+  ],
+  "match": 5
+ },
+ {
+  "code": "12df41",
+  "ship": true,
+  "defects": [
+   {
+    "what": "The sun is a very pale cream yellow that looks washed out against the near-white background.",
+    "level": "minor"
+   }
+  ],
+  "match": 5
+ },
+ {
+  "code": "3342a8",
+  "ship": true,
+  "defects": [],
+  "match": 5
+ },
+ {
+  "code": "c3ab06",
+  "ship": true,
+  "defects": [
+   {
+    "what": "The trailing wedge shows fine radial streaks where its slices meet, instead of a smooth soft fade.",
+    "level": "minor"
+   }
+  ],
+  "match": 5
+ },
+ {
+  "code": "72a937",
+  "ship": true,
+  "defects": [
+   {
+    "what": "The background stars are so tiny and dim that some almost vanish at times.",
+    "level": "minor"
+   }
+  ],
+  "match": 5
+ },
+ {
+  "code": "18f1b8",
+  "ship": true,
+  "defects": [
+   {
+    "what": "The round markers are drawn over the van, covering part of its wheels as it passes or stops at each one.",
+    "level": "minor"
+   }
+  ],
+  "match": 5
+ },
+ {
+  "code": "e1d2ba",
+  "ship": true,
+  "defects": [],
+  "match": 5
+ },
+ {
+  "code": "a496df",
+  "ship": true,
+  "defects": [
+   {
+    "what": "The shadow is mostly covered by the moon and has almost disappeared by 1.8 s, while the moon is still in front of the planet.",
+    "level": "minor"
+   }
+  ],
+  "match": 5
+ },
+ {
+  "code": "99ed80",
+  "ship": true,
+  "defects": [
+   {
+    "what": "The receipt comes out from the reader's bottom edge, slightly below the drawn slot, rather than from the slot itself.",
+    "level": "minor"
+   }
+  ],
+  "match": 5
+ },
+ {
+  "code": "c58a3f",
+  "ship": true,
+  "defects": [
+   {
+    "what": "The \"7 days\" text is squeezed tightly between the flame and the circles, with the descender of the y almost touching the row.",
+    "level": "minor"
+   }
+  ],
+  "match": 5
+ },
+ {
+  "code": "107c49",
+  "ship": true,
+  "defects": [
+   {
+    "what": "The boxes travel past both ends of the belt, so they hang in the air for a moment as they enter and leave.",
+    "level": "minor"
+   }
+  ],
+  "match": 5
+ },
+ {
+  "code": "5c37aa",
+  "ship": false,
+  "defects": [
+   {
+    "what": "The plug stops short, so about half the length of its pins stays exposed between the plug and the battery for the whole charge and in the held last picture, although the pins were to go fully into the socket.",
+    "level": "blocker"
+   },
+   {
+    "what": "The cable ends in a bare loose end in mid-air once the plug has moved, so it looks connected to nothing.",
+    "level": "minor"
+   }
+  ],
+  "match": 3
+ }
+]

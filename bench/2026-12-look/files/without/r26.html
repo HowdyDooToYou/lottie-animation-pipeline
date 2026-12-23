@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your team is ready</title>
+<style>
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: #fffbeb;
+    display: grid;
+    place-items: center;
+  }
+
+  /* 360 x 360 picture. Every element rests in its final place;
+     the entrance and beat keyframes start from the offset state. */
+  .scene {
+    position: relative;
+    width: 360px;
+    height: 360px;
+    overflow: hidden;
+  }
+
+  /* Spokes: centre (180,180), radius 125. Lines run from the hub outwards. */
+  .link {
+    position: absolute;
+    left: 180px;
+    top: 178px;
+    width: 125px;
+    height: 4px;
+    border-radius: 2px;
+    background: #1e3a8a;
+    transform-origin: 0 50%;
+  }
+  .link--a { transform: rotate(-90deg); animation: grow 0.3s ease-out 0.7s both; }
+  .link--b { transform: rotate(0deg);   animation: grow 0.3s ease-out 1.5s both; }
+  .link--c { transform: rotate(90deg);  animation: grow 0.3s ease-out 2.3s both; }
+  .link--d { transform: rotate(180deg); animation: grow 0.3s ease-out 3.1s both; }
+
+  .hub {
+    position: absolute;
+    left: 135px;
+    top: 135px;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: #1e3a8a;
+    color: #ffffff;
+    font: 700 20px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: beat 0.3s ease-in-out 3.4s both;
+  }
+
+  /* Wrapper carries the entrance; the inner dot carries the beat. */
+  .spoke {
+    position: absolute;
+    width: 56px;
+    height: 56px;
+  }
+  .spoke--a { left: 152px; top: 27px;  animation: from-top    0.7s cubic-bezier(.22,.61,.36,1) 0s   both; }
+  .spoke--b { left: 277px; top: 152px; animation: from-right  0.7s cubic-bezier(.22,.61,.36,1) 0.8s both; }
+  .spoke--c { left: 152px; top: 277px; animation: from-bottom 0.7s cubic-bezier(.22,.61,.36,1) 1.6s both; }
+  .spoke--d { left: 27px;  top: 152px; animation: from-left   0.7s cubic-bezier(.22,.61,.36,1) 2.4s both; }
+
+  .dot {
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font: 700 22px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    animation: beat 0.3s ease-in-out 3.7s both;
+  }
+  .spoke--a .dot { background: #ff7f50; color: #111827; }
+  .spoke--b .dot { background: #14b8a6; color: #042f2e; }
+  .spoke--c .dot { background: #facc15; color: #422006; }
+  .spoke--d .dot { background: #7c3aed; color: #ffffff; }
+
+  @keyframes from-top {
+    from { transform: translate(0, -200px); }
+    to   { transform: translate(0, 0); }
+  }
+  @keyframes from-right {
+    from { transform: translate(200px, 0); }
+    to   { transform: translate(0, 0); }
+  }
+  @keyframes from-bottom {
+    from { transform: translate(0, 200px); }
+    to   { transform: translate(0, 0); }
+  }
+  @keyframes from-left {
+    from { transform: translate(-200px, 0); }
+    to   { transform: translate(0, 0); }
+  }
+  @keyframes grow {
+    from { width: 0; }
+    to   { width: 125px; }
+  }
+  @keyframes beat {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.12); }
+    100% { transform: scale(1); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; }
+  }
+</style>
+</head>
+<body>
+  <main class="scene" role="img" aria-label="Your team is ready">
+    <span class="link link--a"></span>
+    <span class="link link--b"></span>
+    <span class="link link--c"></span>
+    <span class="link link--d"></span>
+
+    <div class="hub">Team</div>
+
+    <div class="spoke spoke--a"><div class="dot">A</div></div>
+    <div class="spoke spoke--b"><div class="dot">B</div></div>
+    <div class="spoke spoke--c"><div class="dot">C</div></div>
+    <div class="spoke spoke--d"><div class="dot">D</div></div>
+  </main>
+</body>
+</html>

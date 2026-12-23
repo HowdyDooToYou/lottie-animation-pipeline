@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automatic approvals factory line</title>
+<style>
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: #f3f4f6;
+    display: grid;
+    place-items: center;
+  }
+
+  /* 400 x 260 picture, one 3 second loop.
+     Timeline (seconds): 0.2-1.1 belt moves 240 px, rollers turn 720 deg (clockwise);
+     1.1 belt and rollers stop; 1.1-1.35 press descends; 1.35-1.45 touches the box;
+     1.45-1.7 press lifts; 1.5 tick appears; the box stays until the next loop.
+     Rest state (reduced motion): ticked box in the middle, press raised. */
+  .line {
+    position: relative;
+    width: 400px;
+    height: 260px;
+    overflow: hidden;
+  }
+
+  /* Gantry and press. The rod grows with the head so the two stay joined. */
+  .gantry {
+    position: absolute;
+    left: 120px;
+    top: 14px;
+    width: 160px;
+    height: 10px;
+    border-radius: 3px;
+    background: #6b7280;
+  }
+  .rod {
+    position: absolute;
+    left: 194px;
+    top: 24px;
+    width: 12px;
+    height: 36px;
+    background: #475569;
+    animation: rod 3s ease-in-out infinite;
+  }
+  .head {
+    position: absolute;
+    left: 165px;
+    top: 60px;
+    width: 70px;
+    height: 24px;
+    box-sizing: border-box;
+    border-radius: 4px;
+    background: #2563eb;
+    box-shadow: inset 0 -4px 0 #1e40af;
+    animation: press 3s ease-in-out infinite;
+  }
+
+  /* Belt: 368 x 40 band. Pattern period 24 px, so a 240 px shift loops seamlessly. */
+  .belt {
+    position: absolute;
+    left: 16px;
+    top: 176px;
+    width: 368px;
+    height: 40px;
+    border-radius: 20px;
+    background-color: #1f2937;
+    background-image: repeating-linear-gradient(90deg, #374151 0 10px, #1f2937 10px 24px);
+    background-size: 24px 100%;
+    background-repeat: repeat;
+    animation: belt-move 3s linear infinite;
+  }
+
+  /* Rollers: radius 19.1 px so the rim speed matches the belt (240 px per 720 deg). */
+  .roller {
+    position: absolute;
+    top: 176.9px;
+    width: 38.2px;
+    height: 38.2px;
+    border-radius: 50%;
+    background: repeating-conic-gradient(#9ca3af 0deg 12deg, #4b5563 12deg 90deg);
+    box-shadow: inset 0 0 0 3px #374151;
+    animation: spin 3s linear infinite;
+  }
+  .roller::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 10px;
+    height: 10px;
+    margin: -5px 0 0 -5px;
+    border-radius: 50%;
+    background: #d1d5db;
+  }
+  .roller--l { left: 20.9px; }
+  .roller--m { left: 180.9px; }
+  .roller--r { left: 340.9px; }
+
+  /* Boxes: 60 x 50, bottom resting on the belt top (y 176). */
+  .box {
+    position: absolute;
+    left: 170px;
+    top: 126px;
+    width: 60px;
+    height: 50px;
+    box-sizing: border-box;
+    border: 2px solid #7c4a1d;
+    border-radius: 3px;
+    background: #b7793f;
+  }
+  .box::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 8px;
+    margin-left: -4px;
+    background: #e3b57a;
+  }
+  .box::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 12px;
+    height: 4px;
+    background: #9a5f2b;
+  }
+
+  /* Ticked box, already stamped, leaves to the right. */
+  .box--out {
+    animation: out 3s linear infinite;
+  }
+  /* Plain box, arrives from the left, is stamped, and becomes the next ticked box. */
+  .box--in {
+    transform: translateX(-240px);
+    animation: in 3s linear infinite;
+  }
+
+  .tick {
+    position: absolute;
+    left: 22px;
+    top: 12px;
+    width: 12px;
+    height: 22px;
+    border-right: 6px solid #16a34a;
+    border-bottom: 6px solid #16a34a;
+    transform: rotate(45deg);
+  }
+  .box--in .tick {
+    opacity: 0;
+    animation: stamp 3s linear infinite;
+  }
+
+  @keyframes belt-move {
+    0%, 6.67%   { background-position: 0 0; }
+    36.67%, 100% { background-position: 240px 0; }
+  }
+  @keyframes spin {
+    0%, 6.67%   { transform: rotate(0deg); }
+    36.67%, 100% { transform: rotate(720deg); }
+  }
+  @keyframes out {
+    0%, 6.67%   { transform: translateX(0); }
+    36.67%, 100% { transform: translateX(240px); }
+  }
+  @keyframes in {
+    0%, 6.67%   { transform: translateX(-240px); }
+    36.67%, 100% { transform: translateX(0); }
+  }
+  @keyframes press {
+    0%, 36.67%   { transform: translateY(0); }
+    45%, 48.33%  { transform: translateY(42px); }
+    56.67%, 100% { transform: translateY(0); }
+  }
+  @keyframes rod {
+    0%, 36.67%   { height: 36px; }
+    45%, 48.33%  { height: 78px; }
+    56.67%, 100% { height: 36px; }
+  }
+  @keyframes stamp {
+    0%, 47%  { opacity: 0; transform: rotate(45deg) scale(0.2); }
+    50%, 100% { opacity: 1; transform: rotate(45deg) scale(1); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; }
+    .box--in { transform: translateX(-240px); }
+    .box--in .tick { opacity: 0; }
+  }
+</style>
+</head>
+<body>
+  <main class="line" role="img" aria-label="Automatic approvals: boxes move along the belt, a press stamps a green tick on each one, and the stamped box moves out to the right">
+    <div class="gantry"></div>
+    <div class="rod"></div>
+    <div class="head"></div>
+
+    <div class="belt"></div>
+    <div class="roller roller--l"></div>
+    <div class="roller roller--m"></div>
+    <div class="roller roller--r"></div>
+
+    <div class="box box--out"><span class="tick"></span></div>
+    <div class="box box--in"><span class="tick"></span></div>
+  </main>
+</body>
+</html>

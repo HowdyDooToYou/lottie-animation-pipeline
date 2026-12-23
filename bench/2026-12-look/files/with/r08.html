@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Task board</title>
+<style>
+body{margin:0;background:#f9fafb}
+.board{position:relative;width:400px;height:300px;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.col{position:absolute;top:16px;width:176px;height:268px;box-sizing:border-box;background:#e5e7eb;border-radius:12px}
+.todo{left:16px} .done{left:208px}
+h2{margin:0;position:absolute;left:14px;top:13px;font-size:16px;line-height:20px;color:#111827;white-space:nowrap}
+.n{display:inline-block;position:relative;width:12px;margin-left:5px;height:20px;vertical-align:top}
+.n b{position:absolute;left:0;top:0}
+.old{animation:out 4s linear both} .new{opacity:0;animation:in 4s linear both}
+.card{position:absolute;left:28px;width:152px;height:60px;border-radius:9px;box-shadow:0 1px 3px rgba(17,24,39,.25)}
+.card i{position:absolute;left:14px;height:7px;border-radius:4px;background:rgba(255,255,255,.92)}
+.card i:first-child{top:17px;width:100px} .card i:last-child{top:35px;width:66px;opacity:.75}
+.red{top:60px;background:#dc2626;z-index:2;animation:move 4s linear both}
+.yellow{top:130px;background:#facc15;animation:up 4s linear both}
+.yellow i{background:#713f12}
+.blue{top:200px;background:#2563eb;animation:up 4s linear both}
+@keyframes move{
+0%,15.00%{transform:translate(0,0) rotate(0deg) scale(1);box-shadow:0 1px 3px rgba(17,24,39,.25);animation-timing-function:ease-out}
+25.00%{transform:translate(4px,0px) rotate(4deg) scale(1.05);box-shadow:0 14px 24px rgba(17,24,39,.3);animation-timing-function:cubic-bezier(.45,0,.35,1)}
+55.00%{transform:translate(192px,2px) rotate(4deg) scale(1.05);box-shadow:0 14px 24px rgba(17,24,39,.3);animation-timing-function:ease-in-out}
+65.00%,100%{transform:translate(192px,0) rotate(0deg) scale(1);box-shadow:0 1px 3px rgba(17,24,39,.25)}}
+@keyframes up{0%,37.50%{transform:translateY(0);animation-timing-function:cubic-bezier(.45,0,.3,1)}55.00%,100%{transform:translateY(-70px)}}
+@keyframes out{0%,61.25%{opacity:1}63.75%,100%{opacity:0}}
+@keyframes in{0%,63.75%{opacity:0}67.50%,100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.red,.yellow,.blue,.old,.new{animation:none}.red{transform:translate(192px,0)}.yellow,.blue{transform:translateY(-70px)}.old{opacity:0}.new{opacity:1}}
+</style></head>
+<body>
+<div class="board" role="img" aria-label="A task moves from To do to Done">
+<div class="col todo"><h2>To do<span class="n"><b class="old">3</b><b class="new">2</b></span></h2></div>
+<div class="col done"><h2>Done<span class="n"><b class="old">0</b><b class="new">1</b></span></h2></div>
+<div class="card yellow"><i></i><i></i></div>
+<div class="card blue"><i></i><i></i></div>
+<div class="card red"><i></i><i></i></div>
+</div>
+</body></html>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 340" width="320" height="340">
+<style>
+.drops line { stroke: #38bdf8; stroke-width: 2.5; stroke-linecap: round; }
+.cloud { animation: cloud 6s linear infinite; }
+.canopy { transform-box: view-box; transform-origin: 160px 170px; animation: umb 6s linear infinite; }
+@keyframes cloud {
+  0% { transform: translateX(0); animation-timing-function: ease-out; }
+  20% { transform: translateX(220px); animation-timing-function: linear; }
+  70% { transform: translateX(220px); animation-timing-function: ease-in-out; }
+  85% { transform: translateX(480px); animation-timing-function: linear; }
+  100% { transform: translateX(480px); }
+}
+@keyframes umb {
+  0% { transform: scale(0.22, 1); animation-timing-function: linear; }
+  20% { transform: scale(0.22, 1); animation-timing-function: ease-out; }
+  30% { transform: scale(1, 1); animation-timing-function: linear; }
+  73% { transform: scale(1, 1); animation-timing-function: ease-in-out; }
+  87% { transform: scale(0.22, 1); animation-timing-function: linear; }
+  100% { transform: scale(0.22, 1); }
+}
+.drop0{animation:rain0 6s linear infinite;}
+.drop1{animation:rain1 6s linear infinite;}
+.drop2{animation:rain2 6s linear infinite;}
+.drop3{animation:rain3 6s linear infinite;}
+.drop4{animation:rain4 6s linear infinite;}
+.drop5{animation:rain5 6s linear infinite;}
+@keyframes rain0{0.000%{transform:translateY(0.00px);opacity:0;}29.999%{transform:translateY(0.00px);opacity:0;}30.000%{transform:translateY(0.00px);opacity:1;}40.000%{transform:translateY(62.01px);opacity:1;}40.001%{transform:translateY(62.01px);opacity:0;}41.499%{transform:translateY(0.00px);opacity:0;}41.500%{transform:translateY(0.00px);opacity:1;}51.500%{transform:translateY(62.01px);opacity:1;}51.501%{transform:translateY(62.01px);opacity:0;}52.999%{transform:translateY(0.00px);opacity:0;}53.000%{transform:translateY(0.00px);opacity:1;}63.000%{transform:translateY(62.01px);opacity:1;}63.001%{transform:translateY(62.01px);opacity:0;}100.000%{transform:translateY(0.00px);opacity:0;}}
+@keyframes rain1{0.000%{transform:translateY(0.00px);opacity:0;}31.599%{transform:translateY(0.00px);opacity:0;}31.600%{transform:translateY(0.00px);opacity:1;}41.600%{transform:translateY(59.08px);opacity:1;}41.601%{transform:translateY(59.08px);opacity:0;}43.099%{transform:translateY(0.00px);opacity:0;}43.100%{transform:translateY(0.00px);opacity:1;}53.100%{transform:translateY(59.08px);opacity:1;}53.101%{transform:translateY(59.08px);opacity:0;}54.599%{transform:translateY(0.00px);opacity:0;}54.600%{transform:translateY(0.00px);opacity:1;}64.600%{transform:translateY(59.08px);opacity:1;}64.601%{transform:translateY(59.08px);opacity:0;}100.000%{transform:translateY(0.00px);opacity:0;}}
+@keyframes rain2{0.000%{transform:translateY(0.00px);opacity:0;}30.399%{transform:translateY(0.00px);opacity:0;}30.400%{transform:translateY(0.00px);opacity:1;}40.400%{transform:translateY(58.04px);opacity:1;}40.401%{transform:translateY(58.04px);opacity:0;}41.899%{transform:translateY(0.00px);opacity:0;}41.900%{transform:translateY(0.00px);opacity:1;}51.900%{transform:translateY(58.04px);opacity:1;}51.901%{transform:translateY(58.04px);opacity:0;}53.399%{transform:translateY(0.00px);opacity:0;}53.400%{transform:translateY(0.00px);opacity:1;}63.400%{transform:translateY(58.04px);opacity:1;}63.401%{transform:translateY(58.04px);opacity:0;}100.000%{transform:translateY(0.00px);opacity:0;}}
+@keyframes rain3{0.000%{transform:translateY(0.00px);opacity:0;}31.999%{transform:translateY(0.00px);opacity:0;}32.000%{transform:translateY(0.00px);opacity:1;}42.000%{transform:translateY(58.37px);opacity:1;}42.001%{transform:translateY(58.37px);opacity:0;}43.499%{transform:translateY(0.00px);opacity:0;}43.500%{transform:translateY(0.00px);opacity:1;}53.500%{transform:translateY(58.37px);opacity:1;}53.501%{transform:translateY(58.37px);opacity:0;}54.999%{transform:translateY(0.00px);opacity:0;}55.000%{transform:translateY(0.00px);opacity:1;}65.000%{transform:translateY(58.37px);opacity:1;}65.001%{transform:translateY(58.37px);opacity:0;}100.000%{transform:translateY(0.00px);opacity:0;}}
+@keyframes rain4{0.000%{transform:translateY(0.00px);opacity:0;}30.799%{transform:translateY(0.00px);opacity:0;}30.800%{transform:translateY(0.00px);opacity:1;}40.800%{transform:translateY(60.25px);opacity:1;}40.801%{transform:translateY(60.25px);opacity:0;}42.299%{transform:translateY(0.00px);opacity:0;}42.300%{transform:translateY(0.00px);opacity:1;}52.300%{transform:translateY(60.25px);opacity:1;}52.301%{transform:translateY(60.25px);opacity:0;}53.799%{transform:translateY(0.00px);opacity:0;}53.800%{transform:translateY(0.00px);opacity:1;}63.800%{transform:translateY(60.25px);opacity:1;}63.801%{transform:translateY(60.25px);opacity:0;}100.000%{transform:translateY(0.00px);opacity:0;}}
+@keyframes rain5{0.000%{transform:translateY(0.00px);opacity:0;}31.199%{transform:translateY(0.00px);opacity:0;}31.200%{transform:translateY(0.00px);opacity:1;}41.200%{transform:translateY(63.15px);opacity:1;}41.201%{transform:translateY(63.15px);opacity:0;}42.699%{transform:translateY(0.00px);opacity:0;}42.700%{transform:translateY(0.00px);opacity:1;}52.700%{transform:translateY(63.15px);opacity:1;}52.701%{transform:translateY(63.15px);opacity:0;}54.199%{transform:translateY(0.00px);opacity:0;}54.200%{transform:translateY(0.00px);opacity:1;}64.200%{transform:translateY(63.15px);opacity:1;}64.201%{transform:translateY(63.15px);opacity:0;}100.000%{transform:translateY(0.00px);opacity:0;}}
+@media (prefers-reduced-motion: reduce) {
+  .cloud, .canopy, .drops line { animation: none; }
+  .cloud { transform: translateX(0); }
+  .canopy { transform: scale(0.22, 1); }
+  .drops line { opacity: 0; }
+}
+</style>
+<circle cx="160" cy="72" r="36" fill="#facc15"/>
+<g class="drops">
+  <line class="drop0" x1="124" y1="100" x2="124" y2="112"/>
+  <line class="drop1" x1="140" y1="100" x2="140" y2="112"/>
+  <line class="drop2" x1="156" y1="100" x2="156" y2="112"/>
+  <line class="drop3" x1="172" y1="100" x2="172" y2="112"/>
+  <line class="drop4" x1="188" y1="100" x2="188" y2="112"/>
+  <line class="drop5" x1="200" y1="100" x2="200" y2="112"/>
+</g>
+<g transform="translate(-60 80)"><g class="cloud" fill="#9ca3af">
+  <circle cx="-28" cy="4" r="16"/>
+  <circle cx="-6" cy="-8" r="22"/>
+  <circle cx="18" cy="0" r="18"/>
+  <circle cx="34" cy="8" r="12"/>
+  <rect x="-40" y="0" width="84" height="20" rx="10"/>
+</g></g>
+<path class="canopy" fill="#dc2626" stroke="#991b1b" stroke-width="2" d="M80 230 Q80 170 160 170 Q240 170 240 230 Q230 244 220 230 Q210 244 200 230 Q190 244 180 230 Q170 244 160 230 Q150 244 140 230 Q130 244 120 230 Q110 244 100 230 Q90 244 80 230 Z"/>
+<line x1="160" y1="168" x2="160" y2="318" stroke="#7f1d1d" stroke-width="4" stroke-linecap="round"/>
+<path d="M160 318 Q160 330 150 330" fill="none" stroke="#7f1d1d" stroke-width="4" stroke-linecap="round"/>
+</svg>

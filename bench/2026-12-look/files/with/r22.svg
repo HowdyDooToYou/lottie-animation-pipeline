@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" width="400" height="260">
+<style>
+.bank { fill: #65a30d; }
+.road { fill: #475569; }
+.water { fill: #0284c7; }
+.leaf { fill: #92400e; stroke: #78350f; stroke-width: 1.5; }
+.leafL { transform-box: view-box; transform-origin: 150px 176px; animation: lowerL 6s linear 0s 1 both; }
+.leafR { transform-box: view-box; transform-origin: 250px 176px; animation: lowerR 6s linear 0s 1 both; }
+@keyframes lowerL {
+  0% { transform: rotate(-90deg); animation-timing-function: ease-in-out; }
+  8.3% { transform: rotate(-90deg); animation-timing-function: ease-in-out; }
+  41.7% { transform: rotate(0deg); animation-timing-function: linear; }
+  100% { transform: rotate(0deg); }
+}
+@keyframes lowerR {
+  0% { transform: rotate(90deg); animation-timing-function: ease-in-out; }
+  8.3% { transform: rotate(90deg); animation-timing-function: ease-in-out; }
+  41.7% { transform: rotate(0deg); animation-timing-function: linear; }
+  100% { transform: rotate(0deg); }
+}
+.car { animation: drive 3s ease-in-out 2.7s 1 both; }
+@keyframes drive {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(240px); }
+}
+.spin { transform-box: fill-box; transform-origin: 50% 50%; animation: spin 3s linear 2.7s 1 both; }
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(1080deg); }
+}
+.redLamp { animation: toRed 6s linear 0s 1 both; }
+.greenLamp { animation: toGreen 6s linear 0s 1 both; }
+@keyframes toRed {
+  0% { opacity: 1; }
+  41% { opacity: 1; }
+  42% { opacity: 0.2; }
+  100% { opacity: 0.2; }
+}
+@keyframes toGreen {
+  0% { opacity: 0.2; }
+  41% { opacity: 0.2; }
+  42% { opacity: 1; }
+  100% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .car, .spin, .leafL, .leafR, .redLamp, .greenLamp { animation: none; }
+  .leafL { transform: rotate(0deg); }
+  .leafR { transform: rotate(0deg); }
+  .car { transform: translateX(240px); }
+  .redLamp { opacity: 0.2; }
+  .greenLamp { opacity: 1; }
+}
+</style>
+<!-- banks and water -->
+<rect class="bank" x="0" y="170" width="150" height="90"/>
+<rect class="bank" x="250" y="170" width="150" height="90"/>
+<rect class="road" x="0" y="170" width="150" height="5"/>
+<rect class="road" x="250" y="170" width="150" height="5"/>
+<rect class="water" x="150" y="178" width="100" height="82"/>
+<!-- signal -->
+<rect x="120" y="112" width="5" height="58" fill="#374151"/>
+<rect x="110" y="96" width="24" height="36" rx="4" fill="#1f2937"/>
+<circle class="redLamp" cx="122" cy="106" r="6" fill="#ef4444"/>
+<circle class="greenLamp" cx="122" cy="122" r="6" fill="#22c55e"/>
+<!-- car on left bank, drives across to right bank -->
+<g transform="translate(40 144)">
+  <g class="car">
+    <rect x="0" y="6" width="58" height="14" rx="4" fill="#facc15" stroke="#ca8a04" stroke-width="1"/>
+    <path d="M12 6 L19 -4 L40 -4 L48 6 Z" fill="#facc15" stroke="#ca8a04" stroke-width="1"/>
+    <path d="M17 5 L21 0 L39 0 L44 5 Z" fill="#bae6fd"/>
+    <g transform="translate(12 20)"><g class="spin">
+      <circle r="6" fill="#111827"/>
+      <line x1="-6" y1="0" x2="6" y2="0" stroke="#9ca3af" stroke-width="1.5"/>
+      <line x1="0" y1="-6" x2="0" y2="6" stroke="#9ca3af" stroke-width="1.5"/>
+    </g></g>
+    <g transform="translate(46 20)"><g class="spin">
+      <circle r="6" fill="#111827"/>
+      <line x1="-6" y1="0" x2="6" y2="0" stroke="#9ca3af" stroke-width="1.5"/>
+      <line x1="0" y1="-6" x2="0" y2="6" stroke="#9ca3af" stroke-width="1.5"/>
+    </g></g>
+  </g>
+</g>
+<!-- drawbridge halves: raised at start, swing down to meet in a flat road -->
+<rect class="leaf leafL" x="150" y="170" width="50" height="12"/>
+<rect class="leaf leafR" x="200" y="170" width="50" height="12"/>
+</svg>

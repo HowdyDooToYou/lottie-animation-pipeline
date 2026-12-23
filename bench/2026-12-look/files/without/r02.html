@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inbox: all clear</title>
+<style>
+  html, body { margin: 0; background: #ffffff; }
+  body { display: grid; place-items: center; min-height: 100vh; }
+  svg { display: block; width: 320px; height: 280px; overflow: hidden; }
+
+  /* One shared 4s clock; every part plays once and holds its last frame. */
+  .env, .tray, .badge, .tick, .words { animation: 4s linear 1 both; }
+  .env   { transform-box: fill-box; transform-origin: center; }
+  .e1    { animation-name: e1; }
+  .e2    { animation-name: e2; }
+  .e3    { animation-name: e3; }
+  .tray  { animation-name: dip; }
+  .badge { animation-name: rise; }
+  .tick  { animation-name: draw; }
+  .words { animation-name: words; }
+
+  /* fall (accelerating) to the tray mouth, then sink behind the front edge */
+  @keyframes e1 {
+    0%, 2%  { transform: translateY(-60px) rotate(-8deg); opacity: 1; animation-timing-function: cubic-bezier(.45,0,1,1); }
+    15%     { transform: translateY(140px) rotate(0deg); opacity: 1; animation-timing-function: ease-out; }
+    21%     { transform: translateY(178px) rotate(0deg); opacity: 1; }
+    21.1%, 100% { transform: translateY(178px) rotate(0deg); opacity: 0; }
+  }
+  @keyframes e2 {
+    0%, 17% { transform: translateY(-60px) rotate(8deg); opacity: 1; animation-timing-function: cubic-bezier(.45,0,1,1); }
+    30%     { transform: translateY(140px) rotate(0deg); opacity: 1; animation-timing-function: ease-out; }
+    36%     { transform: translateY(178px) rotate(0deg); opacity: 1; }
+    36.1%, 100% { transform: translateY(178px) rotate(0deg); opacity: 0; }
+  }
+  @keyframes e3 {
+    0%, 32% { transform: translateY(-60px) rotate(-6deg); opacity: 1; animation-timing-function: cubic-bezier(.45,0,1,1); }
+    45%     { transform: translateY(140px) rotate(0deg); opacity: 1; animation-timing-function: ease-out; }
+    51%     { transform: translateY(178px) rotate(0deg); opacity: 1; }
+    51.1%, 100% { transform: translateY(178px) rotate(0deg); opacity: 0; }
+  }
+  @keyframes dip {
+    0%, 15% { transform: translateY(0); }
+    18%     { transform: translateY(5px); }
+    22%, 30% { transform: translateY(0); }
+    33%     { transform: translateY(5px); }
+    37%, 45% { transform: translateY(0); }
+    48%     { transform: translateY(5px); }
+    52%, 100% { transform: translateY(0); }
+  }
+  @keyframes rise {
+    0%, 53% { transform: translateY(106px); opacity: 0; }
+    53.1%   { transform: translateY(106px); opacity: 1; animation-timing-function: cubic-bezier(.3,0,.2,1); }
+    70%     { transform: translateY(-7px); opacity: 1; animation-timing-function: ease-in-out; }
+    76%, 100% { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes draw {
+    0%, 72% { stroke-dashoffset: 100; opacity: 0; }
+    72.1%   { stroke-dashoffset: 100; opacity: 1; animation-timing-function: ease-out; }
+    85%, 100% { stroke-dashoffset: 0; opacity: 1; }
+  }
+  @keyframes words {
+    0%, 80% { opacity: 0; transform: translateY(8px); animation-timing-function: ease-out; }
+    96%, 100% { opacity: 1; transform: translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .env, .tray, .badge, .tick, .words { animation: none; }
+  }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 320 280" role="img" aria-label="Three letters drop into a tray. All clear.">
+  <!-- inside of the tray, behind everything that goes into it -->
+  <g class="tray">
+    <path d="M78 144H242L262 173H58Z" fill="#9ca3af"/>
+    <path d="M78 144H242" stroke="#6b7280" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- envelopes: their resting state is hidden -->
+  <g transform="translate(118 0)">
+    <g class="env e1" opacity="0">
+      <rect width="84" height="54" rx="6" fill="#ff6f61"/>
+      <path d="M4 5L42 32L80 5" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <g transform="translate(118 0)">
+    <g class="env e2" opacity="0">
+      <rect width="84" height="54" rx="6" fill="#fbbf24"/>
+      <path d="M4 5L42 32L80 5" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <g transform="translate(118 0)">
+    <g class="env e3" opacity="0">
+      <rect width="84" height="54" rx="6" fill="#3b82f6"/>
+      <path d="M4 5L42 32L80 5" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+
+  <!-- tick badge: starts hidden behind the tray front -->
+  <g class="badge">
+    <circle cx="160" cy="100" r="30" fill="#16a34a"/>
+    <path class="tick" d="M146 101L156 111L175 90" pathLength="100" stroke-dasharray="100 200" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- tray front -->
+  <g class="tray">
+    <path d="M58 172H262V226Q262 238 250 238H70Q58 238 58 226Z" fill="#d1d5db"/>
+    <path d="M58 173H262" stroke="#6b7280" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <text class="words" x="160" y="268" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="700" fill="#111827">All clear</text>
+</svg>
+</body>
+</html>

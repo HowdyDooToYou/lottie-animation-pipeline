@@ -1,0 +1,21 @@
+[
+  {
+    "code": "d156aa",
+    "ship": false,
+    "defects": [
+      {"what": "After both bolts have slid back into the door, they reappear as two grey squares floating inside the safe's right side as soon as the door swings away (3.40 s), instead of travelling with the door, and they stay there in the held last picture.", "level": "blocker"},
+      {"what": "The open door ends as a sliver a few pixels wide on the left edge, with squashed bits of dial and panel line still showing in it, so in the held picture it reads as a stray line rather than an open door.", "level": "minor"}
+    ],
+    "match": 3
+  },
+  {
+    "code": "c7140a",
+    "ship": true,
+    "defects": [
+      {"what": "As the cloud enters (0.65 s and 0.80 s) its left side is cut off in a hard vertical line at the picture's edge, which shows because the background continues past that edge.", "level": "minor"},
+      {"what": "The rain only appears once the umbrella is already fully open (none at 1.80 s, first seen at 2.00 s), rather than starting as it opens.", "level": "minor"},
+      {"what": "The bottom of the sun pokes out below the cloud's flat base, so some raindrops are drawn over the yellow sliver and seem to fall from the sun (3.80 s).", "level": "minor"}
+    ],
+    "match": 4
+  }
+]

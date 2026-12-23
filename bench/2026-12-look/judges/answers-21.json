@@ -1,0 +1,170 @@
+[
+  {
+    "code": "decf4a",
+    "ship": true,
+    "defects": [
+      {
+        "what": "The green arrow sits almost touching the top of the ball, so the two read as one cramped shape in the held picture.",
+        "level": "minor"
+      }
+    ],
+    "match": 5
+  },
+  {
+    "code": "80d419",
+    "ship": true,
+    "defects": [],
+    "match": 5
+  },
+  {
+    "code": "b49a7d",
+    "ship": true,
+    "defects": [],
+    "match": 5
+  },
+  {
+    "code": "38881f",
+    "ship": true,
+    "defects": [
+      {
+        "what": "Each envelope is cut by a hard straight line at the invisible top edge of the picture as it enters (0.20 s, 0.80 s, 1.40 s).",
+        "level": "minor"
+      }
+    ],
+    "match": 5
+  },
+  {
+    "code": "d156aa",
+    "ship": true,
+    "defects": [
+      {
+        "what": "After the bolts have slid into the door, two dark squares float inside the open safe at the right edge, looking like bolts left behind rather than holes in the frame.",
+        "level": "minor"
+      },
+      {
+        "what": "The fully open door shrinks to a ragged sliver a few pixels wide with broken outline marks at the left of the opening, so it almost vanishes instead of reading as an open door.",
+        "level": "minor"
+      }
+    ],
+    "match": 4
+  },
+  {
+    "code": "b6837b",
+    "ship": true,
+    "defects": [
+      {
+        "what": "Circle B is sliced by a straight vertical line at the invisible right edge of the picture as it enters (1.00 s).",
+        "level": "minor"
+      }
+    ],
+    "match": 5
+  },
+  {
+    "code": "fd7f2d",
+    "ship": true,
+    "defects": [
+      {
+        "what": "The boat reads as a small sailing boat with a mast and one sail rather than a folded paper boat.",
+        "level": "minor"
+      }
+    ],
+    "match": 4
+  },
+  {
+    "code": "b1065b",
+    "ship": true,
+    "defects": [
+      {
+        "what": "Sheets stay grey and small while the glass is already over them (1.00 s, 2.30 s, 3.40 s) and only light up once it has settled.",
+        "level": "minor"
+      },
+      {
+        "what": "On the way back the glass is over the third sheet at 4.30 s but that sheet neither grows nor turns orange.",
+        "level": "minor"
+      },
+      {
+        "what": "The longest text lines run almost to the right edge of each sheet while the left margin is wide, so the text looks off centre.",
+        "level": "minor"
+      }
+    ],
+    "match": 4
+  },
+  {
+    "code": "1da76d",
+    "ship": true,
+    "defects": [
+      {
+        "what": "The flame is drawn over the front of the pad and hangs below it at ignition, as if it passed through the platform.",
+        "level": "minor"
+      },
+      {
+        "what": "The word \"Live\" ends almost against the top green lamp, so the held picture is cramped on the right.",
+        "level": "minor"
+      }
+    ],
+    "match": 5
+  },
+  {
+    "code": "928998",
+    "ship": true,
+    "defects": [],
+    "match": 5
+  },
+  {
+    "code": "67d68a",
+    "ship": false,
+    "defects": [
+      {
+        "what": "The podium blocks carry no numbers at all: the requested 3, 1 and 2 never appear in any picture.",
+        "level": "blocker"
+      },
+      {
+        "what": "Faint pink hairlines show below the ground line where the hidden blocks wait, until each block rises (0.05 s to 1.40 s).",
+        "level": "minor"
+      },
+      {
+        "what": "The six dots burst lopsidedly, with three on the right, two on the left and one on top.",
+        "level": "minor"
+      },
+      {
+        "what": "The top point of the star is cut off by the invisible top edge of the picture as it enters (2.30 s).",
+        "level": "minor"
+      }
+    ],
+    "match": 3
+  },
+  {
+    "code": "6b8585",
+    "ship": true,
+    "defects": [
+      {
+        "what": "Each bar turns coral and reaches full stretch slightly late, when the marker is already leaving it.",
+        "level": "minor"
+      }
+    ],
+    "match": 5
+  },
+  {
+    "code": "884979",
+    "ship": true,
+    "defects": [],
+    "match": 5
+  },
+  {
+    "code": "53795e",
+    "ship": true,
+    "defects": [],
+    "match": 5
+  },
+  {
+    "code": "c76b34",
+    "ship": true,
+    "defects": [
+      {
+        "what": "A full left and right swing takes about 1 second instead of the 2 seconds asked for, so the toy runs twice as fast and feels hurried.",
+        "level": "minor"
+      }
+    ],
+    "match": 4
+  }
+]

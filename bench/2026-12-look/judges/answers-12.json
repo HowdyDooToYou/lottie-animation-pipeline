@@ -1,0 +1,162 @@
+[
+  {
+    "code": "38881f",
+    "ship": true,
+    "defects": [
+      {
+        "what": "Each envelope enters sliced off by a hard, invisible horizontal edge above the tray (0.20 s, 0.80 s, 1.40 s) instead of dropping in whole or fading in.",
+        "level": "minor"
+      },
+      {
+        "what": "The green circle rises out of the tray blank and only gets its tick after it has stopped, rather than rising with the tick on it.",
+        "level": "minor"
+      }
+    ],
+    "match": 4
+  },
+  {
+    "code": "80d419",
+    "ship": true,
+    "defects": [],
+    "match": 5
+  },
+  {
+    "code": "af44b5",
+    "ship": true,
+    "defects": [
+      {
+        "what": "The outer circles are cut by a hard, invisible straight edge as they enter (A at 0.20 s, B at 1.00 s, C at 1.80 s, D at 2.60 s), which shows on a page of the same colour.",
+        "level": "minor"
+      }
+    ],
+    "match": 5
+  },
+  {
+    "code": "fd7f2d",
+    "ship": true,
+    "defects": [
+      {
+        "what": "The flag's flutter is weak: it stays a stiff triangle that only changes angle slightly.",
+        "level": "minor"
+      },
+      {
+        "what": "The boat reads as a small sailing boat with one sail rather than a folded paper boat.",
+        "level": "minor"
+      }
+    ],
+    "match": 4
+  },
+  {
+    "code": "5e7c87",
+    "ship": true,
+    "defects": [
+      {
+        "what": "The cubes first show just under the beam end, already between the pan's strings, so they appear out of nowhere instead of dropping in from above.",
+        "level": "minor"
+      }
+    ],
+    "match": 4
+  },
+  {
+    "code": "c7efcf",
+    "ship": true,
+    "defects": [],
+    "match": 5
+  },
+  {
+    "code": "b6837b",
+    "ship": true,
+    "defects": [
+      {
+        "what": "Circle B is cut by a hard, invisible vertical edge as it enters at 1.00 s, which shows on a page of the same colour.",
+        "level": "minor"
+      }
+    ],
+    "match": 5
+  },
+  {
+    "code": "78cf4a",
+    "ship": true,
+    "defects": [
+      {
+        "what": "The cable is a short, stiff curve that fades to nothing and slides along unchanged, so it does not look pulled by the plug.",
+        "level": "minor"
+      }
+    ],
+    "match": 4
+  },
+  {
+    "code": "c76b34",
+    "ship": true,
+    "defects": [
+      {
+        "what": "A full left-and-right cycle takes about 1 second instead of the 2 seconds asked for, so the toy swings twice as fast as requested.",
+        "level": "minor"
+      }
+    ],
+    "match": 4
+  },
+  {
+    "code": "718e84",
+    "ship": true,
+    "defects": [
+      {
+        "what": "The cloud slides in cut off by a hard, invisible vertical edge on the left (0.05 s to 0.35 s), so a sliced cloud shows in open sky.",
+        "level": "minor"
+      },
+      {
+        "what": "The rain falls as one sparse clump of six drops that repeats in the same pattern, leaving gaps with no rain under the cloud, so it pulses instead of falling steadily.",
+        "level": "minor"
+      },
+      {
+        "what": "The umbrella's pole is drawn over the front of the canopy as a dark line from top to bottom.",
+        "level": "minor"
+      }
+    ],
+    "match": 4
+  },
+  {
+    "code": "50073b",
+    "ship": true,
+    "defects": [],
+    "match": 5
+  },
+  {
+    "code": "e1d2ba",
+    "ship": true,
+    "defects": [],
+    "match": 5
+  },
+  {
+    "code": "928998",
+    "ship": true,
+    "defects": [
+      {
+        "what": "The pieces do not join one after another: each stops short with a gap, and then all four close together at once at about 2.6 s.",
+        "level": "minor"
+      }
+    ],
+    "match": 4
+  },
+  {
+    "code": "819a40",
+    "ship": true,
+    "defects": [
+      {
+        "what": "The strings are drawn over the balls and end at their centres, leaving a dark line across the top half of every ball.",
+        "level": "minor"
+      },
+      {
+        "what": "A full left-and-right cycle takes about 1 second instead of the 2 seconds asked for, so the toy swings twice as fast as requested.",
+        "level": "minor"
+      }
+    ],
+    "match": 4
+  },
+  {
+    "code": "5afaf4",
+    "ship": true,
+    "defects": [],
+    "match": 5
+  }
+]

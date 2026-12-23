@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quiet hours</title>
+<style>
+html,body{margin:0;background:#111827}
+svg{display:block}
+.moon{animation:arc 6s linear infinite}
+@keyframes arc{0%,4%{transform:translate(42.0px,239.0px)}6.30%{transform:translate(42.5px,223.5px)}8.60%{transform:translate(43.9px,208.2px)}10.90%{transform:translate(46.4px,193.0px)}13.20%{transform:translate(49.7px,178.1px)}15.50%{transform:translate(54.0px,163.6px)}17.80%{transform:translate(59.2px,149.6px)}20.10%{transform:translate(65.3px,136.1px)}22.40%{transform:translate(72.2px,123.2px)}24.70%{transform:translate(79.9px,111.1px)}27.00%{transform:translate(88.3px,99.7px)}29.30%{transform:translate(97.4px,89.2px)}31.60%{transform:translate(107.1px,79.6px)}33.90%{transform:translate(117.4px,71.0px)}36.20%{transform:translate(128.3px,63.5px)}38.50%{transform:translate(139.5px,57.0px)}40.80%{transform:translate(151.2px,51.6px)}43.10%{transform:translate(163.1px,47.4px)}45.40%{transform:translate(175.3px,44.4px)}47.70%{transform:translate(187.6px,42.6px)}50.00%{transform:translate(200.0px,42.0px)}52.30%{transform:translate(212.4px,42.6px)}54.60%{transform:translate(224.7px,44.4px)}56.90%{transform:translate(236.9px,47.4px)}59.20%{transform:translate(248.8px,51.6px)}61.50%{transform:translate(260.5px,57.0px)}63.80%{transform:translate(271.7px,63.5px)}66.10%{transform:translate(282.6px,71.0px)}68.40%{transform:translate(292.9px,79.6px)}70.70%{transform:translate(302.6px,89.2px)}73.00%{transform:translate(311.7px,99.7px)}75.30%{transform:translate(320.1px,111.1px)}77.60%{transform:translate(327.8px,123.2px)}79.90%{transform:translate(334.7px,136.1px)}82.20%{transform:translate(340.8px,149.6px)}84.50%{transform:translate(346.0px,163.6px)}86.80%{transform:translate(350.3px,178.1px)}89.10%{transform:translate(353.6px,193.0px)}91.40%{transform:translate(356.1px,208.2px)}93.70%{transform:translate(357.5px,223.5px)}96%,100%{transform:translate(358.0px,239.0px)}}
+.w1{animation:w1 6s linear infinite}
+@keyframes w1{0%,12.5%{fill:#fcd34d}15%,60.5%{fill:#101a36}63%,100%{fill:#fcd34d}}
+.w2{animation:w2 6s linear infinite}
+@keyframes w2{0%,20.5%{fill:#fcd34d}23%,68.5%{fill:#101a36}71%,100%{fill:#fcd34d}}
+.w3{animation:w3 6s linear infinite}
+@keyframes w3{0%,28.5%{fill:#fcd34d}31%,76.5%{fill:#101a36}79%,100%{fill:#fcd34d}}
+.w4{animation:w4 6s linear infinite}
+@keyframes w4{0%,36.5%{fill:#fcd34d}39%,84.5%{fill:#101a36}87%,100%{fill:#fcd34d}}
+@media (prefers-reduced-motion:reduce){.moon,.w1,.w2,.w3,.w4{animation-play-state:paused;animation-delay:-3s}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="260" viewBox="0 0 400 260" role="img" aria-label="Quiet hours: the windows go dark while the moon is up">
+<defs><clipPath id="sky"><rect x="0" y="0" width="400" height="220"/></clipPath></defs>
+<g fill="#cbd5e1"><path d="M38 36Q38 42 44 42Q38 42 38 48Q38 42 32 42Q38 42 38 36Z"/><path d="M92 71.5Q92 76 96.5 76Q92 76 92 80.5Q92 76 87.5 76Q92 76 92 71.5Z"/><path d="M128 19Q128 24 133 24Q128 24 128 29Q128 24 123 24Q128 24 128 19Z"/><path d="M272 25.5Q272 30 276.5 30Q272 30 272 34.5Q272 30 267.5 30Q272 30 272 25.5Z"/><path d="M318 72Q318 78 324 78Q318 78 318 84Q318 78 312 78Q318 78 318 72Z"/><path d="M366 32Q366 36 370 36Q366 36 366 40Q366 36 362 36Q366 36 366 32Z"/><path d="M52 126Q52 130 56 130Q52 130 52 134Q52 130 48 130Q52 130 52 126Z"/><path d="M350 135.5Q350 140 354.5 140Q350 140 350 144.5Q350 140 345.5 140Q350 140 350 135.5Z"/></g>
+<g clip-path="url(#sky)">
+<g class="moon" transform="translate(200 42)">
+<circle r="18" fill="#eef2c9"/>
+<circle cx="-6" cy="-5" r="4" fill="#d6dcae"/><circle cx="7" cy="3" r="3" fill="#d6dcae"/><circle cx="-3" cy="9" r="2.2" fill="#d6dcae"/>
+</g>
+</g>
+<rect x="237" y="96" width="14" height="28" fill="#243a73"/>
+<rect x="144" y="132" width="112" height="88" fill="#2b4380"/>
+<path d="M130 136L200 86L270 136Z" fill="#1e3166" stroke="#4c6ab0" stroke-width="4" stroke-linejoin="round"/>
+<rect class="w1" x="160" y="146" width="26" height="24" rx="2" fill="#fcd34d"/>
+<path d="M173 146v24M160 158h26" stroke="#2b4380" stroke-width="2"/>
+<rect class="w2" x="214" y="146" width="26" height="24" rx="2" fill="#fcd34d"/>
+<path d="M227 146v24M214 158h26" stroke="#2b4380" stroke-width="2"/>
+<rect class="w3" x="160" y="182" width="26" height="24" rx="2" fill="#fcd34d"/>
+<path d="M173 182v24M160 194h26" stroke="#2b4380" stroke-width="2"/>
+<rect class="w4" x="214" y="182" width="26" height="24" rx="2" fill="#fcd34d"/>
+<path d="M227 182v24M214 194h26" stroke="#2b4380" stroke-width="2"/>
+<path d="M20 221.5H380" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+</svg>
+</body>
+</html>

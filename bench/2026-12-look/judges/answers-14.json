@@ -1,0 +1,180 @@
+[
+  {
+    "code": "007768",
+    "ship": true,
+    "defects": [
+      {
+        "what": "The cloud's swell lags the dot: it is still at normal size at 1.20 s after the dot has gone in, and peaks around 1.60 s.",
+        "level": "minor"
+      }
+    ],
+    "match": 5
+  },
+  {
+    "code": "3342a8",
+    "ship": true,
+    "defects": [],
+    "match": 5
+  },
+  {
+    "code": "c9e91a",
+    "ship": true,
+    "defects": [
+      {
+        "what": "When the doors slide open they cover the car's side walls, so the car loses its left and right frame while the doors are open.",
+        "level": "minor"
+      }
+    ],
+    "match": 5
+  },
+  {
+    "code": "bd00b4",
+    "ship": true,
+    "defects": [
+      {
+        "what": "The blocks scale up from a tiny point, numbers included, instead of rising at full width from the ground line.",
+        "level": "minor"
+      },
+      {
+        "what": "At the start of the burst the six dots sit as a small multicoloured clump on top of the star's face (2.30 s).",
+        "level": "minor"
+      }
+    ],
+    "match": 4
+  },
+  {
+    "code": "b28f2a",
+    "ship": true,
+    "defects": [
+      {
+        "what": "The drops fall onto the far right edge of the soil, close to the rim and well away from where the stem grows.",
+        "level": "minor"
+      },
+      {
+        "what": "The open flower's lower right petal overlaps the upper right leaf, which crowds the top of the plant.",
+        "level": "minor"
+      }
+    ],
+    "match": 5
+  },
+  {
+    "code": "550068",
+    "ship": true,
+    "defects": [
+      {
+        "what": "The phone screen is still grey at 3.00 s with the dot already resting on top of the phone, so the light-up comes slightly late.",
+        "level": "minor"
+      },
+      {
+        "what": "The cloud's swell lags the dot: it has not started at 1.20 s after the dot has gone in, and peaks around 1.60 s.",
+        "level": "minor"
+      }
+    ],
+    "match": 5
+  },
+  {
+    "code": "09a63d",
+    "ship": true,
+    "defects": [
+      {
+        "what": "Number 1 stays purple at 0.20 s and 0.35 s, when the car has already left floor 1.",
+        "level": "minor"
+      },
+      {
+        "what": "The closed doors show no centre seam, so the car reads as a plain panel until it opens.",
+        "level": "minor"
+      },
+      {
+        "what": "The open doors slide over the car's side walls and hide them.",
+        "level": "minor"
+      }
+    ],
+    "match": 4
+  },
+  {
+    "code": "50be23",
+    "ship": true,
+    "defects": [],
+    "match": 5
+  },
+  {
+    "code": "8bdd95",
+    "ship": true,
+    "defects": [
+      {
+        "what": "The trailing wedge is two flat bands with hard edges, not a soft fade, so it looks like two pie slices.",
+        "level": "minor"
+      }
+    ],
+    "match": 4
+  },
+  {
+    "code": "a496df",
+    "ship": true,
+    "defects": [
+      {
+        "what": "The shadow is partly tucked under the moon, so it reads as a small dark tab attached to it more than a separate shadow on the planet.",
+        "level": "minor"
+      }
+    ],
+    "match": 5
+  },
+  {
+    "code": "85f9b9",
+    "ship": true,
+    "defects": [],
+    "match": 5
+  },
+  {
+    "code": "c3ab06",
+    "ship": true,
+    "defects": [
+      {
+        "what": "The trailing wedge shows fine radial stripes where its slices meet, instead of a smooth fade.",
+        "level": "minor"
+      }
+    ],
+    "match": 5
+  },
+  {
+    "code": "d156aa",
+    "ship": false,
+    "defects": [
+      {
+        "what": "The two bolts do not travel with the door: when it swings open they are left floating as grey squares in the dark opening, and they stay there in the held last picture.",
+        "level": "blocker"
+      },
+      {
+        "what": "The door only squashes flat sideways and ends as a thin sliver with stray line fragments at the left edge, so it hardly reads as an open door.",
+        "level": "minor"
+      }
+    ],
+    "match": 3
+  },
+  {
+    "code": "6b8585",
+    "ship": true,
+    "defects": [
+      {
+        "what": "Each bar turns coral slightly late: the first bar is still fully grey with the marker over its middle at 0.35 s.",
+        "level": "minor"
+      }
+    ],
+    "match": 5
+  },
+  {
+    "code": "1da76d",
+    "ship": true,
+    "defects": [
+      {
+        "what": "At ignition the flame is drawn in front of the launch pad and hangs below it (2.00 s and 2.30 s), as if it burns through the pad.",
+        "level": "minor"
+      },
+      {
+        "what": "The right smoke puff drifts over the lamp post and sits behind the lowest lamp, which looks cluttered.",
+        "level": "minor"
+      }
+    ],
+    "match": 4
+  }
+]

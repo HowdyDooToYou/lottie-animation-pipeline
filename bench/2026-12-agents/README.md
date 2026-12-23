@@ -35,8 +35,8 @@ A gap that small happens by chance more often than not (p = 0.69). The reasons m
 - A new rule, `sliced`, catches the two edge faults.
 - The false alarms are fixed, and are now in the gate's exam.
 
-**Whether agents do better with `look` has not been tested yet.** These files were used to design it,
-so they cannot be the ones that prove it.
+These files were used to design `look`, so they could not be the ones to prove it. It was tested next,
+on new requests: [`2026-12-look`](../2026-12-look/README.md).
 
 ## Weak points
 
@@ -48,8 +48,8 @@ over each other's files.
 ## Run it again
 
 ```bash
-npx tsx bench/2026-12-agents/score.ts
+npx tsx bench/score.ts bench/2026-12-agents
 ```
 
 `files/without` and `files/with` are exactly what the agents handed over. `judges/` holds every answer.
-`film.mjs` is the camera the reviewers' pictures came from.
+`bench/film.mjs` is the camera the reviewers' pictures came from.
