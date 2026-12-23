@@ -89,6 +89,9 @@ Example configuration:
 
 Available tools:
 
+- `check_motion`: plays a Lottie file and reports what a viewer would see go
+  wrong, with pictures and, when it finds one, a tested fix
+- `explain_rule`: what each rule stops and its exact limit
 - `create_motion`
 - `certify_motion`
 - `list_motion_recipes`
@@ -108,9 +111,11 @@ plugins/motionproof/
 ├── .codex-plugin/plugin.json
 ├── .mcp.json
 ├── bin/motionproof-mcp.cjs
-└── skills/create-motion/
-    ├── SKILL.md
-    └── agents/openai.yaml
+└── skills/
+    ├── check-motion/SKILL.md
+    └── create-motion/
+        ├── SKILL.md
+        └── agents/openai.yaml
 ```
 
 Claude Code development:
@@ -162,6 +167,14 @@ Agents integrating MotionProof must:
    media or font assets.
 
 ## CI example
+
+Check every animation in a folder. Only exit code `0` is a pass:
+
+```bash
+npx motionproof check ./public/motion/*.json --strict --evidence ./evidence
+```
+
+Certify one and keep the bundle:
 
 ```bash
 npm ci

@@ -6,6 +6,8 @@ silently repair the production certification path.
 
 ## Start here
 
+- The gate, which decides everything: `src/gate/` (limits in `rules.ts`, contract in `docs/gate.md`)
+- The gate's exam: `corpus/cases.ts`
 - Public SDK and artifact contract: `src/motionproof/`
 - Local motion-design evaluation corpus: `src/motionproof/motion-knowledge/`
 - Deterministic recipes: `src/motionproof/recipes.ts`
@@ -27,8 +29,9 @@ A production result must:
 4. contain meaningful motion across at least three sampled transitions;
 5. remain within the 500 kB animation budget;
 6. include a reduced-motion PNG poster;
-7. promote all bundle artifacts atomically; and
-8. record hashes and provenance.
+7. pass every error rule of the gate (`motionproof check`);
+8. promote all bundle artifacts atomically; and
+9. record hashes and provenance.
 
 Failures stay structured and fail closed. Never copy rejected candidates into
 production paths or describe them as certified.
@@ -39,6 +42,7 @@ Run from this repository:
 
 ```bash
 npm test
+npm run corpus
 npm run build
 npm run check:package
 npm run check:release
@@ -51,7 +55,11 @@ MCP server, or plugin bundle.
 ## Change rules
 
 - Preserve the stable request and result shapes or version the contract.
-- Add a regression test for every certification or packaging defect.
+- Add a regression test for every certification or packaging defect. When the gate
+  is wrong in either direction, add the file to `corpus/cases.ts` before changing
+  a limit.
+- A gate that could not run is never a pass.
+- The gate may suggest a fix only after testing it, and must never apply one.
 - Keep built-in recipes deterministic and zero-key.
 - Keep `src/motionproof/recipe-assets/` byte-identical to the matching public demos;
   the parity test enforces this.

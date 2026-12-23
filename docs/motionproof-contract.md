@@ -53,6 +53,8 @@ the promotion path.
 5. **Render** — load the candidate through the expression-free
    `lottie_light` player in a network-blocked Chromium page, rasterize nine
    timeline samples, count visible pixels, and measure changed pixels.
+   Then the gate plays every frame and must find no errors: see
+   [`gate.md`](gate.md). Its findings appear as issues with a `gate.` code.
 6. **Poster** — capture a PNG from the certified render for reduced motion.
 7. **Write** — stage all artifacts in a private sibling directory, hash them,
    then atomically rename the complete directory into place.

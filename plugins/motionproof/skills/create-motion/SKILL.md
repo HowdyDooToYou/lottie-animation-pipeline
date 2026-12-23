@@ -51,6 +51,10 @@ npx motionproof certify ./candidate.json \
 Do not repair or silently promote a failed candidate. Use its structured
 issues to revise the source, then certify again.
 
+Issues whose code starts with `gate.` come from playing the animation. For
+pictures and a tested fix, run `npx motionproof check` on the same file (see the
+`check-motion` skill).
+
 ## Integrate the result
 
 Require `ok: true` and `certification.certified: true`. Then:
@@ -109,6 +113,7 @@ Accept only a bundle whose checks all pass:
 - quality score of at least 85
 - every representative frame paints pixels
 - meaningful motion across sampled transitions
+- no errors from the gate (`motionproof check`)
 - payload within the delivery budget
 - reduced-motion poster captured
 

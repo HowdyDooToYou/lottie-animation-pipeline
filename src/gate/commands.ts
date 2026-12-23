@@ -1,0 +1,115 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+
+import { CannotCheckError, checkMotion } from './check.ts';
+import { formatReport } from './format.ts';
+import { LIMITS, RULES } from './rules.ts';
+import { applyPatch } from './suggest.ts';
+import type { CheckOptions, MotionReport } from './types.ts';
+
+interface Io { stdout: { write(text: string): unknown }; stderr: { write(text: string): unknown } }
+
+/** 0 passed, 1 blocked, 2 wrong usage, 3 could not be checked. Only 0 means ship it. */
+export const EXIT = { passed: 0, blocked: 1, usage: 2, notChecked: 3 } as const;
+
+export const CHECK_HELP = `motionproof check <file...> [options]
+
+  Plays each Lottie file in a real browser and says what a viewer would see go wrong.
+
+  --background <#rrggbb>   The page colour it will sit on. Repeat for more than one.
+  --loop                   It will loop, so a jump at the seam is a failure.
+  --strict                 Treat warnings as failures. Use this for files you just made.
+  --evidence <folder>      Save pictures of every problem.
+  --since <report.json>    Say what changed since an earlier --json result.
+  --write-fix <file>       Save a copy with the tested fix applied. The original is not touched.
+  --no-suggest             Skip looking for a fix (faster).
+  --chromium <path>        Browser to use.
+  --json                   Print JSON only.
+
+  Exit codes: 0 passed, 1 blocked, 2 wrong usage, 3 could not be checked.
+  motionproof rules [rule] [--json] explains every rule and its limit.
+`;
+
+class UsageError extends Error {}
+
+export async function runCheck(args: string[], io: Io): Promise<number> {
+  const files: string[] = [];
+  const backgrounds: string[] = [];
+  const values: Record<string, string> = {};
+  const flags = new Set<string>();
+  try {
+    for (let i = 0; i < args.length; i += 1) {
+      const arg = args[i];
+      if (!arg.startsWith('--')) { files.push(arg); continue; }
+      const name = arg.slice(2);
+      if (['loop', 'strict', 'json', 'no-suggest', 'help'].includes(name)) { flags.add(name); continue; }
+      if (!['background', 'evidence', 'since', 'write-fix', 'chromium'].includes(name)) throw new UsageError(`Unknown option ${arg}`);
+      const value = args[i += 1];
+      if (!value || value.startsWith('--')) throw new UsageError(`${arg} needs a value`);
+      if (name === 'background') backgrounds.push(value); else values[name] = value;
+    }
+    if (flags.has('help')) { io.stdout.write(CHECK_HELP); return EXIT.passed; }
+    if (!files.length) throw new UsageError('Name at least one file to check.');
+    if (files.length > 1 && (values.since || values['write-fix'])) throw new UsageError('--since and --write-fix work on one file at a time.');
+    for (const color of backgrounds) if (!/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(color)) throw new UsageError(`--background needs a colour like #ffffff, not "${color}"`);
+    if (values['write-fix'] && path.resolve(values['write-fix']) === path.resolve(files[0])) throw new UsageError('--write-fix must name a new file, so the original is kept.');
+  } catch (error) {
+    if (!(error instanceof UsageError)) throw error;
+    io.stderr.write(`${error.message}\n\n${CHECK_HELP}`);
+    return EXIT.usage;
+  }
+
+  const json = flags.has('json');
+  const results: ({ file: string } & (MotionReport | { ok: false; error: string }))[] = [];
+  let code: number = EXIT.passed;
+  for (const file of files) {
+    try {
+      const animation = await readAnimation(file);
+      const options: CheckOptions = {
+        backgrounds, loop: flags.has('loop'), strict: flags.has('strict'), suggest: !flags.has('no-suggest'), chromiumPath: values.chromium,
+        evidenceDirectory: values.evidence && (files.length > 1 ? path.join(values.evidence, path.basename(file, path.extname(file))) : values.evidence),
+        since: values.since ? await readSince(values.since, file) : undefined,
+      };
+      const report = await checkMotion(animation, options);
+      results.push({ file, ...report });
+      if (!report.ok) code = Math.max(code, EXIT.blocked);
+      if (!json) io.stdout.write(`${formatReport(file, report)}\n`);
+      if (values['write-fix']) {
+        if (report.suggestion) {
+          await fs.writeFile(values['write-fix'], `${JSON.stringify(applyPatch(animation, report.suggestion.patch))}\n`);
+          io.stderr.write(`Saved a fixed copy to ${values['write-fix']}. Check it before you use it.\n`);
+        } else io.stderr.write('There is no tested fix to save.\n');
+      }
+    } catch (error) {
+      const text = error instanceof Error ? error.message : String(error);
+      results.push({ file, ok: false, error: text });
+      code = EXIT.notChecked;
+      if (!json) io.stderr.write(`NOT CHECKED  ${file}\n  ${text}\n`);
+    }
+  }
+  if (json) io.stdout.write(`${JSON.stringify({ ok: code === EXIT.passed, files: results }, null, 2)}\n`);
+  return code;
+}
+
+export function runRules(args: string[], io: Io): number {
+  const wanted = args.find((arg) => !arg.startsWith('--'));
+  const rules = Object.values(RULES).filter((rule) => !wanted || rule.id === wanted);
+  if (!rules.length) { io.stderr.write(`No rule called "${wanted}". Rules: ${Object.keys(RULES).join(', ')}\n`); return EXIT.usage; }
+  if (args.includes('--json')) io.stdout.write(`${JSON.stringify({ rules, limits: LIMITS }, null, 2)}\n`);
+  else for (const rule of rules) io.stdout.write(`${rule.id}\n  Stops  ${rule.catches}\n  Why    ${rule.why}\n  Fix    ${rule.fix}\n\n`);
+  return EXIT.passed;
+}
+
+export async function readAnimation(file: string): Promise<unknown> {
+  if (/\.lottie$/i.test(file)) throw new CannotCheckError('.lottie archives are not supported yet. Unzip it and check the .json inside its animations folder.');
+  let text: string;
+  try { text = await fs.readFile(file, 'utf8'); } catch { throw new CannotCheckError(`There is no readable file at ${file}.`); }
+  try { return JSON.parse(text.replace(/^\uFEFF/, '')); } catch (error) { throw new CannotCheckError(`${file} is not valid JSON: ${error instanceof Error ? error.message : error}`); }
+}
+
+async function readSince(file: string, target: string): Promise<CheckOptions['since']> {
+  const earlier = await readAnimation(file) as { files?: (Partial<MotionReport> & { file?: string })[]; findings?: MotionReport['findings'] };
+  const report = Array.isArray(earlier.files) ? earlier.files.find((item) => item.file === target) ?? earlier.files[0] : earlier;
+  if (!Array.isArray(report?.findings)) throw new CannotCheckError(`${file} is not a MotionProof report.`);
+  return { findings: report.findings };
+}

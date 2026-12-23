@@ -1,6 +1,6 @@
 #!/usr/bin/env tsx
 
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -133,6 +133,13 @@ try {
     throw new Error('installed package did not produce a complete certified bundle');
   }
 
+  // the gate itself, as an agent would call it: the bundle that was just made must pass, and a missing file must not
+  const bundled = path.join(consumerDirectory, 'output', 'package-smoke', 'animation.json');
+  const cli = path.join(consumerDirectory, 'node_modules', 'motionproof', 'dist', 'cli.js');
+  const checked = JSON.parse(execFileSync(process.execPath, [cli, 'check', bundled, '--json'], { cwd: consumerDirectory, encoding: 'utf8' })) as { ok?: boolean };
+  if (checked.ok !== true) throw new Error('installed CLI could not check an animation');
+  if (spawnSync(process.execPath, [cli, 'check', 'missing.json'], { cwd: consumerDirectory }).status !== 3) throw new Error('installed CLI must exit 3 when it cannot check a file');
+
   const pluginLauncher = path.join(
     consumerDirectory,
     'node_modules',
@@ -165,7 +172,7 @@ try {
   }>;
   if (
     mcpMessages[0]?.result?.protocolVersion !== '2025-11-25'
-    || mcpMessages[1]?.result?.tools?.length !== 3
+    || mcpMessages[1]?.result?.tools?.length !== 5
   ) {
     throw new Error('installed plugin launcher did not complete a current MCP handshake');
   }

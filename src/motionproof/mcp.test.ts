@@ -33,6 +33,8 @@ test('MCP server advertises the certified motion contract', async () => {
     listed?.result as { tools: Array<{ name: string }> }
   ).tools.map((tool) => tool.name);
   assert.deepEqual(names, [
+    'check_motion',
+    'explain_rule',
     'create_motion',
     'certify_motion',
     'list_motion_recipes',
