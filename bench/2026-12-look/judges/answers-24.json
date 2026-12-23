@@ -1,0 +1,160 @@
+[
+ {
+  "code": "a7b962",
+  "ship": true,
+  "defects": [],
+  "match": 5
+ },
+ {
+  "code": "c7140a",
+  "ship": true,
+  "defects": [
+   {
+    "what": "The cloud is sliced off by a hard vertical edge at the left of the artwork as it slides in, instead of arriving whole.",
+    "level": "minor"
+   },
+   {
+    "what": "The closed umbrella still has a wide dome shape, so it reads more like a mushroom than a furled umbrella.",
+    "level": "minor"
+   }
+  ],
+  "match": 4
+ },
+ {
+  "code": "007768",
+  "ship": true,
+  "defects": [],
+  "match": 5
+ },
+ {
+  "code": "2ef405",
+  "ship": true,
+  "defects": [
+   {
+    "what": "The highlight is out of step with the glass: a sheet squarely behind the lens is still small and grey at 1.2 s, and is already grey again at 0.5 s and 1.8 s before the glass has moved off it.",
+    "level": "minor"
+   }
+  ],
+  "match": 4
+ },
+ {
+  "code": "5e7c87",
+  "ship": true,
+  "defects": [
+   {
+    "what": "The cubes first appear in mid-air between the pan's strings, overlapping them, rather than dropping in from above the scale.",
+    "level": "minor"
+   }
+  ],
+  "match": 5
+ },
+ {
+  "code": "718e84",
+  "ship": true,
+  "defects": [
+   {
+    "what": "The cloud is small and sits low, so a large part of the sun stays visible above it while it rains.",
+    "level": "minor"
+   },
+   {
+    "what": "The umbrella's shaft is drawn over the front of the canopy from top to bottom, so it looks stuck on the outside.",
+    "level": "minor"
+   },
+   {
+    "what": "The cloud is cut by a hard vertical edge at the left of the artwork as it slides in.",
+    "level": "minor"
+   }
+  ],
+  "match": 4
+ },
+ {
+  "code": "3b3e10",
+  "ship": false,
+  "defects": [
+   {
+    "what": "The dial is a plain blank disc with no mark or pointer, so its turns cannot be seen and the safe appears frozen for almost the first three seconds.",
+    "level": "blocker"
+   },
+   {
+    "what": "When the door swings open the two bolts stay behind, floating as grey bars in the empty interior instead of moving with the door.",
+    "level": "blocker"
+   },
+   {
+    "what": "No white glint is visible on the coin in any of the moments after the door opens; it stays a flat gold disc.",
+    "level": "minor"
+   }
+  ],
+  "match": 2
+ },
+ {
+  "code": "bd00b4",
+  "ship": true,
+  "defects": [
+   {
+    "what": "The star is perfectly upright at every moment of its fall, so it appears to drop straight down without the requested spin.",
+    "level": "minor"
+   },
+   {
+    "what": "As the star lands, the coloured dots show as a small clump stacked on the front of the star before they burst outward.",
+    "level": "minor"
+   },
+   {
+    "what": "The blocks grow in width as well as height from a tiny speck, so they inflate rather than rise from the ground line.",
+    "level": "minor"
+   }
+  ],
+  "match": 3
+ },
+ {
+  "code": "85f9b9",
+  "ship": true,
+  "defects": [],
+  "match": 5
+ },
+ {
+  "code": "41bf60",
+  "ship": true,
+  "defects": [
+   {
+    "what": "Midway through the swing, at about 3.0 s, the shackle is squashed to a thin sliver that does not join its post cleanly, so it looks briefly broken.",
+    "level": "minor"
+   }
+  ],
+  "match": 4
+ },
+ {
+  "code": "50be23",
+  "ship": true,
+  "defects": [],
+  "match": 5
+ },
+ {
+  "code": "b642b7",
+  "ship": true,
+  "defects": [],
+  "match": 5
+ },
+ {
+  "code": "362464",
+  "ship": true,
+  "defects": [],
+  "match": 5
+ },
+ {
+  "code": "171bae",
+  "ship": true,
+  "defects": [],
+  "match": 5
+ },
+ {
+  "code": "ac60f5",
+  "ship": true,
+  "defects": [
+   {
+    "what": "The pink and green sheets are cut by a hard vertical edge at the sides of the artwork as they fly in.",
+    "level": "minor"
+   }
+  ],
+  "match": 5
+ }
+]

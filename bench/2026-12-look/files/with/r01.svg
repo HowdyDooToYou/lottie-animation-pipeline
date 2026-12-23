@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="240" viewBox="0 0 360 240" role="img" aria-label="Syncing your devices">
+<style>
+.dot{animation:travel 4s linear infinite}
+.cloud{transform-origin:180px 62px;animation:swell 4s ease-in-out infinite}
+.screen{animation:light 4s linear infinite}
+@keyframes travel{
+0%,3%{transform:translate(73px,151px);opacity:0}
+7%{transform:translate(73px,151px);opacity:1}
+35%{transform:translate(180px,62px);opacity:1}
+47%{transform:translate(180px,62px);opacity:1}
+75%{transform:translate(293px,135px);opacity:1}
+78%,100%{transform:translate(293px,135px);opacity:0}}
+@keyframes swell{0%,29%{transform:scale(1)}40%{transform:scale(1.13)}53%,100%{transform:scale(1)}}
+@keyframes light{0%,74.5%{fill:#475569}77%,83%{fill:#3b82f6}96%,100%{fill:#475569}}
+@media (prefers-reduced-motion:reduce){.dot,.cloud,.screen{animation:none}.dot{opacity:0}}
+</style>
+<g stroke="#7c8ba3" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.1 9" fill="none">
+<path d="M73 151L180 62"/><path d="M180 62L293 135"/>
+</g>
+<g class="dot" opacity="1">
+<circle r="12" fill="#facc15" opacity="0.22"/><circle r="8.5" fill="#facc15" opacity="0.35"/><circle r="5.5" fill="#fde047"/>
+</g>
+<g class="cloud">
+<path fill="#e2e8f0" d="M150 86C135 86 126 77 126 66C126 55 135 47 146 48C149 33 163 23 179 24C195 25 207 34 210 47C224 45 235 54 235 66C235 78 225 86 212 86Z"/>
+</g>
+<g>
+<rect x="33" y="152" width="80" height="54" rx="6" fill="#94a3b8"/>
+<rect x="39" y="158" width="68" height="42" rx="2" fill="#1e293b"/>
+<path d="M22 206H124L124 209C124 212 121 214 118 214H28C25 214 22 212 22 209Z" fill="#cbd5e1"/>
+<rect x="62" y="206" width="22" height="3" rx="1.5" fill="#64748b"/>
+</g>
+<g>
+<rect x="272" y="136" width="42" height="78" rx="8" fill="#cbd5e1"/>
+<rect class="screen" x="276" y="144" width="34" height="60" rx="3" fill="#475569"/>
+<rect x="286" y="139" width="14" height="2.5" rx="1.25" fill="#64748b"/>
+<rect x="285" y="208" width="16" height="2.5" rx="1.25" fill="#64748b"/>
+</g>
+</svg>

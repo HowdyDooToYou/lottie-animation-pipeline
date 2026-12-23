@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Audio player</title>
+<style>
+html, body { margin: 0; padding: 0; background: #1f2937; }
+.player { position: relative; width: 360px; height: 200px; overflow: hidden; background: #1f2937; }
+.bar { position: absolute; bottom: 80px; width: 20px; border-radius: 10px; }
+.track { position: absolute; left: 50px; top: 149px; width: 260px; height: 2px; border-radius: 1px; background: #4b5563; }
+.knob { position: absolute; left: 44px; top: 144px; width: 12px; height: 12px; border-radius: 50%; background: #ffffff; animation: slide 5s linear infinite; }
+.marker { position: absolute; left: 49px; top: 24px; width: 2px; height: 116px; background: #ffffff; animation: slide 5s linear infinite; }
+@keyframes slide {
+  0% { transform: translateX(0); animation-timing-function: linear; }
+  80% { transform: translateX(260px); animation-timing-function: ease-in-out; }
+  100% { transform: translateX(0); }
+}
+@keyframes bar0{0%{height:34px;background:#6b7280;}0.08%{height:34px;background:#6b7280;}3.08%{height:56px;background:#ff7f50;}6.08%{height:34px;background:#ff7f50;}80%{height:34px;background:#ff7f50;}94%{height:34px;background:#6b7280;}100%{height:34px;background:#6b7280;}}
+.bar0{left:50px;height:34px;background:#6b7280;animation:bar0 5s linear infinite;}
+@keyframes bar1{0%{height:56px;background:#6b7280;}9.31%{height:56px;background:#6b7280;}12.31%{height:78px;background:#ff7f50;}15.31%{height:56px;background:#ff7f50;}80%{height:56px;background:#ff7f50;}94%{height:56px;background:#6b7280;}100%{height:56px;background:#6b7280;}}
+.bar1{left:80px;height:56px;background:#6b7280;animation:bar1 5s linear infinite;}
+@keyframes bar2{0%{height:42px;background:#6b7280;}18.54%{height:42px;background:#6b7280;}21.54%{height:64px;background:#ff7f50;}24.54%{height:42px;background:#ff7f50;}80%{height:42px;background:#ff7f50;}94%{height:42px;background:#6b7280;}100%{height:42px;background:#6b7280;}}
+.bar2{left:110px;height:42px;background:#6b7280;animation:bar2 5s linear infinite;}
+@keyframes bar3{0%{height:72px;background:#6b7280;}27.77%{height:72px;background:#6b7280;}30.77%{height:94px;background:#ff7f50;}33.77%{height:72px;background:#ff7f50;}80%{height:72px;background:#ff7f50;}94%{height:72px;background:#6b7280;}100%{height:72px;background:#6b7280;}}
+.bar3{left:140px;height:72px;background:#6b7280;animation:bar3 5s linear infinite;}
+@keyframes bar4{0%{height:28px;background:#6b7280;}37.00%{height:28px;background:#6b7280;}40.00%{height:50px;background:#ff7f50;}43.00%{height:28px;background:#ff7f50;}80%{height:28px;background:#ff7f50;}94%{height:28px;background:#6b7280;}100%{height:28px;background:#6b7280;}}
+.bar4{left:170px;height:28px;background:#6b7280;animation:bar4 5s linear infinite;}
+@keyframes bar5{0%{height:64px;background:#6b7280;}46.23%{height:64px;background:#6b7280;}49.23%{height:86px;background:#ff7f50;}52.23%{height:64px;background:#ff7f50;}80%{height:64px;background:#ff7f50;}94%{height:64px;background:#6b7280;}100%{height:64px;background:#6b7280;}}
+.bar5{left:200px;height:64px;background:#6b7280;animation:bar5 5s linear infinite;}
+@keyframes bar6{0%{height:48px;background:#6b7280;}55.46%{height:48px;background:#6b7280;}58.46%{height:70px;background:#ff7f50;}61.46%{height:48px;background:#ff7f50;}80%{height:48px;background:#ff7f50;}94%{height:48px;background:#6b7280;}100%{height:48px;background:#6b7280;}}
+.bar6{left:230px;height:48px;background:#6b7280;animation:bar6 5s linear infinite;}
+@keyframes bar7{0%{height:80px;background:#6b7280;}64.69%{height:80px;background:#6b7280;}67.69%{height:102px;background:#ff7f50;}70.69%{height:80px;background:#ff7f50;}80%{height:80px;background:#ff7f50;}94%{height:80px;background:#6b7280;}100%{height:80px;background:#6b7280;}}
+.bar7{left:260px;height:80px;background:#6b7280;animation:bar7 5s linear infinite;}
+@keyframes bar8{0%{height:38px;background:#6b7280;}73.92%{height:38px;background:#6b7280;}76.92%{height:60px;background:#ff7f50;}79.92%{height:38px;background:#ff7f50;}80%{height:38px;background:#ff7f50;}94%{height:38px;background:#6b7280;}100%{height:38px;background:#6b7280;}}
+.bar8{left:290px;height:38px;background:#6b7280;animation:bar8 5s linear infinite;}
+@media (prefers-reduced-motion: reduce) {
+  .bar, .knob, .marker { animation: none; }
+  .knob { transform: none; }
+  .marker { transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="player">
+    <div class="bar bar0"></div>
+    <div class="bar bar1"></div>
+    <div class="bar bar2"></div>
+    <div class="bar bar3"></div>
+    <div class="bar bar4"></div>
+    <div class="bar bar5"></div>
+    <div class="bar bar6"></div>
+    <div class="bar bar7"></div>
+    <div class="bar bar8"></div>
+    <div class="track"></div>
+    <div class="marker"></div>
+    <div class="knob"></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your team is ready</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: #fffbeb;
+    display: grid;
+    place-items: center;
+  }
+
+  /* The picture: 360 x 360, plays once in 4 seconds and holds its last frame. */
+  .scene {
+    position: relative;
+    width: 360px;
+    height: 360px;
+    overflow: hidden;
+  }
+
+  /* Spokes: each one is rotated to its direction, then grows from the centre. */
+  .spoke {
+    position: absolute;
+    left: 180px;
+    top: 180px;
+    width: 0;
+    height: 0;
+  }
+  .spoke__bar {
+    position: absolute;
+    left: 0;
+    top: -2px;
+    width: 120px;
+    height: 4px;
+    border-radius: 2px;
+    background: #334155;
+    transform-origin: 0 50%;
+    animation: grow 0.3s ease-out both;
+  }
+  .spoke--top    { transform: rotate(-90deg); }
+  .spoke--right  { transform: rotate(0deg); }
+  .spoke--bottom { transform: rotate(90deg); }
+  .spoke--left   { transform: rotate(180deg); }
+
+  .spoke--top    .spoke__bar { animation-delay: 0.8s; }
+  .spoke--right  .spoke__bar { animation-delay: 1.5s; }
+  .spoke--bottom .spoke__bar { animation-delay: 2.2s; }
+  .spoke--left   .spoke__bar { animation-delay: 2.9s; }
+
+  /* Outer circles: 52 px across, centred 120 px from the centre. */
+  .orbit {
+    position: absolute;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    animation-duration: 0.6s;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+    animation-fill-mode: both;
+  }
+  .orbit--a { left: 154px; top: 34px;  animation-name: come-top;    animation-delay: 0.2s; }
+  .orbit--b { left: 274px; top: 154px; animation-name: come-right;  animation-delay: 0.9s; }
+  .orbit--c { left: 154px; top: 274px; animation-name: come-bottom; animation-delay: 1.6s; }
+  .orbit--d { left: 34px;  top: 154px; animation-name: come-left;   animation-delay: 2.3s; }
+
+  .disc {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font: 700 20px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    box-sizing: border-box;
+    animation: outer-beat 0.5s ease-in-out 3.5s both;
+  }
+  .disc--a { background: #ff7f6e; color: #0f172a; }
+  .disc--b { background: #14b8a6; color: #ffffff; }
+  .disc--c { background: #facc15; color: #0f172a; }
+  .disc--d { background: #8b5cf6; color: #ffffff; }
+
+  /* Centre circle: 88 px across, dark blue, with the word Team. */
+  .core {
+    position: absolute;
+    left: 136px;
+    top: 136px;
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background: #1e3a8a;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font: 700 18px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    animation: core-beat 0.5s ease-in-out 3.3s both;
+  }
+
+  @keyframes grow {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+  }
+  @keyframes come-top {
+    from { transform: translateY(-140px); }
+    to   { transform: translateY(0); }
+  }
+  @keyframes come-right {
+    from { transform: translateX(140px); }
+    to   { transform: translateX(0); }
+  }
+  @keyframes come-bottom {
+    from { transform: translateY(140px); }
+    to   { transform: translateY(0); }
+  }
+  @keyframes come-left {
+    from { transform: translateX(-140px); }
+    to   { transform: translateX(0); }
+  }
+  @keyframes core-beat {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.12); }
+    100% { transform: scale(1); }
+  }
+  @keyframes outer-beat {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.12); }
+    100% { transform: scale(1); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .spoke__bar, .orbit, .disc, .core { animation: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="scene" role="img" aria-label="Your team is ready">
+    <div class="spoke spoke--top"><div class="spoke__bar"></div></div>
+    <div class="spoke spoke--right"><div class="spoke__bar"></div></div>
+    <div class="spoke spoke--bottom"><div class="spoke__bar"></div></div>
+    <div class="spoke spoke--left"><div class="spoke__bar"></div></div>
+
+    <div class="orbit orbit--a"><div class="disc disc--a">A</div></div>
+    <div class="orbit orbit--b"><div class="disc disc--b">B</div></div>
+    <div class="orbit orbit--c"><div class="disc disc--c">C</div></div>
+    <div class="orbit orbit--d"><div class="disc disc--d">D</div></div>
+
+    <div class="core">Team</div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,156 @@
+[
+  {
+    "code": "143b91",
+    "ship": true,
+    "defects": [
+      {
+        "what": "The drops fall onto the far right edge of the soil and fade out just above it, so they do not quite land where the stem grows.",
+        "level": "minor"
+      }
+    ],
+    "match": 5
+  },
+  {
+    "code": "c7140a",
+    "ship": false,
+    "defects": [
+      {
+        "what": "The cloud is sliced off by a straight vertical edge in the middle of empty sky as it slides in (0.65 s and 0.80 s), so half a cloud with a flat cut side is plainly visible on every loop.",
+        "level": "blocker"
+      },
+      {
+        "what": "No cloud is visible at the left at the start; the opening half second shows only the sun and umbrella.",
+        "level": "minor"
+      },
+      {
+        "what": "Rain appears over the strip of sun left showing under the cloud, so a drop looks as if it comes out of the sun.",
+        "level": "minor"
+      }
+    ],
+    "match": 3
+  },
+  {
+    "code": "72a937",
+    "ship": true,
+    "defects": [
+      {
+        "what": "The moon is largest at the far left of the path and still large as it starts round the back, so its size does not quite follow front and behind.",
+        "level": "minor"
+      }
+    ],
+    "match": 5
+  },
+  {
+    "code": "224927",
+    "ship": true,
+    "defects": [],
+    "match": 5
+  },
+  {
+    "code": "ac60f5",
+    "ship": true,
+    "defects": [
+      {
+        "what": "The pink and green sheets are cut by a straight invisible edge as they enter from the sides, and the yellow one first shows as a thin sliver.",
+        "level": "minor"
+      }
+    ],
+    "match": 5
+  },
+  {
+    "code": "b49a7d",
+    "ship": true,
+    "defects": [],
+    "match": 5
+  },
+  {
+    "code": "b1065b",
+    "ship": true,
+    "defects": [
+      {
+        "what": "The highlight lags: the glass is already centred over the second and third sheets while they are still small and grey.",
+        "level": "minor"
+      },
+      {
+        "what": "On the way back the glass is over the third sheet at 4.30 s and that sheet stays small and grey.",
+        "level": "minor"
+      },
+      {
+        "what": "The longer text lines run almost to the right edge of each sheet while the left margin is wide, so the text looks off centre.",
+        "level": "minor"
+      }
+    ],
+    "match": 4
+  },
+  {
+    "code": "884979",
+    "ship": true,
+    "defects": [],
+    "match": 5
+  },
+  {
+    "code": "a7b962",
+    "ship": true,
+    "defects": [],
+    "match": 5
+  },
+  {
+    "code": "53795e",
+    "ship": true,
+    "defects": [],
+    "match": 5
+  },
+  {
+    "code": "41bf60",
+    "ship": true,
+    "defects": [
+      {
+        "what": "Halfway through the swing (3.00 s) the shackle is squashed thin while its fixed leg stays thick, so the two pieces visibly do not join cleanly for a moment.",
+        "level": "minor"
+      }
+    ],
+    "match": 5
+  },
+  {
+    "code": "171bae",
+    "ship": true,
+    "defects": [
+      {
+        "what": "The numbers in the headings are heavier and wider than the words beside them, so they look like a different font.",
+        "level": "minor"
+      }
+    ],
+    "match": 5
+  },
+  {
+    "code": "3b3e10",
+    "ship": false,
+    "defects": [
+      {
+        "what": "The dial is a plain blank disc with no mark or handle, so its turns cannot be seen and the safe looks frozen for nearly three seconds.",
+        "level": "blocker"
+      },
+      {
+        "what": "When the door opens the two bolts are left floating as grey bars inside the safe instead of going with the door.",
+        "level": "blocker"
+      },
+      {
+        "what": "No white glint on the coin can be seen in any of the moments after the door opens.",
+        "level": "minor"
+      }
+    ],
+    "match": 2
+  },
+  {
+    "code": "b642b7",
+    "ship": true,
+    "defects": [],
+    "match": 5
+  },
+  {
+    "code": "99ed80",
+    "ship": true,
+    "defects": [],
+    "match": 5
+  }
+]

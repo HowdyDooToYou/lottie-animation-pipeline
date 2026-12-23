@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320" role="img" aria-labelledby="t">
+<title id="t">Watering a pot until a first flower grows</title>
+<style>
+  /* One shared 5s clock; everything plays once and holds. The un-animated markup is the final picture. */
+  .a { animation: 5s linear 1 both; }
+  .can   { transform-origin: 250px 90px; animation-name: tip; }
+  .drop  { animation-name: fall; animation-duration: .5s; animation-timing-function: cubic-bezier(.45,0,1,1); }
+  .d1 { animation-delay: 1s; } .d2 { animation-delay: 1.3s; } .d3 { animation-delay: 1.6s; } .d4 { animation-delay: 1.9s; }
+  .stem  { animation-name: grow; }
+  .leafL { transform-origin: 139.4px 188.3px; animation-name: leafL; }
+  .leafR { transform-origin: 140.6px 169.4px; animation-name: leafR; }
+  .head  { transform-origin: 140px 128px; animation-name: bloom; }
+
+  @keyframes tip {
+    0%, 4%   { transform: rotate(0deg); animation-timing-function: ease-in-out; }
+    20%, 47% { transform: rotate(-35deg); animation-timing-function: ease-in-out; }
+    70%, 100%{ transform: rotate(0deg); }
+  }
+  @keyframes fall {
+    0%   { transform: translateY(0); opacity: 1; }
+    99%  { transform: translateY(102px); opacity: 1; }
+    100% { transform: translateY(102px); opacity: 0; }
+  }
+  /* drops are invisible before their delay and after landing */
+  .drop { animation-fill-mode: none; }
+  @keyframes grow {
+    0%, 30% { stroke-dashoffset: 100; opacity: 0; }
+    30.1%   { stroke-dashoffset: 100; opacity: 1; animation-timing-function: ease-in-out; }
+    64%, 100% { stroke-dashoffset: 0; opacity: 1; }
+  }
+  @keyframes leafL {
+    0%, 50% { transform: rotate(50deg) scale(0); animation-timing-function: ease-out; }
+    66%     { transform: rotate(-5deg) scale(1.08); animation-timing-function: ease-in-out; }
+    72%, 100% { transform: rotate(0deg) scale(1); }
+  }
+  @keyframes leafR {
+    0%, 56% { transform: rotate(-50deg) scale(0); animation-timing-function: ease-out; }
+    72%     { transform: rotate(5deg) scale(1.08); animation-timing-function: ease-in-out; }
+    78%, 100% { transform: rotate(0deg) scale(1); }
+  }
+  @keyframes bloom {
+    0%, 64% { transform: rotate(-40deg) scale(0); animation-timing-function: ease-out; }
+    84%     { transform: rotate(4deg) scale(1.1); animation-timing-function: ease-in-out; }
+    92%, 100% { transform: rotate(0deg) scale(1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .a { animation: none; }
+  }
+</style>
+
+<!-- soil and pot back -->
+<ellipse cx="140" cy="224" rx="52" ry="9" fill="#5b3a29"/>
+
+<!-- stem, leaves, flower -->
+<path class="a stem" d="M140 224C136 195 144 165 140 128" pathLength="100" stroke-dasharray="100 200" fill="none" stroke="#16a34a" stroke-width="6" stroke-linecap="round"/>
+<g class="a leafL">
+  <path d="M139.4 188.3C128 168 108 166 96 174C106 192 124 196 139.4 188.3Z" fill="#22c55e"/>
+  <path d="M137 187Q122 180 106 176" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
+</g>
+<g class="a leafR">
+  <path d="M140.6 169.4C150 149 170 146 183 153C174 172 156 177 140.6 169.4Z" fill="#22c55e"/>
+  <path d="M143 168Q157 160 173 156" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
+</g>
+<g class="a head">
+  <g transform="translate(140 128)" fill="#f472b6" stroke="#db2777" stroke-width="1.5">
+    <ellipse cy="-17" rx="12" ry="17"/>
+    <ellipse cy="-17" rx="12" ry="17" transform="rotate(72)"/>
+    <ellipse cy="-17" rx="12" ry="17" transform="rotate(144)"/>
+    <ellipse cy="-17" rx="12" ry="17" transform="rotate(216)"/>
+    <ellipse cy="-17" rx="12" ry="17" transform="rotate(288)"/>
+    <circle r="10" fill="#facc15" stroke="#ca8a04"/>
+  </g>
+</g>
+
+<!-- pot front -->
+<path d="M90 232H190L177 296Q176 302 169 302H111Q104 302 103 296Z" fill="#c2643f"/>
+<path d="M82 224Q82 220 88 224Q110 233 140 233Q170 233 192 224Q198 220 198 224V236Q198 241 193 241H87Q82 241 82 236Z" fill="#d97750"/>
+
+<!-- drops leave the tipped spout at (182,112) -->
+<g fill="#38bdf8">
+  <path class="a drop d1" opacity="0" d="M182 108C185 113 187 116 187 119A5 5 0 0 1 177 119C177 116 179 113 182 108Z"/>
+  <path class="a drop d2" opacity="0" d="M181 108C184 113 186 116 186 119A5 5 0 0 1 176 119C176 116 178 113 181 108Z"/>
+  <path class="a drop d3" opacity="0" d="M183 108C186 113 188 116 188 119A5 5 0 0 1 178 119C178 116 180 113 183 108Z"/>
+  <path class="a drop d4" opacity="0" d="M180 108C183 113 185 116 185 119A5 5 0 0 1 175 119C175 116 177 113 180 108Z"/>
+</g>
+
+<!-- watering can -->
+<g class="a can">
+  <path d="M276 74C303 68 305 106 280 108" fill="none" stroke="#1d4ed8" stroke-width="7" stroke-linecap="round"/>
+  <path d="M236 68C238 42 272 42 275 68" fill="none" stroke="#1d4ed8" stroke-width="7" stroke-linecap="round"/>
+  <path d="M230 108L181.7 69" fill="none" stroke="#2563eb" stroke-width="10" stroke-linecap="round"/>
+  <path d="M188 61L175 77" stroke="#1d4ed8" stroke-width="7" stroke-linecap="round"/>
+  <rect x="226" y="66" width="54" height="52" rx="9" fill="#3b82f6"/>
+  <rect x="226" y="76" width="54" height="6" fill="#60a5fa"/>
+</g>
+</svg>

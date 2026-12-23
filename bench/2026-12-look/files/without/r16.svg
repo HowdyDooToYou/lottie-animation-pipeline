@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="380" viewBox="0 0 260 380" role="img" aria-label="Waiting list: a lift car climbs a three-storey shaft, opens its doors on a yellow star at the top floor, then returns to the ground floor">
+  <style>
+    .scene text { font: 700 16px/1 system-ui, -apple-system, "Segoe UI", sans-serif; text-anchor: middle; }
+    .car { animation: ride 6s ease-in-out infinite; }
+    .cable { transform-origin: 130px 20px; animation: cable 6s ease-in-out infinite; }
+    .door-l { animation: door-l 6s ease-in-out infinite; }
+    .door-r { animation: door-r 6s ease-in-out infinite; }
+    .lab-1 { animation: lab-1 6s linear infinite; }
+    .lab-2 { animation: lab-2 6s linear infinite; }
+    .lab-3 { animation: lab-3 6s linear infinite; }
+
+    /* Floor 1 at rest 0, floor 2 at -100px, floor 3 at -200px. Loop: 0 to 1.2s rise, 1.2 to 2.0s pause, 2.0 to 3.2s rise,
+       3.2 to 4.4s doors open and hold, 4.4 to 5.8s descend, 5.8 to 6s rest. */
+    @keyframes ride {
+      0%      { transform: translateY(0); }
+      20%     { transform: translateY(-100px); }
+      33.33%  { transform: translateY(-100px); }
+      53.33%  { transform: translateY(-200px); }
+      73.33%  { transform: translateY(-200px); }
+      96.67%  { transform: translateY(0); }
+      100%    { transform: translateY(0); }
+    }
+
+    /* The cable runs from the pulley at y 20 to the car roof, so it shortens to 130/230 and 30/230 of its length. */
+    @keyframes cable {
+      0%      { transform: scaleY(1); }
+      20%     { transform: scaleY(0.56522); }
+      33.33%  { transform: scaleY(0.56522); }
+      53.33%  { transform: scaleY(0.13043); }
+      73.33%  { transform: scaleY(0.13043); }
+      96.67%  { transform: scaleY(1); }
+      100%    { transform: scaleY(1); }
+    }
+
+    @keyframes door-l {
+      0%, 53.33% { transform: translateX(0); }
+      60%, 66.67% { transform: translateX(-30px); }
+      73.33%, 100% { transform: translateX(0); }
+    }
+    @keyframes door-r {
+      0%, 53.33% { transform: translateX(0); }
+      60%, 66.67% { transform: translateX(30px); }
+      73.33%, 100% { transform: translateX(0); }
+    }
+
+    /* Floor numbers turn purple while the car is stopped at that floor. */
+    @keyframes lab-1 {
+      0%, 6%     { fill: #7e22ce; }
+      9%, 96%    { fill: #9ca3af; }
+      98%, 100%  { fill: #7e22ce; }
+    }
+    @keyframes lab-2 {
+      0%, 17%    { fill: #9ca3af; }
+      20%, 33.33% { fill: #7e22ce; }
+      36%, 100%  { fill: #9ca3af; }
+    }
+    @keyframes lab-3 {
+      0%, 50%    { fill: #9ca3af; }
+      53.33%, 73.33% { fill: #7e22ce; }
+      76%, 100%  { fill: #9ca3af; }
+    }
+  </style>
+
+  <defs>
+    <clipPath id="car-clip">
+      <rect x="90" y="250" width="80" height="70"/>
+    </clipPath>
+  </defs>
+
+  <rect width="260" height="380" fill="#faf5ff"/>
+
+  <g class="scene" transform="translate(0,30)">
+    <!-- Machine room and pulley -->
+    <rect x="50" y="4" width="160" height="12" rx="2" fill="#6b21a8"/>
+    <circle cx="130" cy="20" r="4" fill="#581c87"/>
+
+    <!-- Shaft cutaway -->
+    <rect x="60" y="20" width="140" height="300" fill="#f3e8ff" stroke="#a855f7" stroke-width="2"/>
+    <rect x="60" y="118" width="140" height="4" fill="#a855f7"/>
+    <rect x="60" y="218" width="140" height="4" fill="#a855f7"/>
+    <rect x="60" y="318" width="140" height="4" fill="#a855f7"/>
+
+    <!-- Floor numbers beside each storey -->
+    <line x1="48" y1="120" x2="60" y2="120" stroke="#a855f7" stroke-width="2"/>
+    <line x1="48" y1="220" x2="60" y2="220" stroke="#a855f7" stroke-width="2"/>
+    <line x1="48" y1="320" x2="60" y2="320" stroke="#a855f7" stroke-width="2"/>
+    <text class="lab-3" x="34" y="110">3</text>
+    <text class="lab-2" x="34" y="210">2</text>
+    <text class="lab-1" x="34" y="310">1</text>
+
+    <!-- Cable: shortens as the car rises -->
+    <rect class="cable" x="128.5" y="20" width="3" height="230" fill="#581c87"/>
+
+    <!-- Lift car -->
+    <g class="car">
+      <g clip-path="url(#car-clip)">
+        <rect x="90" y="250" width="80" height="70" fill="#7e22ce"/>
+        <rect x="100" y="258" width="60" height="62" fill="#3b0764"/>
+        <polygon fill="#facc15" points="130,277 132.94,284.95 141.41,285.29 134.76,290.55 137.05,298.71 130,294 122.95,298.71 125.24,290.55 118.59,285.29 127.06,284.95"/>
+        <rect class="door-l" x="100" y="258" width="30" height="62" fill="#a855f7"/>
+        <rect class="door-r" x="130" y="258" width="30" height="62" fill="#a855f7"/>
+      </g>
+      <rect x="86" y="246" width="88" height="5" rx="2" fill="#581c87"/>
+    </g>
+
+    <!-- Ground -->
+    <rect x="30" y="322" width="200" height="6" rx="3" fill="#c4b5fd"/>
+  </g>
+</svg>

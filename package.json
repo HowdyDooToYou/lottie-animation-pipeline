@@ -1,7 +1,7 @@
 {
   "name": "motionproof",
   "version": "2.0.0",
-  "description": "Eyes for coding agents: films Lottie, SVG and CSS animations in a real browser, checks them, and tests the fixes",
+  "description": "Films Lottie, SVG and CSS animations in a real browser, checks them for faults and accessibility, and tests the fixes",
   "license": "MIT OR Apache-2.0",
   "author": "HowdyDooToYou",
   "main": "./dist/index.js",

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automatic approvals: factory line</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: #f3f4f6;
+    display: grid;
+    place-items: center;
+  }
+
+  /* The picture: 400 x 260, one 3-second cycle that repeats. */
+  .stage {
+    position: relative;
+    width: 400px;
+    height: 260px;
+    overflow: hidden;
+  }
+
+  /* Gantry and press (hangs above the middle of the belt) */
+  .gantry {
+    position: absolute;
+    left: 150px;
+    top: 0;
+    width: 100px;
+    height: 10px;
+    background: #64748b;
+    border-radius: 0 0 3px 3px;
+  }
+  .press {
+    position: absolute;
+    left: 165px;
+    top: 10px;
+    width: 70px;
+    height: 64px;
+    animation: press 3s linear infinite;
+  }
+  .press__shaft {
+    position: absolute;
+    left: 27px;
+    top: 0;
+    width: 16px;
+    height: 30px;
+    background: #1e40af;
+  }
+  .press__head {
+    position: absolute;
+    left: 0;
+    top: 30px;
+    width: 70px;
+    height: 24px;
+    background: #2563eb;
+    border-radius: 4px;
+  }
+
+  /* Belt: dark, with stripes that travel with it */
+  .belt {
+    position: absolute;
+    left: 16px;
+    top: 150px;
+    width: 368px;
+    height: 36px;
+    border-radius: 18px;
+    background-color: #1f2937;
+    background-image: repeating-linear-gradient(90deg, #111827 0 20px, #1f2937 20px 30px);
+    background-position: 0 0;
+    animation: belt 3s linear infinite;
+  }
+
+  /* Three rollers under the belt; they turn clockwise with each move */
+  .roller {
+    position: absolute;
+    top: 188px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #4b5563;
+    border: 3px solid #111827;
+    box-sizing: border-box;
+    animation: spin 3s linear infinite;
+  }
+  .roller::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    margin-left: -2px;
+    background: #e5e7eb;
+    border-radius: 2px;
+  }
+  .roller--l { left: 24px; }
+  .roller--m { left: 184px; }
+  .roller--r { left: 344px; }
+
+  /* Boxes: four of them on a 12-second cycle, each a quarter of a cycle behind the last */
+  .box {
+    position: absolute;
+    left: 172px;
+    top: 98px;
+    width: 56px;
+    height: 52px;
+  }
+  .box__top {
+    height: 8px;
+    background: #d6a16a;
+    border-radius: 3px 3px 0 0;
+  }
+  .box__front {
+    position: relative;
+    height: 44px;
+    background: #a16207;
+    border: 2px solid #78350f;
+    border-top: 0;
+    box-sizing: border-box;
+    border-radius: 0 0 3px 3px;
+  }
+  .tick {
+    position: absolute;
+    left: 19px;
+    top: 9px;
+    width: 9px;
+    height: 17px;
+    border-right: 5px solid #16a34a;
+    border-bottom: 5px solid #16a34a;
+    transform: rotate(45deg);
+    opacity: 0;
+  }
+
+  .box--a { animation: ride-a 12s linear infinite; }
+  .box--a .tick { animation: tick-a 12s linear infinite; }
+  .box--b { animation: ride-b 12s linear infinite; }
+  .box--b .tick { animation: tick-b 12s linear infinite; }
+  .box--c { animation: ride-c 12s linear infinite; }
+  .box--c .tick { animation: tick-c 12s linear infinite; }
+  .box--d { animation: ride-d 12s linear infinite; }
+  .box--d .tick { animation: tick-d 12s linear infinite; }
+
+  /* One cycle (3 s), in order: press down, touch, lift; belt moves one box on; belt stops. */
+  @keyframes press {
+    0%      { transform: translateY(0);    animation-timing-function: ease-in-out; }
+    3.333%  { transform: translateY(0);    animation-timing-function: ease-in-out; }
+    11.667% { transform: translateY(34px); }
+    15%     { transform: translateY(34px); animation-timing-function: ease-in-out; }
+    23.333% { transform: translateY(0); }
+    100%    { transform: translateY(0); }
+  }
+
+  @keyframes belt {
+    0%      { background-position: 0 0;     animation-timing-function: ease-in-out; }
+    23.333% { background-position: 0 0;     animation-timing-function: ease-in-out; }
+    56.667% { background-position: 150px 0; }
+    100%    { background-position: 150px 0; }
+  }
+
+  @keyframes spin {
+    0%      { transform: rotate(0deg);   animation-timing-function: ease-in-out; }
+    23.333% { transform: rotate(0deg);   animation-timing-function: ease-in-out; }
+    56.667% { transform: rotate(360deg); }
+    100%    { transform: rotate(360deg); }
+  }
+
+  /* Reduced motion: a still picture of the line with one ticked box in the middle. */
+  @media (prefers-reduced-motion: reduce) {
+    .press, .belt, .roller, .box, .tick { animation: none; }
+    .box--b, .box--c, .box--d { display: none; }
+    .box--a .tick { opacity: 1; }
+  }
+
+  /* Each box has its own timeline. The four timelines are the same, shifted by a quarter cycle each (3 s),
+     so the line always holds three boxes. A box moves 150 px per belt move: from off the left edge,
+     to the left slot, to the middle (stop, press), to the right slot, and off the right edge. Then it
+     is hidden while it returns to the left edge, so nothing crosses the picture. */
+  @keyframes ride-a {
+    0% { transform: translateX(-150px); opacity: 1; }
+    5.833% { transform: translateX(-150px); opacity: 1; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+    14.167% { transform: translateX(0px); opacity: 1; }
+    30.833% { transform: translateX(0px); opacity: 1; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+    39.167% { transform: translateX(150px); opacity: 1; }
+    55.833% { transform: translateX(150px); opacity: 1; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+    64.167% { transform: translateX(300px); opacity: 1; }
+    66.5% { transform: translateX(300px); opacity: 0; }
+    80.833% { transform: translateX(-300px); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+    80.834% { transform: translateX(-300px); opacity: 1; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+    89.167% { transform: translateX(-150px); opacity: 1; }
+    100% { transform: translateX(-150px); opacity: 1; }
+  }
+
+  @keyframes tick-a {
+    0% { opacity: 0; }
+    27.9% { opacity: 0; }
+    30% { opacity: 1; }
+    66.5% { opacity: 1; }
+    66.6% { opacity: 0; }
+    100% { opacity: 0; }
+  }
+
+  @keyframes ride-b {
+    0% { transform: translateX(0px); opacity: 1; }
+    5.833% { transform: translateX(0px); opacity: 1; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+    14.167% { transform: translateX(150px); opacity: 1; }
+    30.833% { transform: translateX(150px); opacity: 1; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+    39.167% { transform: translateX(300px); opacity: 1; }
+    41.5% { transform: translateX(300px); opacity: 0; }
+    55.833% { transform: translateX(-300px); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+    55.834% { transform: translateX(-300px); opacity: 1; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+    64.167% { transform: translateX(-150px); opacity: 1; }
+    75% { transform: translateX(-150px); opacity: 1; }
+    80.833% { transform: translateX(-150px); opacity: 1; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+    89.167% { transform: translateX(0px); opacity: 1; }
+    100% { transform: translateX(0px); opacity: 1; }
+  }
+
+  @keyframes tick-b {
+    0% { opacity: 0; }
+    2.9% { opacity: 0; }
+    5% { opacity: 1; }
+    41.5% { opacity: 1; }
+    41.6% { opacity: 0; }
+    75% { opacity: 0; }
+    100% { opacity: 0; }
+  }
+
+  @keyframes ride-c {
+    0% { transform: translateX(150px); opacity: 1; }
+    5.833% { transform: translateX(150px); opacity: 1; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+    14.167% { transform: translateX(300px); opacity: 1; }
+    16.5% { transform: translateX(300px); opacity: 0; }
+    30.833% { transform: translateX(-300px); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+    30.834% { transform: translateX(-300px); opacity: 1; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+    39.167% { transform: translateX(-150px); opacity: 1; }
+    50% { transform: translateX(-150px); opacity: 1; }
+    55.833% { transform: translateX(-150px); opacity: 1; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+    64.167% { transform: translateX(0px); opacity: 1; }
+    80.833% { transform: translateX(0px); opacity: 1; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+    89.167% { transform: translateX(150px); opacity: 1; }
+    100% { transform: translateX(150px); opacity: 1; }
+  }
+
+  @keyframes tick-c {
+    0% { opacity: 1; }
+    16.5% { opacity: 1; }
+    16.6% { opacity: 0; }
+    50% { opacity: 0; }
+    77.9% { opacity: 0; }
+    80% { opacity: 1; }
+    100% { opacity: 1; }
+  }
+
+  @keyframes ride-d {
+    0% { transform: translateX(-55.822px); opacity: 0; }
+    5.833% { transform: translateX(-300px); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+    5.834% { transform: translateX(-300px); opacity: 1; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+    14.167% { transform: translateX(-150px); opacity: 1; }
+    25% { transform: translateX(-150px); opacity: 1; }
+    30.833% { transform: translateX(-150px); opacity: 1; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+    39.167% { transform: translateX(0px); opacity: 1; }
+    55.833% { transform: translateX(0px); opacity: 1; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+    64.167% { transform: translateX(150px); opacity: 1; }
+    80.833% { transform: translateX(150px); opacity: 1; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+    89.167% { transform: translateX(300px); opacity: 1; }
+    91.5% { transform: translateX(300px); opacity: 0; }
+    100% { transform: translateX(-55.822px); opacity: 0; }
+  }
+
+  @keyframes tick-d {
+    0% { opacity: 0; }
+    25% { opacity: 0; }
+    52.9% { opacity: 0; }
+    55% { opacity: 1; }
+    91.5% { opacity: 1; }
+    91.6% { opacity: 0; }
+    100% { opacity: 0; }
+  }
+</style>
+</head>
+<body>
+  <div class="stage" role="img" aria-label="Automatic approvals: boxes move along the line, a press stamps a green tick, and the ticked box moves on">
+    <div class="gantry"></div>
+    <div class="press">
+      <div class="press__shaft"></div>
+      <div class="press__head"></div>
+    </div>
+
+    <div class="belt"></div>
+
+    <div class="roller roller--l"></div>
+    <div class="roller roller--m"></div>
+    <div class="roller roller--r"></div>
+
+    <div class="box box--a"><div class="box__top"></div><div class="box__front"><span class="tick"></span></div></div>
+    <div class="box box--b"><div class="box__top"></div><div class="box__front"><span class="tick"></span></div></div>
+    <div class="box box--c"><div class="box__top"></div><div class="box__front"><span class="tick"></span></div></div>
+    <div class="box box--d"><div class="box__top"></div><div class="box__front"><span class="tick"></span></div></div>
+  </div>
+</body>
+</html>

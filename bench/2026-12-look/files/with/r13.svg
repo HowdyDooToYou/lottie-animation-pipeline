@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" width="400" height="280" role="img" aria-label="Report chart: four bars rising, ending with an upward trend">
+<style>
+.bar,.seg,.bx,.by,.ball,.arrow{animation-duration:5s;animation-timing-function:linear;animation-fill-mode:both}
+.bar{transform-box:fill-box;transform-origin:50% 100%;animation-timing-function:ease-out}
+.seg{fill:none;stroke:#f97316;stroke-width:3;stroke-linecap:round;stroke-dasharray:1 2}
+.bx{animation-name:bx}
+.by{animation-name:by}
+.ball{transform-box:fill-box;transform-origin:50% 100%;animation-name:pop}
+.arrow{animation-name:arrow}
+@keyframes g1{0%,3%{transform:scaleY(0)}13%,100%{transform:scaleY(1)}}
+.b1{animation-name:g1}
+@keyframes g2{0%,14%{transform:scaleY(0)}25%,100%{transform:scaleY(1)}}
+.b2{animation-name:g2}
+@keyframes g3{0%,36%{transform:scaleY(0)}47%,100%{transform:scaleY(1)}}
+.b3{animation-name:g3}
+@keyframes g4{0%,58%{transform:scaleY(0)}69%,100%{transform:scaleY(1)}}
+.b4{animation-name:g4}
+@keyframes l1{0%,25%{stroke-dashoffset:1;opacity:0}25.4%{opacity:1}36%,100%{stroke-dashoffset:0;opacity:1}}
+.l1{animation-name:l1}
+@keyframes l2{0%,47%{stroke-dashoffset:1;opacity:0}47.4%{opacity:1}58%,100%{stroke-dashoffset:0;opacity:1}}
+.l2{animation-name:l2}
+@keyframes l3{0%,69%{stroke-dashoffset:1;opacity:0}69.4%{opacity:1}80%,100%{stroke-dashoffset:0;opacity:1}}
+.l3{animation-name:l3}
+@keyframes bx{0%,25%{transform:translateX(0)}36%,47%{transform:translateX(80px)}58%,69%{transform:translateX(160px)}80%,100%{transform:translateX(240px)}}
+@keyframes by{0%,25%{transform:translateY(0);animation-timing-function:cubic-bezier(.33,.67,.67,1)}31.38%{transform:translateY(-63px);animation-timing-function:cubic-bezier(.33,0,.67,.33)}36%,47%{transform:translateY(-35px);animation-timing-function:cubic-bezier(.33,.67,.67,1)}53.38%{transform:translateY(-98px);animation-timing-function:cubic-bezier(.33,0,.67,.33)}58%,69%{transform:translateY(-70px);animation-timing-function:cubic-bezier(.33,.67,.67,1)}75.38%{transform:translateY(-133px);animation-timing-function:cubic-bezier(.33,0,.67,.33)}80%{transform:translateY(-105px);animation-timing-function:ease-out}82.6%{transform:translateY(-114px);animation-timing-function:ease-in}85.2%,100%{transform:translateY(-105px)}}
+@keyframes pop{0%,13%{transform:scale(0)}17%{transform:scale(1.25)}20%,100%{transform:scale(1)}}
+@keyframes arrow{0%,86%{opacity:0;transform:translateY(10px)}95%,100%{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.bar,.seg,.bx,.by,.ball,.arrow{animation:none}.bx{transform:translateX(240px)}.by{transform:translateY(-105px)}}
+</style>
+  <rect class="bar b1" x="55" y="180" width="50" height="60" rx="4" fill="#2563eb"/>
+  <rect class="bar b2" x="135" y="145" width="50" height="95" rx="4" fill="#2563eb"/>
+  <rect class="bar b3" x="215" y="110" width="50" height="130" rx="4" fill="#2563eb"/>
+  <rect class="bar b4" x="295" y="75" width="50" height="165" rx="4" fill="#2563eb"/>
+  <rect x="30" y="240" width="340" height="4" rx="2" fill="#9ca3af"/>
+  <path class="seg l1" d="M80 180L160 145" pathLength="1"/>
+  <path class="seg l2" d="M160 145L240 110" pathLength="1"/>
+  <path class="seg l3" d="M240 110L320 75" pathLength="1"/>
+  <g class="bx"><g class="by"><circle class="ball" cx="80" cy="169" r="11" fill="#f97316"/></g></g>
+  <path class="arrow" d="M320 20l14 17h-8v15h-12V37h-8z" fill="#16a34a"/>
+</svg>

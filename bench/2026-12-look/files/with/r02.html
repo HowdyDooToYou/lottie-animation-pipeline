@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Inbox all clear</title>
+<style>
+html,body{margin:0;background:#ffffff}
+svg{display:block}
+.env{transform-box:fill-box;transform-origin:center}
+.e1{animation:drop1 .7s 0.2s both}
+@keyframes drop1{0%{transform:translateY(-184px) rotate(-10deg);opacity:0;animation-timing-function:cubic-bezier(.45,0,.85,.6)}14%{opacity:1}72%{transform:translateY(-62px) rotate(-2.5deg)}100%{transform:translateY(0) rotate(0);opacity:1}}
+.e2{animation:drop2 .7s 0.95s both}
+@keyframes drop2{0%{transform:translateY(-184px) rotate(9deg);opacity:0;animation-timing-function:cubic-bezier(.45,0,.85,.6)}14%{opacity:1}72%{transform:translateY(-62px) rotate(2.25deg)}100%{transform:translateY(0) rotate(0);opacity:1}}
+.e3{animation:drop3 .7s 1.7s both}
+@keyframes drop3{0%{transform:translateY(-184px) rotate(-7deg);opacity:0;animation-timing-function:cubic-bezier(.45,0,.85,.6)}14%{opacity:1}72%{transform:translateY(-62px) rotate(-1.75deg)}100%{transform:translateY(0) rotate(0);opacity:1}}
+
+.tray{animation:dip 4s linear both}
+@keyframes dip{0%,22%{transform:translateY(0)}25%{transform:translateY(6px)}29%,40.75%{transform:translateY(0)}43.75%{transform:translateY(6px)}47.75%,59.5%{transform:translateY(0)}62.5%{transform:translateY(6px)}66.5%,100%{transform:translateY(0)}}
+.done{animation:rise .8s 2.6s cubic-bezier(.3,.7,.35,1.25) both}
+@keyframes rise{0%{transform:translateY(0);opacity:0}8%{opacity:1}100%{transform:translateY(-92px);opacity:1}}
+.words{animation:appear .6s 3.35s ease-out both}
+@keyframes appear{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.env,.tray,.done,.words{animation-duration:1ms;animation-delay:0s}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="280" viewBox="0 0 320 280" role="img" aria-label="Inbox empty. All clear">
+<g class="tray">
+<path d="M60 191L82 164H238L260 191Z" fill="#cbd5e1"/>
+<path d="M73 191L90 171H230L247 191Z" fill="#94a3b8"/>
+<g class="env e1">
+<rect x="124" y="194" width="72" height="44" rx="4" fill="#fb7185"/>
+<path d="M126 197L160 220L194 197" fill="none" stroke="#be123c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g class="env e2">
+<rect x="124" y="194" width="72" height="44" rx="4" fill="#facc15"/>
+<path d="M126 197L160 220L194 197" fill="none" stroke="#a16207" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g class="env e3">
+<rect x="124" y="194" width="72" height="44" rx="4" fill="#60a5fa"/>
+<path d="M126 197L160 220L194 197" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g class="done" opacity="1">
+<circle cx="160" cy="214" r="24" fill="#16a34a"/>
+<path d="M149 214.5L156.5 222L172 206.5" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M60 190H260V230C260 236 256 240 250 240H70C64 240 60 236 60 230Z" fill="#64748b"/>
+<path d="M60 191.5H260" stroke="#475569" stroke-width="3"/>
+</g>
+<text class="words" x="160" y="269" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif" font-size="20" font-weight="600" fill="#1e293b">All clear</text>
+</svg>
+</body>
+</html>
